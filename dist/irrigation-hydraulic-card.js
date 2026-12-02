@@ -4,7 +4,7 @@
  * tuyaux tracés point par point, plusieurs contrôleurs, éditeur visuel complet.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "1.0.0";
+const IHC_VERSION = "1.0.1";
 const CARD_TAG = "irrigation-hydraulic-card";
 const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
@@ -953,7 +953,8 @@ class IrrigationHydraulicCard extends HTMLElement {
         const vi = this._byId.get(vid);
         if (!vi) continue;
         const s = this._valveState(vi);
-        if (port ? s !== port : s === "closed") { ok = false; break; }
+        // vanne fermée, ou entité introuvable / indisponible : pas de flux
+        if (port ? s !== port : s === "closed" || s === "unknown") { ok = false; break; }
       }
     }
     return ok;
