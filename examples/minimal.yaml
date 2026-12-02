@@ -1,17 +1,51 @@
 # Minimal example — replace the entity ids with yours
 type: custom:irrigation-hydraulic-card
 title: Garden
-zones:
-  - id: lawn
-    name: Lawn
-    kind: spray
-    heads: 4
-    at: [60, 60]
-    size: [480, 220]
-    entity: switch.sprinkler_lawn
-  - id: vegetables
-    name: Vegetable garden
-    kind: drip_lines
-    at: [600, 60]
-    size: [380, 220]
-    entity: switch.sprinkler_vegetables
+width: 800
+height: 460
+items:
+- type: area
+  id: lawn
+  name: Lawn
+  at: [330, 30]
+  size: [440, 230]
+  entity: switch.sprinkler_lawn
+- type: controller
+  id: controller
+  name: Controller
+  at: [20, 40]
+  stations:
+  - switch.sprinkler_lawn
+- type: tap
+  id: supply
+  name: Water supply
+  at: [20, 382]
+- type: solenoid
+  id: valve_lawn
+  name: Lawn
+  at: [180, 160]
+  entity: switch.sprinkler_lawn
+- type: rotor
+  id: rotor
+  at: [465, 60]
+  size: [170, 170]
+pipes:
+- start: supply
+  start_point: 30
+  end: valve_lawn
+  end_edge: bottom
+  points: [[200, 396]]
+  always_flow: true
+- start: valve_lawn
+  start_edge: top
+  end: rotor
+  end_edge: center
+  points: [[200, 145], [550, 145]]
+  valves:
+  - valve_lawn
+- start: controller
+  end: valve_lawn
+  end_edge: left
+  end_point: 25
+  fluid: signal
+  points: [[150, 70], [150, 170]]
