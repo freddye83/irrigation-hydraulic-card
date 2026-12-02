@@ -4,7 +4,7 @@
  * tuyaux tracés point par point, plusieurs contrôleurs, éditeur visuel complet.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "1.2.0";
+const IHC_VERSION = "1.2.1";
 const CARD_TAG = "irrigation-hydraulic-card";
 const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
@@ -1257,6 +1257,8 @@ class IrrigationHydraulicCard extends HTMLElement {
     this._bgEl = R.querySelector(".bgl");
     this._bgHtmlCache = null;
     this._toolsHtml = null;
+    // nouveau DOM : l'échelle doit être réappliquée (sinon scène sans transformation et cadre de hauteur nulle)
+    this._scaleKey = null;
     this._itemsEl = R.querySelector(".items");
     this._metasEl = R.querySelector(".metas");
     this._ovl = R.querySelector(".ovl");

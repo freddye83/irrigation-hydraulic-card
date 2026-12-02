@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-02
+
+### Fixed
+- The editor preview (and the card) went blank after a change made in the form, such as a zone's X / Y: the rebuilt drawing was not scaled again until the zoom changed.
+
+*Corrigé : l'aperçu de l'éditeur (et la carte) devenait blanc après une modification dans le formulaire, par exemple le X / Y d'une zone : le dessin reconstruit n'était plus mis à l'échelle tant qu'on ne touchait pas au zoom.*
+
 ## [1.2.0] - 2026-12-02
 
 ### Added
