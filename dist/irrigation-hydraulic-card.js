@@ -4,7 +4,7 @@
  * tuyaux tracés point par point, plusieurs contrôleurs, éditeur visuel complet.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "1.1.0";
+const IHC_VERSION = "1.2.0";
 const CARD_TAG = "irrigation-hydraulic-card";
 const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
@@ -44,7 +44,7 @@ const I18N = {
     "fluid.eau": "Mains water", "fluid.pluie": "Rain water", "fluid.puits": "Well water", "fluid.engrais": "Fertiliser",
     "fluid.vidange": "Drain", "fluid.air": "Air", "fluid.signal": "Control wire", "fluid.electrique": "Power",
     "f.arc": "Spray arc (°)", "f.lines": "Number of lines", "f.spacing": "Dripper spacing (px)", "f.outlets": "Outlets", "f.flip": "Outlets on top",
-    "f.shape": "Shape", "f.opacity": "Opacity", "f.stations": "Stations (zone entities, LEDs)",
+    "f.shape": "Shape", "f.parent": "Parent zone (moves with it, X / Y relative to it)", "f.opacity": "Opacity", "f.stations": "Stations (zone entities, LEDs)",
     "f.bg_image": "Plan image (/local/…)", "f.bg_opacity": "Opacity", "f.bg_fit": "Fit", "f.bg_x": "Plan X", "f.bg_y": "Plan Y", "f.bg_w": "Plan width", "f.bg_h": "Plan height",
     "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Rounded", "opt.shape.ellipse": "Ellipse", "opt.shape.polygon": "Polygon",
     "opt.fit.contain": "Whole image", "opt.fit.cover": "Fill (crop)", "opt.fit.stretch": "Stretch",
@@ -84,7 +84,7 @@ const I18N = {
     "ui.tab_general": "General", "ui.tab_items": "Items", "ui.tab_pipes": "Pipes", "ui.bypasses": "Bypasses", "ui.add_bypass": "Add a bypass",
     "ui.bypass_hint": "A click on a valve of the group (or on its button) toggles the whole bypass: line valves closed, bypass valves open. The position is stored as set above (\"Shared\" needs an administrator account to change it).",
     "ui.delete": "Delete", "ui.move_up_below": "Move up (drawn below)", "ui.move_down_above": "Move down (drawn on top)", "ui.duplicate": "Duplicate", "ui.add": "Add",
-    "ui.move_up": "Move up", "ui.no_items": "No items.", "ui.values_title": "Displayed values (badges)", "ui.add_value": "Add a value",
+    "ui.move_up": "Move up", "ui.no_items": "No items.", "ui.no_parent": "None", "ui.zoom_in": "Zoom in", "ui.zoom_out": "Zoom out", "ui.zoom_reset": "Back to 100 %", "ui.values_title": "Displayed values (badges)", "ui.add_value": "Add a value",
     "ui.no_pipes": "No pipes. Tip: select an item, then Shift + click another one on the plan.", "ui.reverse_pipe": "Swap start / end", "ui.add_pipe": "Add a pipe",
     "ui.pipe_title": "Pipe: {a} → {b}", "ui.clear_points": "Clear the points (automatic route)", "ui.new_bypass": "Bypass {n}",
     "err.items": "irrigation-hydraulic-card: the \"items\" list is required.", "err.item": "items[{i}]: invalid item.", "err.type": "items[{i}]: unknown type \"{t}\". Types: {list}",
@@ -105,7 +105,7 @@ const I18N = {
     "fluid.eau": "Eau du réseau", "fluid.pluie": "Eau de pluie", "fluid.puits": "Eau de puits", "fluid.engrais": "Engrais",
     "fluid.vidange": "Vidange", "fluid.air": "Air", "fluid.signal": "Câble de commande", "fluid.electrique": "Alimentation",
     "f.arc": "Angle d'arrosage (°)", "f.lines": "Nombre de lignes", "f.spacing": "Écart des goutteurs (px)", "f.outlets": "Sorties", "f.flip": "Sorties en haut",
-    "f.shape": "Forme", "f.opacity": "Opacité", "f.stations": "Stations (entités des zones, voyants)",
+    "f.shape": "Forme", "f.parent": "Zone parente (suit ses déplacements, X / Y relatifs à elle)", "f.opacity": "Opacité", "f.stations": "Stations (entités des zones, voyants)",
     "f.bg_image": "Image du plan (/local/…)", "f.bg_opacity": "Opacité", "f.bg_fit": "Ajustement", "f.bg_x": "Plan X", "f.bg_y": "Plan Y", "f.bg_w": "Largeur du plan", "f.bg_h": "Hauteur du plan",
     "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Arrondi", "opt.shape.ellipse": "Ellipse", "opt.shape.polygon": "Polygone",
     "opt.fit.contain": "Image entière", "opt.fit.cover": "Remplir (rogner)", "opt.fit.stretch": "Étirer",
@@ -145,7 +145,7 @@ const I18N = {
     "ui.tab_general": "Général", "ui.tab_items": "Équipements", "ui.tab_pipes": "Tuyaux", "ui.bypasses": "By-pass", "ui.add_bypass": "Ajouter un by-pass",
     "ui.bypass_hint": "Un clic sur une vanne du groupe (ou sur son bouton) bascule tout le by-pass : vannes de ligne fermées, vannes de by-pass ouvertes. La position est mémorisée selon le réglage ci-dessus (« Partagée » nécessite un compte administrateur pour modifier).",
     "ui.delete": "Supprimer", "ui.move_up_below": "Monter (dessous)", "ui.move_down_above": "Descendre (dessus)", "ui.duplicate": "Dupliquer", "ui.add": "Ajouter",
-    "ui.move_up": "Monter", "ui.no_items": "Aucun équipement.", "ui.values_title": "Valeurs affichées (badges)", "ui.add_value": "Ajouter une valeur",
+    "ui.move_up": "Monter", "ui.no_items": "Aucun équipement.", "ui.no_parent": "Aucune", "ui.zoom_in": "Zoom avant", "ui.zoom_out": "Zoom arrière", "ui.zoom_reset": "Revenir à 100 %", "ui.values_title": "Valeurs affichées (badges)", "ui.add_value": "Ajouter une valeur",
     "ui.no_pipes": "Aucun tuyau. Astuce : sélectionne un équipement puis Maj + clic sur un autre dans le plan.", "ui.reverse_pipe": "Inverser départ / arrivée", "ui.add_pipe": "Ajouter un tuyau",
     "ui.pipe_title": "Tuyau : {a} → {b}", "ui.clear_points": "Effacer les points (tracé auto)", "ui.new_bypass": "By-pass {n}",
     "err.items": "irrigation-hydraulic-card : la liste « items » est obligatoire.", "err.item": "items[{i}] : élément invalide.", "err.type": "items[{i}] : type « {t} » inconnu. Types : {list}",
@@ -272,6 +272,26 @@ function setBox(it, x, y, w, h) {
   it.points = pts.map(([px, py]) => [r2(x + (px - b.x) * sx), r2(y + (py - b.y) * sy)]);
   delete it.at; delete it.size;
 }
+// Arborescence : un équipement avec « parent » (zone arrosée ou cadre) a des coordonnées relatives
+// au coin haut-gauche de son parent, et le suit quand on le déplace.
+const PARENT_TYPES = new Set(["area", "zone"]);
+const canHaveParent = (it) => !!it && !PARENT_TYPES.has(it.type);
+function localGeo(it) {
+  if (isPoly(it)) return polyBox(polyPts(it));
+  const d = TYPES[it.type]?.size || [40, 40];
+  const at = Array.isArray(it.at) ? it.at : [0, 0];
+  const sz = Array.isArray(it.size) ? it.size : d;
+  return { x: Number(at[0]) || 0, y: Number(at[1]) || 0, w: Number(sz[0]) || d[0], h: Number(sz[1]) || d[1] };
+}
+// Origine (coin haut-gauche absolu) du parent d'un équipement, [0, 0] sans parent.
+function parentOrigin(find, it, depth = 0) {
+  if (!canHaveParent(it) || it.parent == null || it.parent === "" || depth > 8) return [0, 0];
+  const p = find(String(it.parent));
+  if (!p || p === it) return [0, 0];
+  const g = localGeo(p), o = parentOrigin(find, p, depth + 1);
+  return [g.x + o[0], g.y + o[1]];
+}
+const finder = (items) => (id) => items.find((o) => String(o.id) === id);
 // Sommets d'un polygone tirés d'une boîte (rectangle, ou ellipse à 12 côtés).
 function boxPoly(g, ellipse) {
   if (!ellipse) return [[g.x, g.y], [g.x + g.w, g.y], [g.x + g.w, g.y + g.h], [g.x, g.y + g.h]];
@@ -547,6 +567,14 @@ ha-card{display:block;overflow:hidden;height:100%;box-sizing:border-box;containe
 .item.bpv{cursor:pointer}
 .item.bpv:hover svg{filter:drop-shadow(0 0 4px var(--primary-color))}
 .wrap{position:relative;overflow:hidden;margin:6px 12px 12px}
+.wrap.zoomed{overflow:auto;overscroll-behavior:contain}
+.sizer{position:absolute;left:0;top:0;pointer-events:none}
+.tools .zm{display:flex;gap:0;margin-left:4px}
+.tools .zm button{border-radius:0;padding:2px 6px}
+.tools .zm button:first-child{border-radius:14px 0 0 14px}
+.tools .zm button:last-child{border-radius:0 14px 14px 0}
+.tools .zm button+button{border-left:none}
+.tools .zm .zv{display:inline!important;min-width:34px;text-align:center}
 .stage{position:absolute;left:0;top:0;transform-origin:0 0;font-family:var(--ihc-font,inherit);user-select:none;-webkit-user-select:none}
 .stage.editing{touch-action:none}
 .stage.grid{background-image:linear-gradient(to right,rgba(127,127,127,.13) 1px,transparent 1px),linear-gradient(to bottom,rgba(127,127,127,.13) 1px,transparent 1px);background-size:10px 10px;outline:1px dashed rgba(127,127,127,.4)}
@@ -791,7 +819,7 @@ class IrrigationHydraulicCard extends HTMLElement {
 
   connectedCallback() {
     if (window.ResizeObserver && !this._ro) {
-      this._ro = new ResizeObserver(() => this._applyScale());
+      this._ro = new ResizeObserver(() => this._applyScale(true));
     }
     if (window.IntersectionObserver && !this._io) {
       this._io = new IntersectionObserver((ent) => {
@@ -899,12 +927,33 @@ class IrrigationHydraulicCard extends HTMLElement {
   _fluidColor(name) { const f = this._fluids(); return f[name] || col(name) || f.eau; }
   _grid() { return Number(this._config.grid_size) || 5; }
 
+  // Géométrie absolue (sans « this » : géométrie locale, relative au parent)
   _geo(it) {
-    if (isPoly(it)) return polyBox(polyPts(it));
-    const d = TYPES[it.type]?.size || [40, 40];
-    const at = Array.isArray(it.at) ? it.at : [0, 0];
-    const sz = Array.isArray(it.size) ? it.size : d;
-    return { x: Number(at[0]) || 0, y: Number(at[1]) || 0, w: Number(sz[0]) || d[0], h: Number(sz[1]) || d[1] };
+    const g = localGeo(it);
+    if (!this || !this._config || !it.parent) return g;
+    const o = parentOrigin(this._findItem(), it);
+    return { x: g.x + o[0], y: g.y + o[1], w: g.w, h: g.h };
+  }
+  _findItem() { const m = this._byId; return m && m.size ? (id) => m.get(id) : finder(this._config.items); }
+  _origin(it) { return parentOrigin(this._findItem(), it); }
+  // Les enfants d'un parent gardent leur place absolue quand l'origine du parent bouge de (dx, dy).
+  _keepChildren(id, dx, dy) {
+    if (!dx && !dy) return;
+    this._config.items.forEach((o) => {
+      if (canHaveParent(o) && String(o.parent ?? "") === String(id) && Array.isArray(o.at)) o.at = [r2(Number(o.at[0]) - dx), r2(Number(o.at[1]) - dy)];
+    });
+  }
+  // Ids d'un équipement et de tous ses descendants
+  _family(id) {
+    const out = new Set([String(id)]);
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const o of this._config.items) {
+        if (canHaveParent(o) && o.parent != null && out.has(String(o.parent)) && !out.has(String(o.id))) { out.add(String(o.id)); grew = true; }
+      }
+    }
+    return out;
   }
 
   _valveState(it) {
@@ -1152,7 +1201,7 @@ class IrrigationHydraulicCard extends HTMLElement {
     this.shadowRoot.innerHTML = `<style>${CARD_CSS}</style>
       <ha-card>
         <div class="hdr">${c.title ? `<div class="title">${esc(c.title)}</div>` : ""}<div class="tools"></div></div>
-        <div class="wrap"><div class="stage">
+        <div class="wrap"><div class="sizer"></div><div class="stage">
           <svg class="layer bgl" xmlns="http://www.w3.org/2000/svg"></svg>
           <svg class="layer pipes" xmlns="http://www.w3.org/2000/svg"></svg>
           <div class="items"></div>
@@ -1164,6 +1213,12 @@ class IrrigationHydraulicCard extends HTMLElement {
     const R = this.shadowRoot;
     this._root = R.querySelector("ha-card");
     this._wrap = R.querySelector(".wrap");
+    this._sizer = R.querySelector(".sizer");
+    this._wrap.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      this._setZoom((this._zoom || 1) * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e);
+    }, { passive: false });
     this._stage = R.querySelector(".stage");
     this._pipesEl = R.querySelector(".pipes");
     this._bgEl = R.querySelector(".bgl");
@@ -1185,6 +1240,8 @@ class IrrigationHydraulicCard extends HTMLElement {
     this._toolsEl.addEventListener("click", (e) => {
       const bpb = e.target.closest("button[data-bp]");
       if (bpb) { this._toggleBypass(bpb.dataset.bp); return; }
+      const zb = e.target.closest("button[data-z]");
+      if (zb) { const z = this._zoom || 1; this._setZoom(zb.dataset.z === "in" ? z * 1.25 : zb.dataset.z === "out" ? z / 1.25 : 1); return; }
       const b = e.target.closest("button[data-t]");
       if (!b) return;
       const k = b.dataset.t;
@@ -1229,9 +1286,14 @@ class IrrigationHydraulicCard extends HTMLElement {
       const on = this._bpActive(bp);
       return `<button data-bp="${esc(bp.id)}" class="bp${on ? " on act" : ""}" title="${esc(bp.name || bp.id)} : ${on ? T("ui.on") : T("ui.off")}"><ha-icon icon="${on ? "mdi:source-branch-check" : "mdi:source-branch"}"></ha-icon><span>${esc(bp.name || bp.id)}</span></button>`;
     }).join("") : "";
-    const allTools = (bps ? `<div class="bps">${bps}</div>` : "") + tools;
+    const z = this._zoom || 1;
+    const zoom = c.show_zoom !== false ? `<div class="zm">
+      <button data-z="out" title="${esc(T("ui.zoom_out"))}"><ha-icon icon="mdi:magnify-minus-outline"></ha-icon></button>
+      <button data-z="reset" class="${z !== 1 ? "on" : ""}" title="${esc(T("ui.zoom_reset"))}"><span class="zv">${Math.round(z * 100)} %</span></button>
+      <button data-z="in" title="${esc(T("ui.zoom_in"))}"><ha-icon icon="mdi:magnify-plus-outline"></ha-icon></button></div>` : "";
+    const allTools = (bps ? `<div class="bps">${bps}</div>` : "") + tools + zoom;
     if (this._toolsHtml !== allTools) { this._toolsEl.innerHTML = allTools; this._toolsHtml = allTools; }
-    this._hdr.hidden = !c.title && !showT && !bps;
+    this._hdr.hidden = !c.title && !showT && !bps && c.show_zoom === false;
 
     this._patch(this._pipesEl, (c.pipes || []).map((p, i) => ({ key: `p${i}`, html: p ? this._pipeHtml(p, i) : "" })), true);
     this._patch(this._itemsEl, c.items.map((it, i) => ({ key: `i${it.id}`, html: this._itemHtml(it, i) })));
@@ -1255,15 +1317,52 @@ class IrrigationHydraulicCard extends HTMLElement {
     return `<image href="${esc(img)}" x="${num(at[0]) ?? 0}" y="${num(at[1]) ?? 0}" width="${num(sz[0]) ?? W}" height="${num(sz[1]) ?? H}" preserveAspectRatio="${fit}"${op != null ? ` opacity="${clamp(op, 0, 1)}"` : ""}/>`;
   }
 
-  _applyScale() {
+  _applyScale(fromResize) {
     if (!this._wrap || !this._W) return;
-    const cw = this._wrap.clientWidth;
-    let s = this._config.scale && this._config.scale !== "auto" ? Number(this._config.scale) || 1 : cw ? cw / this._W : 1;
-    if (this._config.max_scale) s = Math.min(s, Number(this._config.max_scale));
-    if (this._maxH > 0) s = Math.min(s, this._maxH / this._H);
+    const z = this._zoom || 1;
+    let cw = this._wrap.clientWidth;
+    // Anti-oscillation : quand la hauteur de la carte fait apparaître puis disparaître la barre de défilement
+    // de la page, la largeur alterne entre deux valeurs à chaque image (page figée). On garde alors la plus petite.
+    if (fromResize) {
+      const now = Date.now();
+      const hist = (this._cwHist = (this._cwHist || []).filter((h) => now - h[1] < 1000));
+      if (!hist.length || hist[hist.length - 1][0] !== cw) hist.push([cw, now]);
+      if (hist.length > 6) hist.shift();
+      const l = hist.map((h) => h[0]).slice(-4);
+      if (l.length === 4 && l[0] === l[2] && l[1] === l[3] && l[0] !== l[1] && Math.abs(l[0] - l[1]) <= 40) this._cwLock = [Math.min(l[0], l[1]), Math.max(l[0], l[1])];
+    }
+    if (this._cwLock && (cw === this._cwLock[0] || cw === this._cwLock[1])) cw = this._cwLock[0];
+    else this._cwLock = null;
+    if (z > 1 && this._fitW) cw = this._fitW; // zoomé : la barre de défilement de la carte ne change pas l'échelle de base
+    let fit = this._config.scale && this._config.scale !== "auto" ? Number(this._config.scale) || 1 : cw ? cw / this._W : 1;
+    if (this._config.max_scale) fit = Math.min(fit, Number(this._config.max_scale));
+    if (this._maxH > 0) fit = Math.min(fit, this._maxH / this._H);
+    if (z <= 1) this._fitW = cw;
+    const s = fit * z;
+    const key = `${s}|${fit}|${z}|${this._W}|${this._H}`;
+    if (key === this._scaleKey) return;
+    this._scaleKey = key;
     this._scale = s;
     this._stage.style.transform = `scale(${s})`;
-    this._wrap.style.height = `${Math.ceil(this._H * s)}px`;
+    this._wrap.classList.toggle("zoomed", z > 1);
+    if (this._sizer) { this._sizer.style.width = `${Math.ceil(this._W * s)}px`; this._sizer.style.height = `${Math.ceil(this._H * s)}px`; }
+    this._wrap.style.height = `${Math.ceil(this._H * Math.min(s, fit))}px`;
+  }
+
+  // Zoom de la vue (boutons +/- ou Ctrl + molette), centré sur le pointeur ou sur le centre visible.
+  _setZoom(z, ev) {
+    z = clamp(Math.round(z * 100) / 100, 0.5, 6);
+    if (Math.abs(z - 1) < 0.04) z = 1;
+    const old = this._scale || 1, w = this._wrap;
+    const r = w.getBoundingClientRect();
+    const ax = ev ? ev.clientX - r.left : w.clientWidth / 2, ay = ev ? ev.clientY - r.top : w.clientHeight / 2;
+    const cx = (w.scrollLeft + ax) / old, cy = (w.scrollTop + ay) / old;
+    this._zoom = z;
+    this._toolsHtml = null;
+    this._render();
+    const s = this._scale;
+    w.scrollLeft = Math.max(0, cx * s - ax);
+    w.scrollTop = Math.max(0, cy * s - ay);
   }
 
   _patch(container, entries, svg = false) {
@@ -1414,7 +1513,11 @@ class IrrigationHydraulicCard extends HTMLElement {
         const idx = Number(itEl.dataset.item);
         if (e.shiftKey && this._sel?.kind === "item" && this._sel.idx !== idx) { this._connect(this._sel.idx, idx); return; }
         const g = this._geo(cfg.items[idx]);
-        this._drag = { mode: "move", idx, start: p, orig: [g.x, g.y], w: g.w, h: g.h, pts: isPoly(cfg.items[idx]) ? polyPts(cfg.items[idx]) : null };
+        const mit = cfg.items[idx];
+        const fam = this._family(mit.id);
+        // tuyaux internes à la famille (zone + ses arroseurs) : leurs points suivent le déplacement
+        const inner = fam.size > 1 ? (cfg.pipes || []).map((pp, k) => [pp, k]).filter(([pp]) => pp && Array.isArray(pp.points) && fam.has(String(pp.start)) && fam.has(String(pp.end))).map(([pp, k]) => [k, pp.points.map((a) => [Number(a[0]), Number(a[1])])]) : [];
+        this._drag = { mode: "move", idx, start: p, orig: [g.x, g.y], w: g.w, h: g.h, pts: isPoly(mit) ? polyPts(mit) : null, origin: this._origin(mit), inner };
         if (!(this._sel?.kind === "item" && this._sel.idx === idx)) this._select({ kind: "item", idx });
       } else if (pEl) {
         this._select({ kind: "pipe", idx: Number(pEl.dataset.pipe) });
@@ -1436,23 +1539,33 @@ class IrrigationHydraulicCard extends HTMLElement {
     const cfg = this._config;
     if (d.mode === "move") {
       const it = cfg.items[d.idx];
+      let ox, oy;
       if (d.pts) {
         // polygone : on cale le coin haut-gauche sur la grille et on translate tous les sommets
-        const ox = this._snap(d.orig[0] + dx, free) - d.orig[0], oy = this._snap(d.orig[1] + dy, free) - d.orig[1];
+        ox = this._snap(d.orig[0] + dx, free) - d.orig[0]; oy = this._snap(d.orig[1] + dy, free) - d.orig[1];
         it.points = d.pts.map(([px, py]) => [r2(px + ox), r2(py + oy)]);
       } else {
         const cx = this._snap(d.orig[0] + dx + d.w / 2, free), cy = this._snap(d.orig[1] + dy + d.h / 2, free);
-        it.at = [r2(cx - d.w / 2), r2(cy - d.h / 2)];
+        ox = r2(cx - d.w / 2) - d.orig[0]; oy = r2(cy - d.h / 2) - d.orig[1];
+        // coordonnées stockées relatives au parent
+        it.at = [r2(cx - d.w / 2 - d.origin[0]), r2(cy - d.h / 2 - d.origin[1])];
       }
+      d.inner.forEach(([k, pts]) => { cfg.pipes[k].points = pts.map(([px, py]) => [r2(px + ox), r2(py + oy)]); });
     } else if (d.mode === "resize") {
       const it = cfg.items[d.idx];
       const w = Math.max(8, this._snap(d.orig[0] + dx, free)), h = Math.max(8, this._snap(d.orig[1] + dy, free));
       if (isPoly(it)) {
         const b = polyBox(polyPts(it));
         setBox(it, b.x, b.y, w, h);
+        const b1 = polyBox(polyPts(it));
+        this._keepChildren(it.id, b1.x - b.x, b1.y - b.y);
       } else it.size = [w, h];
     } else if (d.mode === "vx") {
-      cfg.items[d.idx].points[d.k] = [this._snap(d.orig[0] + dx, free), this._snap(d.orig[1] + dy, free)];
+      const it = cfg.items[d.idx];
+      const b0 = polyBox(polyPts(it));
+      it.points[d.k] = [this._snap(d.orig[0] + dx, free), this._snap(d.orig[1] + dy, free)];
+      const b1 = polyBox(polyPts(it));
+      this._keepChildren(it.id, b1.x - b0.x, b1.y - b0.y);
     } else if (d.mode === "pt") {
       cfg.pipes[d.idx].points[d.k] = [this._snap(d.orig[0] + dx, free), this._snap(d.orig[1] + dy, free)];
     } else if (d.mode === "end") {
@@ -1548,7 +1661,10 @@ class IrrigationHydraulicCard extends HTMLElement {
       }
       pts.splice(best + 1, 0, [this._snap(p[0]), this._snap(p[1])]);
     }
+    const b0 = polyBox(polyPts(it));
     it.points = pts;
+    const b1 = polyBox(polyPts(it));
+    this._keepChildren(it.id, b1.x - b0.x, b1.y - b0.y);
     this._render(); this._emitChange();
   }
 
@@ -1735,6 +1851,10 @@ function itemSchema(type, cfg) {
     grid([{ name: "id", required: true, selector: TXT }, { name: "name", selector: TXT }]),
     grid([{ name: "x", selector: NUM() }, { name: "y", selector: NUM() }, { name: "w", selector: NUM(1, 4) }, { name: "h", selector: NUM(1, 4) }]),
   ];
+  if (!PARENT_TYPES.has(type)) {
+    const parents = (cfg?.items || []).filter((o) => PARENT_TYPES.has(o.type)).map((o) => ({ value: String(o.id), label: `${o.name || o.id} (${o.id})` }));
+    s.push({ name: "parent", selector: sel([{ value: "", label: T("ui.no_parent") }, ...parents]) });
+  }
   if (type === "zone") { s.push({ name: "color", selector: TXT }); return s; }
   if (type === "label") {
     s.push(grid([{ name: "font_size", selector: NUM(1, 6, 80) }, { name: "align", selector: opts("align", ["left", "center", "right"]) }, { name: "bold", selector: { boolean: {} } }]), { name: "color", selector: TXT });
@@ -1847,9 +1967,10 @@ const EDITOR_CSS = `
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--divider-color);margin-bottom:12px}
 .tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:8px 12px;color:var(--secondary-text-color);cursor:pointer;font:inherit;font-weight:500}
 .tabs button.on{color:var(--primary-color);border-bottom-color:var(--primary-color)}
-.list{display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--divider-color);border-radius:8px;padding:4px;margin-bottom:8px}
+.list{position:relative;display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--divider-color);border-radius:8px;padding:4px;margin-bottom:8px}
 .row{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:13px}
 .row:hover{background:var(--secondary-background-color)}
+.row.child ha-icon:first-child{--mdc-icon-size:16px}
 .row.on{background:rgba(var(--rgb-primary-color,3,169,244),.14)}
 .row .grow{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .muted{color:var(--secondary-text-color);font-size:11px}
@@ -2027,7 +2148,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     const c = this._config;
     const selIt = this._sel?.kind === "item" ? c.items[this._sel.idx] : null;
     const key = JSON.stringify([
-      this._tab, this._sel, c.items.map((i) => [i.id, i.type, i.name, (i.badges || []).length]), (c.pipes || []).map((p) => [p.start, p.end, p.fluid]),
+      this._tab, this._sel, c.items.map((i) => [i.id, i.type, i.name, (i.badges || []).length, i.parent]), (c.pipes || []).map((p) => [p.start, p.end, p.fluid]),
       selIt?.type, Object.keys(c.fluids || {}), (c.bypasses || []).map((b) => b.id),
     ]);
     if (key !== this._key) { this._key = key; this._buildPanel(); }
@@ -2150,9 +2271,22 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     const list = document.createElement("div");
     list.className = "list";
     if (!c.items.length) list.innerHTML = `<div class="empty">${esc(T("ui.no_items"))}</div>`;
-    c.items.forEach((it, i) => {
+    // arborescence : chaque zone est suivie de ses équipements (indentés)
+    const ids = new Set(c.items.map((o) => String(o.id)));
+    const isChild = (o) => canHaveParent(o) && o.parent != null && o.parent !== "" && ids.has(String(o.parent)) && String(o.parent) !== String(o.id);
+    const order = [];
+    const seen = new Set();
+    const visit = (it, i, depth) => {
+      if (seen.has(i) || depth > 8) return;
+      seen.add(i); order.push([it, i, depth]);
+      c.items.forEach((o, j) => { if (isChild(o) && String(o.parent) === String(it.id)) visit(o, j, depth + 1); });
+    };
+    c.items.forEach((it, i) => { if (!isChild(it)) visit(it, i, 0); });
+    c.items.forEach((it, i) => { if (!seen.has(i)) visit(it, i, 0); });
+    order.forEach(([it, i, depth]) => {
       const row = document.createElement("div");
-      row.className = `row${this._sel?.kind === "item" && this._sel.idx === i ? " on" : ""}`;
+      row.className = `row${this._sel?.kind === "item" && this._sel.idx === i ? " on" : ""}${depth ? " child" : ""}`;
+      if (depth) row.style.paddingLeft = `${6 + depth * 20}px`;
       row.innerHTML = `<ha-icon icon="${TYPES[it.type]?.icon || "mdi:help"}"></ha-icon><span class="grow">${esc(it.name || it.id)} <span class="muted">${esc(it.id)} · ${esc(T(`type.${it.type}`))}</span></span>`;
       row.addEventListener("click", () => this._setSel({ kind: "item", idx: i }));
       row.append(
@@ -2164,6 +2298,12 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       list.appendChild(row);
     });
     this._panel.appendChild(list);
+    // l'équipement sélectionné (sur le plan ou dans la liste) est amené au centre de la liste
+    const onRow = list.querySelector(".row.on");
+    if (onRow) {
+      const top = onRow.offsetTop, bottom = top + onRow.offsetHeight;
+      if (top < list.scrollTop || bottom > list.scrollTop + list.clientHeight) list.scrollTop = Math.max(0, top - (list.clientHeight - onRow.offsetHeight) / 2);
+    }
 
     const add = document.createElement("div");
     add.className = "add";
@@ -2227,6 +2367,8 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     const it = this._config.items[idx];
     const oldId = String(it.id), oldType = it.type;
     const oldG = IrrigationHydraulicCard.prototype._geo.call(null, it), wasPoly = isPoly(it), oldShape = it.shape;
+    const find = finder(this._config.items);
+    const oldParent = String(it.parent ?? ""), oldOrigin = parentOrigin(find, it);
     for (const n of names) {
       if (["x", "y", "w", "h", "bdx", "bdy"].includes(n)) continue;
       let val = v[n];
@@ -2252,6 +2394,15 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       return;
     }
     if (v.x != null || v.y != null) it.at = [Number(v.x) || 0, Number(v.y) || 0];
+    // changement de zone parente : l'équipement garde sa place sur le plan, ses X / Y deviennent relatifs au nouveau parent
+    if (!canHaveParent(it) || it.parent === "" || String(it.parent ?? "") === String(it.id)) delete it.parent;
+    if (String(it.parent ?? "") !== oldParent) {
+      const p = it.parent != null ? find(String(it.parent)) : null;
+      if (it.parent != null && (!p || !PARENT_TYPES.has(p.type))) delete it.parent;
+      const no = parentOrigin(find, it);
+      it.at = [r2(oldG.x + oldOrigin[0] - no[0]), r2(oldG.y + oldOrigin[1] - no[1])];
+      this._commit(); this._sync(); return;
+    }
     const def = TYPES[it.type]?.size || [40, 40];
     if (v.w != null || v.h != null) {
       const sz = [Number(v.w) || def[0], Number(v.h) || def[1]];
@@ -2265,6 +2416,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
   }
 
   _renameRefs(a, b) {
+    this._config.items.forEach((o) => { if (o.parent != null && String(o.parent) === a) o.parent = b; });
     (this._config.bypasses || []).forEach((bp) => {
       ["line", "bypass"].forEach((k) => { if (bp[k]) bp[k] = [].concat(bp[k]).map((v) => (String(v) === a ? b : v)); });
     });
@@ -2313,6 +2465,14 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
   _delItem(i) {
     const c = this._config;
     const id = String(c.items[i].id);
+    // les enfants de l'équipement supprimé repassent en coordonnées absolues (place inchangée)
+    const find = finder(c.items);
+    c.items.forEach((o) => {
+      if (o.parent == null || String(o.parent) !== id) return;
+      const org = parentOrigin(find, o), g = localGeo(o);
+      o.at = [r2(g.x + org[0]), r2(g.y + org[1])];
+      delete o.parent;
+    });
     c.items.splice(i, 1);
     c.pipes = (c.pipes || []).filter((p) => String(p.start) !== id && String(p.end) !== id);
     c.pipes.forEach((p) => { if (p.valves) { p.valves = [].concat(p.valves).filter((v) => String(v).split(":")[0] !== id); if (!p.valves.length) delete p.valves; } });

@@ -7,6 +7,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
+### Added
+- Item tree: any item can have a `parent` (a watered `area` or a `zone` frame). Its `at` is then relative to the parent's top-left corner, so moving the zone moves its sprinklers. In the visual editor, the *Parent zone* field attaches an item without moving it; the item list shows each zone with its items indented below it. Moving a zone also moves the waypoints of the pipes between its own items, and editing a polygon's corners leaves its sprinklers in place.
+- Zoom buttons (− / 100 % / +) on the plan, and Ctrl + mouse wheel. When zoomed in, the plan scrolls inside the card. `show_zoom: false` hides the buttons.
+- Selecting an item on the plan scrolls the editor's item list to it.
+
+*Ajouté : arborescence zones / arroseurs (`parent`, coordonnées relatives, la zone entraîne ses arroseurs ; champ « Zone parente » et liste en arbre dans l'éditeur) ; boutons de zoom − / 100 % / + sur le plan et Ctrl + molette ; la liste des équipements défile jusqu'à l'équipement sélectionné sur le plan.*
+
+### Fixed
+- The page could freeze ("page not responding"): when the card's height made the page scrollbar appear and disappear, the card resized itself in a loop. The card now detects this and keeps a stable size.
+
+*Corrigé : la page pouvait se figer (« page ne répondant pas ») quand la hauteur de la carte faisait apparaître puis disparaître la barre de défilement : la carte se redimensionnait en boucle.*
+
 ## [1.1.0] - 2026-12-02
 
 ### Added

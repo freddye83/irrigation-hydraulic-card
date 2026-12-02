@@ -12,6 +12,8 @@ Même moteur que sa carte sœur [pool-hydraulic-card](https://github.com/freddye
 
 - **Plan du terrain en fond** : n'importe quelle image (plan cadastral, vue satellite recadrée, dessin), avec opacité, ajustement et position.
 - **Zones arrosées polygonales** qui suivent le contour réel d'une pelouse ou d'un massif, modifiables sommet par sommet.
+- **Arborescence** : les arroseurs rattachés à leur zone (`parent`) ont des coordonnées relatives et la suivent quand on la déplace.
+- **Zoom** − / + sur le plan (et Ctrl + molette).
 - **Équipements libres** : 26 types placés et dimensionnés au pixel, en nombre illimité, y compris **plusieurs programmateurs**.
 - **Arroseurs avec leur portée** :
   - tuyères et micro-asperseurs avec angle et direction ;
@@ -68,7 +70,7 @@ Copie `dist/irrigation-hydraulic-card.js` dans `/config/www/` et ajoute la resso
 Les options sont détaillées dans le [README anglais](README.md#configuration). En résumé :
 
 - `background` : `image`, `opacity`, `fit` (`contain`, `cover`, `stretch`), `at` / `size`.
-- `items` : chaque équipement a `type`, `id`, `name`, `at`, `size`, `entity` et ses options propres :
+- `items` : chaque équipement a `type`, `id`, `name`, `at`, `size`, `entity`, `parent` (zone ou cadre dont il suit les déplacements, `at` devient relatif à son coin haut-gauche) et ses options propres :
   - `area` (zone arrosée) : `color`, `shape` (`polygon`, `rounded`, `rect`, `ellipse`), `points` (sommets `[[x, y], …]` en coordonnées du plan, remplacent `at` / `size`), `opacity` ;
   - `controller` : `stations` ;
   - `solenoid` (électrovanne) ;

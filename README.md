@@ -16,6 +16,8 @@ It uses the same engine as its sister card [pool-hydraulic-card](https://github.
 - **Plot plan as background**: any image (cadastral plan, cropped satellite view, drawing). You can set its opacity, its fit and where it sits on the canvas.
 - **Free equipment**: 26 item types, each placed and sized at the pixel (list below). Any number of each, including **several controllers**.
 - **Polygonal watered areas** that follow the real outline of a lawn or a bed, edited corner by corner.
+- **Item tree**: sprinklers attached to their zone (`parent`) use coordinates relative to it and follow it when it moves.
+- **Zoom** buttons on the plan (and Ctrl + mouse wheel).
 - **Sprinklers that show their coverage**: spray heads and micro-sprinklers with an arc and a direction, and rotors whose jet sweeps that arc. Drip lines can have several parallel lines.
 - **Pipes** between items with free waypoints. Fluids are mains, rain or well water, fertiliser, drain, control wire and power. A pipe flows when its entities are on (all of them, or at least one), when the solenoid valves it crosses are open, or always.
 - **Controllers** with one LED per station, wired to their valves.
@@ -98,10 +100,11 @@ pipes:
 | `grid_size`, `pipe_width`, `line_radius`, `flow_speed` | `5`, `8`, `8`, `40` | Editor grid, pipe look, flow speed |
 | `scale`, `max_scale`, `font` | | Fixed scale, maximum scale, font |
 | `show_toggles`, `animations`, `show_values`, `debug` | | Header buttons and their default state |
+| `show_zoom` | `true` | Zoom buttons (− / 100 % / +) on the plan |
 
 ### Items
 
-Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `entity`, `on_state`, `on_above`, `status_entity`, `alarm_entity`, `alarm_state`, `label_position` (`bottom`, `top`, `left`, `right`, `inside`, `none`), `fluid`, `accent_color`, `badges`, `badges_offset`, `tap_action`.
+Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `parent` (id of an `area` or `zone`: `at` becomes relative to its top-left corner and the item follows it), `entity`, `on_state`, `on_above`, `status_entity`, `alarm_entity`, `alarm_state`, `label_position` (`bottom`, `top`, `left`, `right`, `inside`, `none`), `fluid`, `accent_color`, `badges`, `badges_offset`, `tap_action`.
 
 | Type | What it is | Specific options |
 |---|---|---|
