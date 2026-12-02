@@ -4,7 +4,7 @@
  * tuyaux tracés point par point, plusieurs contrôleurs, éditeur visuel complet.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "1.0.1";
+const IHC_VERSION = "1.1.0";
 const CARD_TAG = "irrigation-hydraulic-card";
 const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
@@ -46,7 +46,7 @@ const I18N = {
     "f.arc": "Spray arc (°)", "f.lines": "Number of lines", "f.spacing": "Dripper spacing (px)", "f.outlets": "Outlets", "f.flip": "Outlets on top",
     "f.shape": "Shape", "f.opacity": "Opacity", "f.stations": "Stations (zone entities, LEDs)",
     "f.bg_image": "Plan image (/local/…)", "f.bg_opacity": "Opacity", "f.bg_fit": "Fit", "f.bg_x": "Plan X", "f.bg_y": "Plan Y", "f.bg_w": "Plan width", "f.bg_h": "Plan height",
-    "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Rounded", "opt.shape.ellipse": "Ellipse",
+    "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Rounded", "opt.shape.ellipse": "Ellipse", "opt.shape.polygon": "Polygon",
     "opt.fit.contain": "Whole image", "opt.fit.cover": "Fill (crop)", "opt.fit.stretch": "Stretch",
     "ui.background": "Plot plan (background)",
     "ui.background_hint": "Put the image in /config/www/ (for example /config/www/plans/plot.png) and enter /local/plans/plot.png. Empty X/Y/width/height = whole card.",
@@ -80,7 +80,7 @@ const I18N = {
     "opt.storage.system": "Shared (all devices and users)", "opt.storage.user": "Per user", "opt.storage.local": "This browser only",
     "ui.animations": "Animations", "ui.values": "Values", "ui.grid": "Grid", "ui.on": "on", "ui.off": "off", "ui.click_toggle": "click to toggle",
     "ui.unavailable": "unavail.", "ui.fullscreen": "Full screen", "ui.fullscreen_exit": "Exit full screen", "ui.fullscreen_title": "Interactive plan in full screen (Esc to exit)",
-    "ui.hint": "Interactive plan: drag an item to move it, drag the handle at the bottom-right to resize it. <b>Shift + click</b> a second item: creates a pipe. Selected pipe: drag the points / ends (drop an end on an item to reconnect it), <b>double-click</b> the pipe: adds a point, a point: removes it. <b>Alt</b>: move without the grid.",
+    "ui.hint": "Interactive plan: drag an item to move it, drag the handle at the bottom-right to resize it. <b>Shift + click</b> a second item: creates a pipe. Selected pipe: drag the points / ends (drop an end on an item to reconnect it), <b>double-click</b> the pipe: adds a point, a point: removes it. <b>Alt</b>: move without the grid. Selected polygonal zone: drag a corner to move it, drag a small middle dot to add a corner, <b>double-click</b> a corner: removes it.",
     "ui.tab_general": "General", "ui.tab_items": "Items", "ui.tab_pipes": "Pipes", "ui.bypasses": "Bypasses", "ui.add_bypass": "Add a bypass",
     "ui.bypass_hint": "A click on a valve of the group (or on its button) toggles the whole bypass: line valves closed, bypass valves open. The position is stored as set above (\"Shared\" needs an administrator account to change it).",
     "ui.delete": "Delete", "ui.move_up_below": "Move up (drawn below)", "ui.move_down_above": "Move down (drawn on top)", "ui.duplicate": "Duplicate", "ui.add": "Add",
@@ -107,7 +107,7 @@ const I18N = {
     "f.arc": "Angle d'arrosage (°)", "f.lines": "Nombre de lignes", "f.spacing": "Écart des goutteurs (px)", "f.outlets": "Sorties", "f.flip": "Sorties en haut",
     "f.shape": "Forme", "f.opacity": "Opacité", "f.stations": "Stations (entités des zones, voyants)",
     "f.bg_image": "Image du plan (/local/…)", "f.bg_opacity": "Opacité", "f.bg_fit": "Ajustement", "f.bg_x": "Plan X", "f.bg_y": "Plan Y", "f.bg_w": "Largeur du plan", "f.bg_h": "Hauteur du plan",
-    "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Arrondi", "opt.shape.ellipse": "Ellipse",
+    "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Arrondi", "opt.shape.ellipse": "Ellipse", "opt.shape.polygon": "Polygone",
     "opt.fit.contain": "Image entière", "opt.fit.cover": "Remplir (rogner)", "opt.fit.stretch": "Étirer",
     "ui.background": "Plan du terrain (fond)",
     "ui.background_hint": "Copie l'image dans /config/www/ (par exemple /config/www/plans/terrain.png) puis saisis /local/plans/terrain.png. X/Y/largeur/hauteur vides = toute la carte.",
@@ -141,7 +141,7 @@ const I18N = {
     "opt.storage.system": "Partagée (tous appareils et utilisateurs)", "opt.storage.user": "Par utilisateur", "opt.storage.local": "Ce navigateur seulement",
     "ui.animations": "Animations", "ui.values": "Valeurs", "ui.grid": "Grille", "ui.on": "activé", "ui.off": "désactivé", "ui.click_toggle": "cliquer pour basculer",
     "ui.unavailable": "indispo.", "ui.fullscreen": "Plein écran", "ui.fullscreen_exit": "Quitter le plein écran", "ui.fullscreen_title": "Plan interactif en plein écran (Échap pour quitter)",
-    "ui.hint": "Plan interactif : glisser un équipement pour le déplacer, poignée en bas à droite pour le redimensionner. <b>Maj + clic</b> sur un 2ᵉ équipement : crée un tuyau. Tuyau sélectionné : glisser les points / extrémités (déposer une extrémité sur un équipement pour la rebrancher), <b>double-clic</b> sur le tuyau : ajoute un point, sur un point : le supprime. <b>Alt</b> : déplacement sans grille.",
+    "ui.hint": "Plan interactif : glisser un équipement pour le déplacer, poignée en bas à droite pour le redimensionner. <b>Maj + clic</b> sur un 2ᵉ équipement : crée un tuyau. Tuyau sélectionné : glisser les points / extrémités (déposer une extrémité sur un équipement pour la rebrancher), <b>double-clic</b> sur le tuyau : ajoute un point, sur un point : le supprime. <b>Alt</b> : déplacement sans grille. Zone polygonale sélectionnée : glisser un sommet pour le déplacer, glisser un petit point au milieu d'un côté pour ajouter un sommet, <b>double-clic</b> sur un sommet : le supprime.",
     "ui.tab_general": "Général", "ui.tab_items": "Équipements", "ui.tab_pipes": "Tuyaux", "ui.bypasses": "By-pass", "ui.add_bypass": "Ajouter un by-pass",
     "ui.bypass_hint": "Un clic sur une vanne du groupe (ou sur son bouton) bascule tout le by-pass : vannes de ligne fermées, vannes de by-pass ouvertes. La position est mémorisée selon le réglage ci-dessus (« Partagée » nécessite un compte administrateur pour modifier).",
     "ui.delete": "Supprimer", "ui.move_up_below": "Monter (dessous)", "ui.move_down_above": "Descendre (dessus)", "ui.duplicate": "Dupliquer", "ui.add": "Ajouter",
@@ -256,6 +256,29 @@ const rgbOf = (a) =>
     ? `rgb(${a.slice(0, 3).map((n) => Math.max(0, Math.min(255, Math.round(Number(n))))).join(",")})`
     : null;
 const r2 = (v) => Math.round(v * 100) / 100;
+// Zones polygonales : « points » en coordonnées absolues du plan ; « at » / « size » en sont déduits.
+const isPoly = (it) => !!it && it.type === "area" && Array.isArray(it.points) && it.points.filter((a) => Array.isArray(a)).length >= 3;
+const polyPts = (it) => it.points.filter((a) => Array.isArray(a)).map((a) => [Number(a[0]) || 0, Number(a[1]) || 0]);
+function polyBox(pts) {
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const x = Math.min(...xs), y = Math.min(...ys);
+  return { x, y, w: Math.max(1, Math.max(...xs) - x), h: Math.max(1, Math.max(...ys) - y) };
+}
+// Place un équipement dans la boîte x, y, w, h (pour un polygone : translation + mise à l'échelle des sommets).
+function setBox(it, x, y, w, h) {
+  if (!isPoly(it)) { it.at = [x, y]; if (w != null) it.size = [w, h]; return; }
+  const pts = polyPts(it), b = polyBox(pts);
+  const sx = w != null ? w / b.w : 1, sy = h != null ? h / b.h : 1;
+  it.points = pts.map(([px, py]) => [r2(x + (px - b.x) * sx), r2(y + (py - b.y) * sy)]);
+  delete it.at; delete it.size;
+}
+// Sommets d'un polygone tirés d'une boîte (rectangle, ou ellipse à 12 côtés).
+function boxPoly(g, ellipse) {
+  if (!ellipse) return [[g.x, g.y], [g.x + g.w, g.y], [g.x + g.w, g.y + g.h], [g.x, g.y + g.h]];
+  const out = [];
+  for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; out.push([Math.round(g.x + g.w / 2 + (g.w / 2) * Math.cos(a)), Math.round(g.y + g.h / 2 + (g.h / 2) * Math.sin(a))]); }
+  return out;
+}
 const ENTITY_RE = /^[a-z_]+\.[a-z0-9_]+$/;
 const uidOf = (s) => String(s).replace(/[^a-zA-Z0-9_-]/g, "_");
 
@@ -648,6 +671,11 @@ svg.layer{position:absolute;left:0;top:0;overflow:visible}
 @keyframes ihcdrop{0%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:0;transform:translateY(7px)}}
 @keyframes ihcrain{to{stroke-dashoffset:-8}}
 @keyframes ihcarea{50%{filter:brightness(1.25)}}
+.item.t-area.poly{border:none;overflow:visible;pointer-events:none;background:none}
+.item.t-area.poly .pg{position:absolute;left:0;top:0;overflow:visible}
+.item.t-area.poly polygon{fill:var(--ac);fill-opacity:var(--ao,.16);stroke:var(--ac);stroke-width:2;stroke-dasharray:7 5;stroke-linejoin:round;pointer-events:visiblePainted;cursor:pointer;transition:fill-opacity .5s}
+.item.t-area.poly.on polygon{stroke-dasharray:none;fill-opacity:calc(var(--ao,.16) + .2);animation:ihcarea 2.4s ease-in-out infinite}
+.editing .item.t-area.poly polygon{cursor:move}
 @keyframes ihcspin{to{transform:rotate(360deg)}}
 @keyframes ihcbub{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-22px)}}
 @keyframes ihcwave{to{transform:translateX(-50px)}}
@@ -688,6 +716,9 @@ svg.ovl .hdl{fill:var(--primary-color);stroke:#fff;stroke-width:1.5;pointer-even
 svg.ovl .hdl.rz{cursor:nwse-resize}
 svg.ovl .hdl.auto{fill:var(--ihc-body);stroke:var(--primary-color)}
 svg.ovl .hdl.end{fill:var(--accent-color,#ff9800)}
+svg.ovl .selp{fill:none;stroke:var(--primary-color);stroke-width:1.5;stroke-dasharray:4 3}
+svg.ovl .hdl.vx{cursor:move}
+svg.ovl .hdl.vmid{fill:var(--ihc-body);stroke:var(--primary-color);cursor:copy;opacity:.85}
 .coords{position:absolute;right:4px;bottom:2px;font-size:10px;color:var(--secondary-text-color);background:var(--ihc-body);padding:0 4px;border-radius:4px;pointer-events:none;opacity:.85}
 `;
 
@@ -869,6 +900,7 @@ class IrrigationHydraulicCard extends HTMLElement {
   _grid() { return Number(this._config.grid_size) || 5; }
 
   _geo(it) {
+    if (isPoly(it)) return polyBox(polyPts(it));
     const d = TYPES[it.type]?.size || [40, 40];
     const at = Array.isArray(it.at) ? it.at : [0, 0];
     const sz = Array.isArray(it.size) ? it.size : d;
@@ -999,6 +1031,12 @@ class IrrigationHydraulicCard extends HTMLElement {
     const da = `data-item="${i}"`;
     if (it.type === "zone") {
       return `<div class="${cls}" ${da} style="${base}${it.color ? `;border-color:${esc(col(it.color))}` : ""}"><div class="zcap" ${da}>${esc(it.name ?? "")}</div></div>`;
+    }
+    if (it.type === "area" && isPoly(it)) {
+      const ac = col(it.color) || "#66bb6a";
+      const op = num(it.opacity);
+      const pts = polyPts(it).map(([px, py]) => `${r2(px - g.x)},${r2(py - g.y)}`).join(" ");
+      return `<div class="${cls} poly" ${da} style="${base};--ac:${esc(ac)}${op != null ? `;--ao:${clamp(op, 0, 1)}` : ""}"><svg class="pg" width="${g.w}" height="${g.h}" viewBox="0 0 ${g.w} ${g.h}"><polygon ${da} points="${pts}"/></svg></div>`;
     }
     if (it.type === "area") {
       const ac = col(it.color) || "#66bb6a";
@@ -1307,6 +1345,16 @@ class IrrigationHydraulicCard extends HTMLElement {
       const it = this._config.items[s.idx];
       if (!it) return "";
       const g = this._geo(it);
+      if (isPoly(it)) {
+        const pts = polyPts(it);
+        let h = `<polygon class="selp" points="${pts.map((p) => p.join(",")).join(" ")}"/>`;
+        pts.forEach((a, k) => {
+          const b = pts[(k + 1) % pts.length];
+          h += `<circle class="hdl vmid" data-handle="vmid" data-k="${k}" cx="${r2((a[0] + b[0]) / 2)}" cy="${r2((a[1] + b[1]) / 2)}" r="4"/>`;
+        });
+        pts.forEach((a, k) => { h += `<circle class="hdl vx" data-handle="vx" data-k="${k}" cx="${a[0]}" cy="${a[1]}" r="6"/>`; });
+        return h + `<rect class="hdl rz" data-handle="resize" x="${g.x + g.w - 4}" y="${g.y + g.h - 4}" width="10" height="10" rx="2"/>`;
+      }
       return `<rect class="selr" x="${g.x - 3}" y="${g.y - 3}" width="${g.w + 6}" height="${g.h + 6}" rx="4"/>
         <rect class="hdl rz" data-handle="resize" x="${g.x + g.w - 4}" y="${g.y + g.h - 4}" width="10" height="10" rx="2"/>`;
     }
@@ -1342,7 +1390,14 @@ class IrrigationHydraulicCard extends HTMLElement {
       const t = hd.dataset.handle;
       if (t === "resize") {
         const it = cfg.items[this._sel.idx]; const g = this._geo(it);
-        this._drag = { mode: "resize", idx: this._sel.idx, start: p, orig: [g.w, g.h] };
+        this._drag = { mode: "resize", idx: this._sel.idx, start: p, orig: [g.w, g.h], box: g };
+      } else if (t === "vx" || t === "vmid") {
+        const it = cfg.items[this._sel.idx];
+        let k = Number(hd.dataset.k);
+        it.points = polyPts(it);
+        if (t === "vmid") { k += 1; it.points.splice(k, 0, [this._snap(p[0]), this._snap(p[1])]); }
+        this._drag = { mode: "vx", idx: this._sel.idx, k, start: p, orig: [...it.points[k]], moved: t === "vmid" };
+        if (t === "vmid") this._render();
       } else if (t === "pt") {
         const pipe = cfg.pipes[this._sel.idx];
         const g = this._pipeGeom(pipe);
@@ -1359,7 +1414,7 @@ class IrrigationHydraulicCard extends HTMLElement {
         const idx = Number(itEl.dataset.item);
         if (e.shiftKey && this._sel?.kind === "item" && this._sel.idx !== idx) { this._connect(this._sel.idx, idx); return; }
         const g = this._geo(cfg.items[idx]);
-        this._drag = { mode: "move", idx, start: p, orig: [g.x, g.y], w: g.w, h: g.h };
+        this._drag = { mode: "move", idx, start: p, orig: [g.x, g.y], w: g.w, h: g.h, pts: isPoly(cfg.items[idx]) ? polyPts(cfg.items[idx]) : null };
         if (!(this._sel?.kind === "item" && this._sel.idx === idx)) this._select({ kind: "item", idx });
       } else if (pEl) {
         this._select({ kind: "pipe", idx: Number(pEl.dataset.pipe) });
@@ -1381,11 +1436,23 @@ class IrrigationHydraulicCard extends HTMLElement {
     const cfg = this._config;
     if (d.mode === "move") {
       const it = cfg.items[d.idx];
-      const cx = this._snap(d.orig[0] + dx + d.w / 2, free), cy = this._snap(d.orig[1] + dy + d.h / 2, free);
-      it.at = [r2(cx - d.w / 2), r2(cy - d.h / 2)];
+      if (d.pts) {
+        // polygone : on cale le coin haut-gauche sur la grille et on translate tous les sommets
+        const ox = this._snap(d.orig[0] + dx, free) - d.orig[0], oy = this._snap(d.orig[1] + dy, free) - d.orig[1];
+        it.points = d.pts.map(([px, py]) => [r2(px + ox), r2(py + oy)]);
+      } else {
+        const cx = this._snap(d.orig[0] + dx + d.w / 2, free), cy = this._snap(d.orig[1] + dy + d.h / 2, free);
+        it.at = [r2(cx - d.w / 2), r2(cy - d.h / 2)];
+      }
     } else if (d.mode === "resize") {
       const it = cfg.items[d.idx];
-      it.size = [Math.max(8, this._snap(d.orig[0] + dx, free)), Math.max(8, this._snap(d.orig[1] + dy, free))];
+      const w = Math.max(8, this._snap(d.orig[0] + dx, free)), h = Math.max(8, this._snap(d.orig[1] + dy, free));
+      if (isPoly(it)) {
+        const b = polyBox(polyPts(it));
+        setBox(it, b.x, b.y, w, h);
+      } else it.size = [w, h];
+    } else if (d.mode === "vx") {
+      cfg.items[d.idx].points[d.k] = [this._snap(d.orig[0] + dx, free), this._snap(d.orig[1] + dy, free)];
     } else if (d.mode === "pt") {
       cfg.pipes[d.idx].points[d.k] = [this._snap(d.orig[0] + dx, free), this._snap(d.orig[1] + dy, free)];
     } else if (d.mode === "end") {
@@ -1459,16 +1526,50 @@ class IrrigationHydraulicCard extends HTMLElement {
     this._select({ kind: "pipe", idx: cfg.pipes.length - 1 });
   }
 
+  // double-clic sur un sommet : le supprime (3 au minimum) ; sur le polygone : ajoute un sommet sur le côté le plus proche
+  _polyDbl(e) {
+    const it = this._config.items[this._sel.idx];
+    const pts = polyPts(it);
+    const tg = this._target(e);
+    const hd = tg.closest('[data-handle="vx"]');
+    if (hd) {
+      if (pts.length <= 3) return;
+      pts.splice(Number(hd.dataset.k), 1);
+    } else {
+      if (!tg.closest(`[data-item="${this._sel.idx}"]`) && !tg.closest(".selp")) return;
+      const p = this._pt(e);
+      let best = 0, bd = Infinity;
+      for (let k = 0; k < pts.length; k++) {
+        const a = pts[k], b = pts[(k + 1) % pts.length];
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+        const t = clamp(((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / (L * L), 0, 1);
+        const dd = Math.hypot(p[0] - (a[0] + t * (b[0] - a[0])), p[1] - (a[1] + t * (b[1] - a[1])));
+        if (dd < bd) { bd = dd; best = k; }
+      }
+      pts.splice(best + 1, 0, [this._snap(p[0]), this._snap(p[1])]);
+    }
+    it.points = pts;
+    this._render(); this._emitChange();
+  }
+
+  // cible réelle sous le pointeur (la capture du pointeur pendant le glisser redirige les clics vers la scène)
+  _target(e) {
+    const el = this.shadowRoot.elementFromPoint ? this.shadowRoot.elementFromPoint(e.clientX, e.clientY) : null;
+    return el && this._stage.contains(el) ? el : e.target;
+  }
+
   _onDbl(e) {
+    if (this._editing && this._sel?.kind === "item" && isPoly(this._config.items[this._sel.idx])) { this._polyDbl(e); return; }
     if (!this._editing || this._sel?.kind !== "pipe") return;
     const pipe = this._config.pipes[this._sel.idx];
-    const hd = e.target.closest('[data-handle="pt"]');
+    const tg = this._target(e);
+    const hd = tg.closest('[data-handle="pt"]');
     if (hd && Array.isArray(pipe.points) && !hd.classList.contains("auto")) {
       pipe.points.splice(Number(hd.dataset.k), 1);
       if (!pipe.points.length) delete pipe.points;
       this._render(); this._emitChange(); return;
     }
-    const pEl = e.target.closest("[data-pipe]");
+    const pEl = tg.closest("[data-pipe]");
     if (!pEl) return;
     const g = this._pipeGeom(pipe);
     const p = this._pt(e); const sp = [this._snap(p[0]), this._snap(p[1])];
@@ -1645,7 +1746,7 @@ function itemSchema(type, cfg) {
     s.push({ name: "entity", selector: ENT() });
     s.push(grid([{ name: "on_state", selector: TXT }, { name: "on_above", selector: NUM(0.1) }]));
   }
-  if (type === "area") s.push(grid([{ name: "color", selector: TXT }, { name: "shape", selector: opts("shape", ["rounded", "rect", "ellipse"]) }, { name: "opacity", selector: NUM(0.05, 0, 1) }]));
+  if (type === "area") s.push(grid([{ name: "color", selector: TXT }, { name: "shape", selector: opts("shape", ["polygon", "rounded", "rect", "ellipse"]) }, { name: "opacity", selector: NUM(0.05, 0, 1) }]));
   if (HEAD_TYPES.has(type)) s.push(grid([{ name: "arc", selector: NUM(5, 10, 360) }, { name: "rotation", selector: NUM(5, -360, 360) }]));
   if (type === "drip") s.push(grid([{ name: "lines", selector: NUM(1, 1, 30) }, { name: "spacing", selector: NUM(1, 5, 200) }]));
   if (type === "manifold") s.push(grid([{ name: "outlets", selector: NUM(1, 1, 24) }, { name: "flip", selector: { boolean: {} } }]));
@@ -2125,12 +2226,30 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
   _itemChanged(idx, v, names) {
     const it = this._config.items[idx];
     const oldId = String(it.id), oldType = it.type;
+    const oldG = IrrigationHydraulicCard.prototype._geo.call(null, it), wasPoly = isPoly(it), oldShape = it.shape;
     for (const n of names) {
       if (["x", "y", "w", "h", "bdx", "bdy"].includes(n)) continue;
       let val = v[n];
       if (n === "rotation" && val != null && val !== "") val = Number(val);
       if (n === "id") { val = String(val || "").trim().replace(/\s+/g, "_"); if (!val) val = oldId; if (val !== oldId && this._config.items.some((o, j) => j !== idx && String(o.id) === val)) val = oldId; }
       setOrDel(it, n, val);
+    }
+    // zone : passage polygone <-> forme simple
+    if (it.type === "area" && it.shape === "polygon" && !isPoly(it)) {
+      it.points = boxPoly(oldG, oldShape === "ellipse");
+      delete it.at; delete it.size;
+    } else if (wasPoly && (it.type !== "area" || it.shape !== "polygon")) {
+      it.at = [oldG.x, oldG.y]; it.size = [oldG.w, oldG.h];
+      delete it.points;
+    }
+    if (isPoly(it)) {
+      const nx = Number(v.x), ny = Number(v.y), nw = Number(v.w), nh = Number(v.h);
+      const g = polyBox(polyPts(it));
+      setBox(it, Number.isFinite(nx) ? nx : g.x, Number.isFinite(ny) ? ny : g.y, nw > 0 ? nw : g.w, nh > 0 ? nh : g.h);
+      if (String(it.id) !== oldId) this._renameRefs(oldId, String(it.id));
+      this._commit();
+      if (!wasPoly || oldType !== it.type || String(it.id) !== oldId) this._sync();
+      return;
     }
     if (v.x != null || v.y != null) it.at = [Number(v.x) || 0, Number(v.y) || 0];
     const def = TYPES[it.type]?.size || [40, 40];
@@ -2142,7 +2261,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     if (v.bdx || v.bdy) it.badges_offset = [Number(v.bdx) || 0, Number(v.bdy) || 0]; else delete it.badges_offset;
     if (String(it.id) !== oldId) this._renameRefs(oldId, String(it.id));
     this._commit();
-    if (oldType !== it.type || String(it.id) !== oldId) this._sync();
+    if (wasPoly || oldType !== it.type || String(it.id) !== oldId) this._sync();
   }
 
   _renameRefs(a, b) {
@@ -2163,6 +2282,13 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     const id = this._uniqueId(type);
     const it = { type, id, name: type === "junction" || HEAD_TYPES.has(type) || type === "drip" ? undefined : T(`type.${type}`), at: [Math.round((W - sz[0]) / 2), Math.round((H - sz[1]) / 2)] };
     if (type === "badge") it.badges = [{ entity: "" }];
+    if (type === "area") {
+      // nouvelle zone arrosée : polygone à 5 sommets, à déformer sur le plan
+      const [x, y] = it.at, [w, h] = sz;
+      it.shape = "polygon";
+      it.points = [[x, y + h * 0.2], [x + w * 0.6, y], [x + w, y + h * 0.4], [x + w * 0.8, y + h], [x + w * 0.1, y + h]].map(([a, b]) => [Math.round(a), Math.round(b)]);
+      delete it.at;
+    }
     if (it.name === undefined) delete it.name;
     // les fonds (cadres, zones arrosées) passent sous les autres équipements, après les fonds déjà présents
     const under = UNDER_TYPES.has(type);
@@ -2178,7 +2304,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     const it = clone(c.items[i]);
     it.id = this._uniqueId(String(it.id));
     const g = IrrigationHydraulicCard.prototype._geo.call(null, it);
-    it.at = [g.x + 20, g.y + 20];
+    setBox(it, g.x + 20, g.y + 20);
     c.items.splice(i + 1, 0, it);
     this._commit();
     this._setSel({ kind: "item", idx: i + 1 });

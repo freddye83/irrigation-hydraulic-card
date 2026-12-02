@@ -7,6 +7,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
+### Added
+- Polygonal watered areas: an `area` with `shape: polygon` and `points: [[x, y], …]` (plan coordinates) follows the real outline of a lawn, a bed or a hedge.
+- Visual editor: a selected polygonal area shows its corners. Drag a corner to move it, drag the small dot in the middle of a side to add a corner, double-click a corner to remove it, double-click the area to add a corner on the nearest side. Moving and resizing the whole area still work.
+- The *Shape* field gains *Polygon*: switching a rectangle or an ellipse to a polygon creates its corners, and switching back keeps its bounding box. A new area is a polygon by default.
+- The plot 1386 example uses the new plan, with the valve box at the top and areas that follow the plot.
+
+*Ajouté : zones arrosées polygonales (`shape: polygon`, `points` en coordonnées du plan). Dans l'éditeur visuel, une zone polygonale sélectionnée montre ses sommets : glisser un sommet pour le déplacer, glisser le petit point au milieu d'un côté pour ajouter un sommet, double-clic sur un sommet pour le supprimer. Le champ Forme propose Polygone (conversion depuis rectangle ou ellipse), et une nouvelle zone est un polygone. L'exemple parcelle 1386 utilise le nouveau plan avec le regard en haut.*
+
+### Fixed
+- Double-clicking a waypoint of a selected pipe removes it again (the pointer capture sent the double-click to the canvas).
+
+*Corrigé : le double-clic sur un point d'un tuyau sélectionné le supprime de nouveau.*
+
 ## [1.0.1] - 2026-12-02
 
 ### Fixed

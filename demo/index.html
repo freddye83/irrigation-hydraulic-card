@@ -14,12 +14,12 @@ const config = {
  "type": "custom:irrigation-hydraulic-card",
  "title": "Jardin — circuit d'arrosage",
  "width": 1200,
- "height": 1065,
+ "height": 1105,
  "background": {
   "image": "../examples/parcelle_1386.png",
   "at": [
    10,
-   10
+   300
   ],
   "size": [
    1180,
@@ -29,32 +29,78 @@ const config = {
  },
  "items": [
   {
+   "type": "zone",
+   "id": "local",
+   "name": "Regard d'arrosage",
+   "at": [
+    10,
+    10
+   ],
+   "size": [
+    1180,
+    282
+   ]
+  },
+  {
    "type": "area",
    "id": "z4",
    "name": "Potager",
-   "at": [
-    80,
-    155
-   ],
-   "size": [
-    195,
-    105
+   "shape": "polygon",
+   "points": [
+    [
+     40,
+     465
+    ],
+    [
+     180,
+     437
+    ],
+    [
+     195,
+     520
+    ],
+    [
+     195,
+     560
+    ],
+    [
+     70,
+     585
+    ]
    ],
    "color": "#8d6e63",
-   "shape": "rect",
    "entity": "switch.arrosage_z4"
   },
   {
    "type": "area",
    "id": "z5",
    "name": "Haie et pots",
-   "at": [
-    340,
-    90
-   ],
-   "size": [
-    300,
-    68
+   "shape": "polygon",
+   "points": [
+    [
+     200,
+     415
+    ],
+    [
+     505,
+     345
+    ],
+    [
+     600,
+     318
+    ],
+    [
+     615,
+     345
+    ],
+    [
+     560,
+     430
+    ],
+    [
+     200,
+     450
+    ]
    ],
    "color": "#43a047",
    "entity": "switch.arrosage_z5"
@@ -63,13 +109,28 @@ const config = {
    "type": "area",
    "id": "z3",
    "name": "Massifs",
-   "at": [
-    200,
-    470
-   ],
-   "size": [
-    140,
-    72
+   "shape": "polygon",
+   "points": [
+    [
+     95,
+     615
+    ],
+    [
+     200,
+     590
+    ],
+    [
+     225,
+     740
+    ],
+    [
+     150,
+     760
+    ],
+    [
+     115,
+     680
+    ]
    ],
    "color": "#ab47bc",
    "entity": "switch.arrosage_z3"
@@ -78,13 +139,60 @@ const config = {
    "type": "area",
    "id": "z1",
    "name": "Pelouse sud",
-   "at": [
-    220,
-    555
-   ],
-   "size": [
-    395,
-    80
+   "shape": "polygon",
+   "points": [
+    [
+     150,
+     770
+    ],
+    [
+     228,
+     745
+    ],
+    [
+     345,
+     775
+    ],
+    [
+     460,
+     770
+    ],
+    [
+     460,
+     730
+    ],
+    [
+     600,
+     725
+    ],
+    [
+     705,
+     780
+    ],
+    [
+     790,
+     780
+    ],
+    [
+     800,
+     825
+    ],
+    [
+     640,
+     895
+    ],
+    [
+     420,
+     990
+    ],
+    [
+     260,
+     1060
+    ],
+    [
+     215,
+     980
+    ]
    ],
    "color": "#66bb6a",
    "entity": "switch.arrosage_z1",
@@ -99,28 +207,54 @@ const config = {
    "type": "area",
    "id": "z2",
    "name": "Pelouse est",
-   "at": [
-    825,
-    290
-   ],
-   "size": [
-    195,
-    160
+   "shape": "polygon",
+   "points": [
+    [
+     715,
+     440
+    ],
+    [
+     1035,
+     588
+    ],
+    [
+     1150,
+     675
+    ],
+    [
+     1105,
+     725
+    ],
+    [
+     840,
+     840
+    ],
+    [
+     820,
+     760
+    ],
+    [
+     790,
+     555
+    ],
+    [
+     720,
+     520
+    ]
    ],
    "color": "#66bb6a",
-   "shape": "ellipse",
    "entity": "switch.arrosage_z2"
   },
   {
    "type": "drip",
    "id": "gag_potager",
    "at": [
-    90,
-    165
+    65,
+    475
    ],
    "size": [
-    175,
-    85
+    115,
+    70
    ],
    "lines": 3,
    "entity": "switch.arrosage_z4"
@@ -129,12 +263,12 @@ const config = {
    "type": "drip",
    "id": "gag_haie",
    "at": [
-    350,
-    100
+    280,
+    408
    ],
    "size": [
-    280,
-    48
+    270,
+    22
    ],
    "lines": 2,
    "spacing": 25,
@@ -144,8 +278,8 @@ const config = {
    "type": "micro",
    "id": "micro_1",
    "at": [
-    210,
-    481
+    125,
+    630
    ],
    "size": [
     50,
@@ -157,8 +291,8 @@ const config = {
    "type": "micro",
    "id": "micro_2",
    "at": [
-    290,
-    481
+    150,
+    690
    ],
    "size": [
     50,
@@ -170,68 +304,68 @@ const config = {
    "type": "sprinkler",
    "id": "tuyere_1",
    "at": [
-    195,
-    555
+    185,
+    715
    ],
    "size": [
-    150,
-    150
+    170,
+    170
    ],
    "arc": 180,
-   "rotation": 0,
+   "rotation": 180,
    "entity": "switch.arrosage_z1"
   },
   {
    "type": "sprinkler",
    "id": "tuyere_2",
    "at": [
-    295,
-    555
+    315,
+    715
    ],
    "size": [
-    150,
-    150
+    170,
+    170
    ],
    "arc": 180,
-   "rotation": 0,
+   "rotation": 180,
    "entity": "switch.arrosage_z1"
   },
   {
    "type": "sprinkler",
    "id": "tuyere_3",
    "at": [
-    395,
-    555
+    445,
+    715
    ],
    "size": [
-    150,
-    150
+    170,
+    170
    ],
    "arc": 180,
-   "rotation": 0,
+   "rotation": 180,
    "entity": "switch.arrosage_z1"
   },
   {
    "type": "sprinkler",
    "id": "tuyere_4",
    "at": [
-    495,
-    555
+    575,
+    715
    ],
    "size": [
-    150,
-    150
+    170,
+    170
    ],
    "arc": 180,
-   "rotation": 0,
+   "rotation": 180,
    "entity": "switch.arrosage_z1"
   },
   {
    "type": "rotor",
    "id": "turbine",
    "at": [
-    837,
-    285
+    905,
+    615
    ],
    "size": [
     170,
@@ -244,8 +378,8 @@ const config = {
    "id": "pluie",
    "name": "Pluie",
    "at": [
-    470,
-    175
+    760,
+    320
    ],
    "entity": "binary_sensor.opensprinkler_rain_delay_active"
   },
@@ -254,32 +388,19 @@ const config = {
    "id": "sonde_pelouse",
    "name": "Humidité",
    "at": [
-    628,
-    572
+    300,
+    900
    ],
    "entity": "sensor.humidite_pelouse_sud",
    "label_position": "none"
-  },
-  {
-   "type": "zone",
-   "id": "local",
-   "name": "Regard d'arrosage",
-   "at": [
-    10,
-    812
-   ],
-   "size": [
-    1180,
-    243
-   ]
   },
   {
    "type": "controller",
    "id": "opensprinkler",
    "name": "OpenSprinkler",
    "at": [
-    30,
-    840
+    20,
+    180
    ],
    "entity": "switch.opensprinkler_enabled",
    "stations": [
@@ -293,8 +414,8 @@ const config = {
    "id": "prog_gag",
    "name": "Prog. goutte-à-goutte",
    "at": [
-    170,
-    840
+    150,
+    180
    ],
    "entity": "switch.programmateur_gag",
    "stations": [
@@ -308,9 +429,8 @@ const config = {
    "name": "Arrivée d'eau",
    "at": [
     20,
-    959
-   ],
-   "label_position": "bottom"
+    29
+   ]
   },
   {
    "type": "flowmeter",
@@ -318,7 +438,7 @@ const config = {
    "name": "Compteur",
    "at": [
     100,
-    965
+    30
    ],
    "badges": [
     {
@@ -332,7 +452,7 @@ const config = {
    "name": "Réducteur",
    "at": [
     190,
-    953
+    18
    ]
   },
   {
@@ -341,7 +461,7 @@ const config = {
    "name": "Filtre",
    "at": [
     265,
-    972
+    37
    ],
    "label_position": "right"
   },
@@ -350,7 +470,7 @@ const config = {
    "id": "t_mano",
    "at": [
     354,
-    979
+    44
    ]
   },
   {
@@ -359,7 +479,7 @@ const config = {
    "name": "Pression",
    "at": [
     333,
-    895
+    98
    ],
    "entity": "sensor.arrosage_pression",
    "min": 0,
@@ -375,7 +495,7 @@ const config = {
    "name": "Maîtresse",
    "at": [
     390,
-    965
+    30
    ],
    "entity": "switch.arrosage_maitre"
   },
@@ -385,14 +505,14 @@ const config = {
    "name": "Débit",
    "at": [
     455,
-    965
+    30
    ],
+   "entity": "sensor.arrosage_debit",
    "badges": [
     {
      "entity": "sensor.arrosage_debit"
     }
-   ],
-   "entity": "sensor.arrosage_debit"
+   ]
   },
   {
    "type": "manifold",
@@ -400,15 +520,14 @@ const config = {
    "name": "Nourrice",
    "at": [
     560,
-    959
+    40
    ],
    "size": [
     560,
     36
    ],
    "outlets": 5,
-   "flip": true,
-   "label_position": "bottom"
+   "label_position": "top"
   },
   {
    "type": "solenoid",
@@ -416,29 +535,29 @@ const config = {
    "name": "Potager",
    "at": [
     596,
-    880
+    110
    ],
    "entity": "switch.arrosage_z4"
+  },
+  {
+   "type": "solenoid",
+   "id": "ev_z5",
+   "name": "Haie et pots",
+   "at": [
+    708,
+    110
+   ],
+   "entity": "switch.arrosage_z5"
   },
   {
    "type": "solenoid",
    "id": "ev_z3",
    "name": "Massifs",
    "at": [
-    708,
-    880
+    820,
+    110
    ],
    "entity": "switch.arrosage_z3"
-  },
-  {
-   "type": "solenoid",
-   "id": "ev_z1",
-   "name": "Pelouse sud",
-   "at": [
-    820,
-    880
-   ],
-   "entity": "switch.arrosage_z1"
   },
   {
    "type": "solenoid",
@@ -446,26 +565,26 @@ const config = {
    "name": "Pelouse est",
    "at": [
     932,
-    880
+    110
    ],
    "entity": "switch.arrosage_z2"
   },
   {
    "type": "solenoid",
-   "id": "ev_z5",
-   "name": "Haie et pots",
+   "id": "ev_z1",
+   "name": "Pelouse sud",
    "at": [
     1044,
-    880
+    110
    ],
-   "entity": "switch.arrosage_z5"
+   "entity": "switch.arrosage_z1"
   },
   {
    "type": "badge",
    "id": "conso",
    "at": [
     960,
-    20
+    310
    ],
    "size": [
     220,
@@ -484,7 +603,7 @@ const config = {
   {
    "start": "arrivee",
    "start_edge": "right",
-   "start_point": 50,
+   "start_point": 45,
    "end": "compteur",
    "flow_entity": [
     "switch.arrosage_z1",
@@ -542,7 +661,7 @@ const config = {
    "start": "t_mano",
    "start_edge": "center",
    "end": "manometre",
-   "end_edge": "bottom",
+   "end_edge": "top",
    "style": "none"
   },
   {
@@ -570,17 +689,17 @@ const config = {
   {
    "start": "debitmetre",
    "end": "nourrice",
-   "end_point": 72,
+   "end_point": 28,
    "valves": [
     "maitresse"
    ]
   },
   {
    "start": "nourrice",
-   "start_edge": "top",
+   "start_edge": "bottom",
    "start_point": 10,
    "end": "ev_z4",
-   "end_edge": "bottom",
+   "end_edge": "top",
    "valves": [
     "maitresse",
     "ev_z4"
@@ -588,10 +707,21 @@ const config = {
   },
   {
    "start": "nourrice",
-   "start_edge": "top",
+   "start_edge": "bottom",
    "start_point": 30,
+   "end": "ev_z5",
+   "end_edge": "top",
+   "valves": [
+    "maitresse",
+    "ev_z5"
+   ]
+  },
+  {
+   "start": "nourrice",
+   "start_edge": "bottom",
+   "start_point": 50,
    "end": "ev_z3",
-   "end_edge": "bottom",
+   "end_edge": "top",
    "valves": [
     "maitresse",
     "ev_z3"
@@ -599,21 +729,10 @@ const config = {
   },
   {
    "start": "nourrice",
-   "start_edge": "top",
-   "start_point": 50,
-   "end": "ev_z1",
-   "end_edge": "bottom",
-   "valves": [
-    "maitresse",
-    "ev_z1"
-   ]
-  },
-  {
-   "start": "nourrice",
-   "start_edge": "top",
+   "start_edge": "bottom",
    "start_point": 70,
    "end": "ev_z2",
-   "end_edge": "bottom",
+   "end_edge": "top",
    "valves": [
     "maitresse",
     "ev_z2"
@@ -621,32 +740,28 @@ const config = {
   },
   {
    "start": "nourrice",
-   "start_edge": "top",
+   "start_edge": "bottom",
    "start_point": 90,
-   "end": "ev_z5",
-   "end_edge": "bottom",
+   "end": "ev_z1",
+   "end_edge": "top",
    "valves": [
     "maitresse",
-    "ev_z5"
+    "ev_z1"
    ]
   },
   {
    "start": "ev_z4",
-   "start_edge": "top",
+   "start_edge": "bottom",
    "end": "gag_potager",
-   "end_edge": "left",
+   "end_edge": "top",
    "points": [
     [
      616,
-     750
+     296
     ],
     [
-     50,
-     750
-    ],
-    [
-     50,
-     207
+     122,
+     296
     ]
    ],
    "valves": [
@@ -654,22 +769,41 @@ const config = {
    ]
   },
   {
-   "start": "ev_z3",
-   "start_edge": "top",
-   "end": "micro_1",
-   "end_edge": "center",
+   "start": "ev_z5",
+   "start_edge": "bottom",
+   "end": "gag_haie",
+   "end_edge": "right",
    "points": [
     [
      728,
-     720
+     419
+    ]
+   ],
+   "valves": [
+    "ev_z5"
+   ]
+  },
+  {
+   "start": "ev_z3",
+   "start_edge": "bottom",
+   "end": "micro_2",
+   "end_edge": "center",
+   "points": [
+    [
+     840,
+     250
     ],
     [
-     170,
-     720
+     640,
+     250
     ],
     [
-     170,
-     506
+     640,
+     790
+    ],
+    [
+     175,
+     790
     ]
    ],
    "valves": [
@@ -677,27 +811,42 @@ const config = {
    ]
   },
   {
-   "start": "micro_1",
+   "start": "micro_2",
    "start_edge": "center",
-   "end": "micro_2",
+   "end": "micro_1",
    "end_edge": "center",
    "valves": [
     "ev_z3"
    ]
   },
   {
+   "start": "ev_z2",
+   "start_edge": "bottom",
+   "end": "turbine",
+   "end_edge": "center",
+   "points": [
+    [
+     952,
+     560
+    ],
+    [
+     990,
+     560
+    ]
+   ],
+   "valves": [
+    "ev_z2"
+   ]
+  },
+  {
    "start": "ev_z1",
-   "start_edge": "top",
+   "start_edge": "bottom",
    "end": "tuyere_4",
    "end_edge": "center",
    "points": [
     [
-     840,
-     660
-    ],
-    [
-     570,
-     660
+     1064,
+     800
     ]
    ],
    "valves": [
@@ -732,48 +881,6 @@ const config = {
    ]
   },
   {
-   "start": "ev_z2",
-   "start_edge": "top",
-   "end": "turbine",
-   "end_edge": "center",
-   "points": [
-    [
-     952,
-     500
-    ],
-    [
-     922,
-     500
-    ]
-   ],
-   "valves": [
-    "ev_z2"
-   ]
-  },
-  {
-   "start": "ev_z5",
-   "start_edge": "top",
-   "end": "gag_haie",
-   "end_edge": "right",
-   "points": [
-    [
-     1064,
-     60
-    ],
-    [
-     660,
-     60
-    ],
-    [
-     660,
-     124
-    ]
-   ],
-   "valves": [
-    "ev_z5"
-   ]
-  },
-  {
    "start": "prog_gag",
    "start_edge": "top",
    "end": "ev_z4",
@@ -782,88 +889,19 @@ const config = {
    "fluid": "signal",
    "points": [
     [
-     230,
-     828
+     210,
+     174
     ],
     [
      582,
-     828
+     174
     ],
     [
      582,
-     890
+     120
     ]
    ],
    "flow_entity": "switch.arrosage_z4"
-  },
-  {
-   "start": "opensprinkler",
-   "start_edge": "top",
-   "end": "ev_z3",
-   "end_edge": "left",
-   "end_point": 25,
-   "fluid": "signal",
-   "points": [
-    [
-     90,
-     822
-    ],
-    [
-     694,
-     822
-    ],
-    [
-     694,
-     890
-    ]
-   ],
-   "flow_entity": "switch.arrosage_z3"
-  },
-  {
-   "start": "opensprinkler",
-   "start_edge": "top",
-   "end": "ev_z1",
-   "end_edge": "left",
-   "end_point": 25,
-   "fluid": "signal",
-   "points": [
-    [
-     90,
-     822
-    ],
-    [
-     806,
-     822
-    ],
-    [
-     806,
-     890
-    ]
-   ],
-   "flow_entity": "switch.arrosage_z1"
-  },
-  {
-   "start": "opensprinkler",
-   "start_edge": "top",
-   "end": "ev_z2",
-   "end_edge": "left",
-   "end_point": 25,
-   "fluid": "signal",
-   "points": [
-    [
-     90,
-     822
-    ],
-    [
-     918,
-     822
-    ],
-    [
-     918,
-     890
-    ]
-   ],
-   "flow_entity": "switch.arrosage_z2"
   },
   {
    "start": "prog_gag",
@@ -874,19 +912,88 @@ const config = {
    "fluid": "signal",
    "points": [
     [
-     230,
-     828
+     210,
+     174
     ],
     [
-     1030,
-     828
+     694,
+     174
     ],
     [
-     1030,
-     890
+     694,
+     120
     ]
    ],
    "flow_entity": "switch.arrosage_z5"
+  },
+  {
+   "start": "opensprinkler",
+   "start_edge": "top",
+   "end": "ev_z3",
+   "end_edge": "left",
+   "end_point": 25,
+   "fluid": "signal",
+   "points": [
+    [
+     80,
+     170
+    ],
+    [
+     806,
+     170
+    ],
+    [
+     806,
+     120
+    ]
+   ],
+   "flow_entity": "switch.arrosage_z3"
+  },
+  {
+   "start": "opensprinkler",
+   "start_edge": "top",
+   "end": "ev_z2",
+   "end_edge": "left",
+   "end_point": 25,
+   "fluid": "signal",
+   "points": [
+    [
+     80,
+     170
+    ],
+    [
+     918,
+     170
+    ],
+    [
+     918,
+     120
+    ]
+   ],
+   "flow_entity": "switch.arrosage_z2"
+  },
+  {
+   "start": "opensprinkler",
+   "start_edge": "top",
+   "end": "ev_z1",
+   "end_edge": "left",
+   "end_point": 25,
+   "fluid": "signal",
+   "points": [
+    [
+     80,
+     170
+    ],
+    [
+     1030,
+     170
+    ],
+    [
+     1030,
+     120
+    ]
+   ],
+   "flow_entity": "switch.arrosage_z1"
   }
  ]
 };
