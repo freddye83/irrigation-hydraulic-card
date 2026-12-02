@@ -1,10 +1,13 @@
-# Parcelle 1386 — plan d'arrosage complet (irrigation-hydraulic-card 1.2)
+# Parcelle 1386 — plan d'arrosage complet (irrigation-hydraulic-card 1.3)
 # Copier l'image du plan dans /config/www/plans/parcelle_1386.png.
 # Les zones arrosées sont des polygones (points en coordonnées du plan) : déforme-les
 # dans l'éditeur visuel en glissant leurs sommets.
 # Les arroseurs ont un « parent » (leur zone) : leurs X / Y sont relatifs au coin haut-gauche
 # de la zone, ils la suivent quand on la déplace. Idem pour les équipements du regard.
 # Les entités switch.arrosage_z1… sont des exemples : remplace-les par les tiennes.
+# Les sorties de la nourrice sont numérotées de 1 (à gauche) : start_outlet accroche le
+# tuyau à sa sortie. Les goutte-à-goutte du potager et de la haie sont des lignes libres
+# (points, relatifs à leur zone) avec un nombre de goutteurs fixé (drippers).
 type: custom:irrigation-hydraulic-card
 title: "Jardin — circuit d'arrosage"
 width: 1200
@@ -60,18 +63,15 @@ items:
 - type: drip
   id: gag_potager
   parent: z4
-  at: [25, 38]
-  size: [115, 70]
-  lines: 3
   entity: switch.arrosage_z4
+  points: [[30, 43], [138, 25], [145, 68], [32, 88], [40, 123], [148, 108]]
+  drippers: 18
 - type: drip
   id: gag_haie
   parent: z5
-  at: [80, 90]
-  size: [270, 22]
-  lines: 2
-  spacing: 25
   entity: switch.arrosage_z5
+  points: [[390, 27], [305, 60], [15, 114]]
+  drippers: 24
 - type: micro
   id: micro_1
   parent: z3
@@ -291,46 +291,41 @@ pipes:
   end_point: 28
   valves: ["maitresse"]
 - start: nourrice
-  start_edge: bottom
-  start_point: 10
   end: ev_z4
   end_edge: top
   valves: ["maitresse", "ev_z4"]
+  start_outlet: 1
 - start: nourrice
-  start_edge: bottom
-  start_point: 30
   end: ev_z5
   end_edge: top
   valves: ["maitresse", "ev_z5"]
+  start_outlet: 2
 - start: nourrice
-  start_edge: bottom
-  start_point: 50
   end: ev_z3
   end_edge: top
   valves: ["maitresse", "ev_z3"]
+  start_outlet: 3
 - start: nourrice
-  start_edge: bottom
-  start_point: 70
   end: ev_z2
   end_edge: top
   valves: ["maitresse", "ev_z2"]
+  start_outlet: 4
 - start: nourrice
-  start_edge: bottom
-  start_point: 90
   end: ev_z1
   end_edge: top
   valves: ["maitresse", "ev_z1"]
+  start_outlet: 5
 - start: ev_z4
   start_edge: bottom
   end: gag_potager
-  end_edge: top
-  points: [[616, 296], [122, 296]]
+  end_edge: center
+  points: [[616, 296], [70, 296]]
   valves: ["ev_z4"]
 - start: ev_z5
   start_edge: bottom
   end: gag_haie
-  end_edge: right
-  points: [[728, 419]]
+  end_edge: center
+  points: [[728, 345]]
   valves: ["ev_z5"]
 - start: ev_z3
   start_edge: bottom
