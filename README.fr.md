@@ -8,7 +8,7 @@ Carte sœur de [pool-hydraulic-card](https://github.com/freddye83/pool-hydraulic
 
 ![Capture](docs/images/screenshot-light.png)
 
-> **État : 0.1.0, première version.** Configuration en YAML uniquement (pas encore d'éditeur visuel), zones rectangulaires.
+> **État : 0.2.0, première version.** Zones rectangulaires.
 
 ## Fonctions
 
@@ -18,7 +18,8 @@ Carte sœur de [pool-hydraulic-card](https://github.com/freddye83/pool-hydraulic
 - **Nourrice** : une vanne par zone, rangées de gauche à droite pour limiter les croisements.
 - **Contrôleur** avec son état et **capteur de pluie** (affiché « Suspendu » quand il est actif).
 - **Eau animée** dans les tuyaux de chaque zone en cours ; l'animation s'arrête quand la carte n'est pas visible ou si *réduire les animations* est demandé.
-- Mode **Placer les zones** : déplace et redimensionne les zones sur le plan, puis copie le YAML `zones:` généré dans ta configuration.
+- **Éditeur visuel** dans l'interface Lovelace : aperçu en direct où tu déplaces et redimensionnes les zones sur le plan, onglets *Général*, *Zones* et *Équipements* avec formulaires et sélecteurs d'entités, mode plein écran.
+- Mode **Placer les zones** sur la carte elle-même : déplace et redimensionne les zones, puis copie le YAML `zones:` généré.
 - Suit le thème et la langue de Home Assistant (français / anglais).
 
 ## Installation
@@ -36,7 +37,19 @@ Copie `dist/irrigation-hydraulic-card.js` dans `/config/www/` et ajoute la resso
 
 1. Copie le plan de ton terrain dans `/config/www/plans/` (par exemple `parcelle_1386.png`, voir [examples](examples)).
 2. Ajoute la carte en partant de [`examples/parcelle-1386.yaml`](examples/parcelle-1386.yaml) ou [`examples/minimal.yaml`](examples/minimal.yaml).
-3. Clique **Placer les zones**, mets chaque zone à sa vraie place, clique **Copier le YAML** et colle le bloc `zones:` dans la configuration de la carte.
+3. Ouvre l'éditeur de la carte et mets chaque zone à sa vraie place sur le plan (ou utilise **Placer les zones** sur la carte et copie le YAML).
+
+## Éditeur visuel
+
+Modifie la carte depuis le tableau de bord : l'aperçu en haut est en direct.
+
+- **Aperçu** : glisse une zone pour la déplacer, tire sa poignée orange pour la redimensionner, clique-la pour ouvrir son formulaire. Les positions se calent sur une grille de 5 px.
+- **Général** : titre, taille du dessin, image du plan, ajustement, opacité et zone du plan.
+- **Zones** : liste avec monter / descendre, dupliquer et supprimer, *Ajouter une zone*, et le formulaire de la zone choisie (type, têtes, position, couleur, entités, actions).
+- **Équipements** : contrôleur, capteur de pluie, arrivée d'eau (compteur, pression, vanne maîtresse, débit), nourrice et valeurs affichées.
+- Bouton **Plein écran** (Échap pour sortir).
+
+Tout ce que l'éditeur écrit reste du YAML simple : tu peux passer à l'éditeur de code à tout moment.
 
 ## Configuration
 

@@ -3,8 +3,9 @@
  * Même famille que pool-hydraulic-card : plan du terrain en fond, zones, vannes, tuyaux animés.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "0.1.0";
+const IHC_VERSION = "0.2.0";
 const CARD_TAG = "irrigation-hydraulic-card";
+const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
 console.info(
   `%c IRRIGATION-HYDRAULIC-CARD %c v${IHC_VERSION} `,
@@ -26,6 +27,23 @@ const I18N = {
     "kind.spray": "Spray heads", "kind.rotor": "Rotors", "kind.micro": "Micro-sprinklers", "kind.drip": "Drip line", "kind.drip_lines": "Drip lines",
     "err.zones": "The configuration needs a `zones` list.", "err.zone": "Zone #{i}: `id`, `at` and `size` are required.", "err.dup": "Zone #{i}: id `{id}` is used twice.",
     "err.kind": "Zone #{i}: unknown kind `{k}` (spray, rotor, micro, drip, drip_lines).",
+    "ui.tab_general": "General", "ui.tab_zones": "Zones", "ui.tab_equipment": "Equipment",
+    "ui.fullscreen": "Full screen", "ui.fullscreen_exit": "Exit full screen", "ui.fullscreen_title": "Edit in full screen (Esc to exit)",
+    "ui.hint": "Drag a zone to move it, drag its orange handle to resize it. Click a zone to edit it.",
+    "ui.add_zone": "Add a zone", "ui.no_zones": "No zone yet.", "ui.new_zone": "Zone {n}",
+    "ui.up": "Move up", "ui.down": "Move down", "ui.duplicate": "Duplicate", "ui.delete": "Delete",
+    "ui.controller": "Controller", "ui.rain": "Rain sensor", "ui.supply": "Water supply", "ui.manifold": "Valve manifold", "ui.badges": "Value badges",
+    "ui.plan": "Plot plan",
+    "f.title": "Title", "f.width": "Width", "f.height": "Height", "f.image": "Plan image (/local/…)", "f.fit": "Fit", "f.opacity": "Opacity",
+    "f.plan_x": "Plan x", "f.plan_y": "Plan y", "f.plan_w": "Plan width", "f.plan_h": "Plan height", "f.show_edit_button": "\"Place zones\" button",
+    "f.id": "Id", "f.name": "Name", "f.kind": "Watering kind", "f.heads": "Heads / lines", "f.x": "x", "f.y": "y", "f.w": "Width", "f.h": "Height",
+    "f.color": "Colour", "f.entity": "Running entity", "f.on_state": "Running state", "f.control_entity": "Entity toggled by the valve",
+    "f.moisture_entity": "Soil moisture", "f.label": "Text under the name", "f.valve_x": "Valve position (x)", "f.tap_action": "Tap on the zone",
+    "f.valve_tap_action": "Tap on the valve", "f.badges": "Extra badges (YAML)",
+    "f.status_entity": "Online / status entity", "f.rx": "x", "f.ry": "y", "f.supply_y": "Pipe height (y)", "f.room_name": "Room name",
+    "f.meter": "Water meter", "f.pressure": "Pressure", "f.p_min": "Min", "f.p_max": "Max", "f.unit": "Unit", "f.master": "Master valve", "f.flow": "Flow rate",
+    "f.manifold_name": "Name", "f.manifold_x": "First valve (x)", "f.manifold_step": "Spacing",
+    "opt.fit.contain": "Whole plan", "opt.fit.cover": "Fill",
   },
   fr: {
     place: "Placer les zones", done: "Terminé", copy: "Copier le YAML", copied: "Copié", copy_fail: "Sélectionne le texte et copie-le",
@@ -36,6 +54,23 @@ const I18N = {
     "kind.spray": "Tuyères", "kind.rotor": "Turbines", "kind.micro": "Micro-asperseurs", "kind.drip": "Goutte-à-goutte", "kind.drip_lines": "Goutte-à-goutte (lignes)",
     "err.zones": "La configuration doit contenir une liste `zones`.", "err.zone": "Zone n°{i} : `id`, `at` et `size` sont obligatoires.", "err.dup": "Zone n°{i} : l'id `{id}` est utilisé deux fois.",
     "err.kind": "Zone n°{i} : type `{k}` inconnu (spray, rotor, micro, drip, drip_lines).",
+    "ui.tab_general": "Général", "ui.tab_zones": "Zones", "ui.tab_equipment": "Équipements",
+    "ui.fullscreen": "Plein écran", "ui.fullscreen_exit": "Quitter le plein écran", "ui.fullscreen_title": "Éditer en plein écran (Échap pour sortir)",
+    "ui.hint": "Glisse une zone pour la déplacer, tire sa poignée orange pour la redimensionner. Clique une zone pour la modifier.",
+    "ui.add_zone": "Ajouter une zone", "ui.no_zones": "Aucune zone pour l'instant.", "ui.new_zone": "Zone {n}",
+    "ui.up": "Monter", "ui.down": "Descendre", "ui.duplicate": "Dupliquer", "ui.delete": "Supprimer",
+    "ui.controller": "Contrôleur", "ui.rain": "Capteur de pluie", "ui.supply": "Arrivée d'eau", "ui.manifold": "Nourrice", "ui.badges": "Valeurs affichées",
+    "ui.plan": "Plan du terrain",
+    "f.title": "Titre", "f.width": "Largeur", "f.height": "Hauteur", "f.image": "Image du plan (/local/…)", "f.fit": "Ajustement", "f.opacity": "Opacité",
+    "f.plan_x": "Plan x", "f.plan_y": "Plan y", "f.plan_w": "Largeur du plan", "f.plan_h": "Hauteur du plan", "f.show_edit_button": "Bouton « Placer les zones »",
+    "f.id": "Id", "f.name": "Nom", "f.kind": "Type d'arrosage", "f.heads": "Têtes / lignes", "f.x": "x", "f.y": "y", "f.w": "Largeur", "f.h": "Hauteur",
+    "f.color": "Couleur", "f.entity": "Entité « en cours »", "f.on_state": "État « en cours »", "f.control_entity": "Entité basculée par la vanne",
+    "f.moisture_entity": "Humidité du sol", "f.label": "Texte sous le nom", "f.valve_x": "Position de la vanne (x)", "f.tap_action": "Appui sur la zone",
+    "f.valve_tap_action": "Appui sur la vanne", "f.badges": "Valeurs en plus (YAML)",
+    "f.status_entity": "Entité en ligne / état", "f.rx": "x", "f.ry": "y", "f.supply_y": "Hauteur du tuyau (y)", "f.room_name": "Nom du local",
+    "f.meter": "Compteur", "f.pressure": "Pression", "f.p_min": "Min", "f.p_max": "Max", "f.unit": "Unité", "f.master": "Vanne maîtresse", "f.flow": "Débit",
+    "f.manifold_name": "Nom", "f.manifold_x": "Première vanne (x)", "f.manifold_step": "Espacement",
+    "opt.fit.contain": "Plan entier", "opt.fit.cover": "Remplir",
   },
 };
 let LANG = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
@@ -116,6 +151,7 @@ text{font-family:var(--paper-font-body1_-_font-family,system-ui,sans-serif);fill
 /* ------------------------------------------------------------------ */
 
 class IrrigationHydraulicCard extends HTMLElement {
+  static getConfigElement() { return document.createElement(EDITOR_TAG); }
   static getStubConfig() { return clone(STUB_CONFIG); }
 
   constructor() {
@@ -248,7 +284,7 @@ class IrrigationHydraulicCard extends HTMLElement {
     for (const { z } of zs) {
       const [x, y, w, h] = z.box;
       const fill = onPlan ? `color-mix(in srgb,${z.color} 22%,transparent)` : `color-mix(in srgb,${z.color} 18%,var(--card-background-color,#fff))`;
-      s += `<rect class="zone" data-zone="${esc(z.id)}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${z.color}" stroke-width="2.5"${this._editing ? ' stroke-dasharray="8 5"' : ""}/>`;
+      s += `<rect class="zone" data-zone="${esc(z.id)}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${z.color}" stroke-width="${this._embedded && String(this._selId) === String(z.id) ? 5 : 2.5}"${this._editing ? ' stroke-dasharray="8 5"' : ""}/>`;
     }
     // tuyaux
     s += `<path class="pipe" d="M40 ${VY} H${maxV}"/>`;
@@ -313,15 +349,15 @@ class IrrigationHydraulicCard extends HTMLElement {
       if (this._io) this._io.observe(this);
     }
     const R = this.shadowRoot, head = R.querySelector(".head"), btn = R.getElementById("edit"), box = R.querySelector(".editbox");
-    head.hidden = !(c.title || showEdit);
+    head.hidden = !(c.title || (showEdit && !this._embedded));
     R.querySelector(".title").textContent = c.title || "";
-    btn.hidden = !showEdit; btn.textContent = this._editing ? T("done") : T("place"); btn.classList.toggle("on", this._editing);
+    btn.hidden = !showEdit || !!this._embedded; btn.textContent = this._editing ? T("done") : T("place"); btn.classList.toggle("on", this._editing);
     this._svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     this._svg.setAttribute("aria-label", c.title || "Irrigation");
     this._svg.classList.toggle("onplan", onPlan); this._svg.classList.toggle("editing", this._editing);
     this._svg.innerHTML = s;
-    box.hidden = !this._editing;
-    if (this._editing) { R.getElementById("hint").textContent = T("edit_hint"); R.getElementById("copy").textContent = T("copy"); R.getElementById("yaml").textContent = this._zonesYaml(); }
+    box.hidden = !this._editing || !!this._embedded;
+    if (this._editing && !this._embedded) { R.getElementById("hint").textContent = T("edit_hint"); R.getElementById("copy").textContent = T("copy"); R.getElementById("yaml").textContent = this._zonesYaml(); }
   }
 
   _zonesYaml() {
@@ -371,6 +407,7 @@ class IrrigationHydraulicCard extends HTMLElement {
       }
       if (!zt) return;
       const z = this._zones.find((q) => q.id === zt.dataset.zone);
+      if (this._embedded && String(this._selId) !== String(z.id)) { this._selId = z.id; this._fire("ihc-select", { id: z.id }); }
       this._drag = { z, rs: !!zt.dataset.rs, p: pt(e), b: [...z.box] };
       svg.setPointerCapture(e.pointerId); e.preventDefault();
     });
@@ -382,7 +419,17 @@ class IrrigationHydraulicCard extends HTMLElement {
       else { z.box[0] = snap(Math.min(Math.max(P.at[0], b[0] + dx), maxX - b[2])); z.box[1] = snap(Math.min(Math.max(P.at[1], b[1] + dy), maxY - b[3])); }
       this._render();
     });
-    const end = () => { if (this._drag) { this._drag = null; this._render(); } };
+    const end = () => {
+      if (!this._drag) return;
+      const z = this._drag.z, moved = z.box.some((v, i) => v !== this._drag.b[i]);
+      this._drag = null; this._render();
+      if (moved && this._embedded) {
+        const cfg = clone(this._config);
+        cfg.zones.forEach((o) => { const q = this._zones.find((x) => String(x.id) === String(o.id)); if (q) { o.at = [q.box[0], q.box[1]]; o.size = [q.box[2], q.box[3]]; } });
+        this._config = cfg;
+        this._fire("ihc-change", { config: clone(cfg) });
+      }
+    };
     svg.addEventListener("pointerup", end);
     svg.addEventListener("pointercancel", end);
     svg.addEventListener("keydown", (e) => {
@@ -394,14 +441,371 @@ class IrrigationHydraulicCard extends HTMLElement {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Éditeur visuel                                                      */
+/* ------------------------------------------------------------------ */
+
+const sel = (options, mode = "dropdown") => ({ select: { mode, options } });
+const NUM = (step = 1, min, max) => ({ number: { mode: "box", step, ...(min != null ? { min } : {}), ...(max != null ? { max } : {}) } });
+const ENT = (domain) => ({ entity: domain ? { domain } : {} });
+const TXT = { text: {} };
+const BOOL = { boolean: {} };
+const grid = (schema) => ({ type: "grid", name: "", column_min_width: "110px", schema });
+const schemaNames = (schema) => schema.flatMap((s) => (s.schema ? schemaNames(s.schema) : [s.name]));
+const isEmpty = (v) => v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length) || (typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length);
+const setOrDel = (o, k, v) => { if (isEmpty(v)) delete o[k]; else o[k] = v; };
+const tidy = (o) => { Object.keys(o).forEach((k) => { if (isEmpty(o[k])) delete o[k]; }); return o; };
+const pick = (o, keys) => { const d = {}; keys.forEach((k) => { if (o?.[k] !== undefined) d[k] = o[k]; }); return d; };
+
+const generalSchema = () => [
+  { name: "title", selector: TXT },
+  grid([{ name: "width", selector: NUM(10, 300) }, { name: "height", selector: NUM(10, 300) }, { name: "show_edit_button", selector: BOOL }]),
+];
+const planSchema = () => [
+  { name: "image", selector: TXT },
+  grid([{ name: "fit", selector: sel(["contain", "cover"].map((v) => ({ value: v, label: T(`opt.fit.${v}`) }))) }, { name: "opacity", selector: NUM(0.05, 0.1, 1) }]),
+  grid([{ name: "plan_x", selector: NUM() }, { name: "plan_y", selector: NUM() }, { name: "plan_w", selector: NUM(1, 50) }, { name: "plan_h", selector: NUM(1, 50) }]),
+];
+const zoneSchema = () => [
+  grid([{ name: "id", required: true, selector: TXT }, { name: "name", selector: TXT }]),
+  grid([{ name: "kind", selector: sel(KINDS.map((k) => ({ value: k, label: T(`kind.${k}`) }))) }, { name: "heads", selector: NUM(1, 1, 12) }, { name: "color", selector: TXT }]),
+  grid([{ name: "x", selector: NUM() }, { name: "y", selector: NUM() }, { name: "w", selector: NUM(1, 60) }, { name: "h", selector: NUM(1, 50) }]),
+  { name: "entity", selector: ENT() },
+  grid([{ name: "on_state", selector: TXT }, { name: "valve_x", selector: NUM() }]),
+  { name: "control_entity", selector: ENT() },
+  { name: "moisture_entity", selector: ENT("sensor") },
+  { name: "label", selector: TXT },
+  { name: "tap_action", selector: { ui_action: {} } },
+  { name: "valve_tap_action", selector: { ui_action: {} } },
+  { name: "badges", selector: { object: {} } },
+];
+const controllerSchema = () => [grid([{ name: "name", selector: TXT }, { name: "entity", selector: ENT() }]), { name: "status_entity", selector: ENT() }];
+const rainSchema = () => [{ name: "entity", selector: ENT() }, grid([{ name: "rx", selector: NUM() }, { name: "ry", selector: NUM() }, { name: "on_state", selector: TXT }])];
+const supplySchema = () => [
+  grid([{ name: "supply_y", selector: NUM() }, { name: "room_name", selector: TXT }]),
+  { name: "meter", selector: ENT("sensor") },
+  { name: "pressure", selector: ENT("sensor") },
+  grid([{ name: "p_min", selector: NUM(0.1) }, { name: "p_max", selector: NUM(0.1) }, { name: "unit", selector: TXT }]),
+  { name: "master", selector: ENT() },
+  { name: "flow", selector: ENT("sensor") },
+];
+const manifoldSchema = () => [grid([{ name: "manifold_name", selector: TXT }, { name: "manifold_x", selector: NUM() }, { name: "manifold_step", selector: NUM(5, 40) }])];
+const badgesSchema = () => [{ name: "badges", selector: { object: {} } }];
+
+const EDITOR_CSS = `
+:host{display:block}
+.ver{font-size:11px;color:var(--secondary-text-color)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.root.fs{position:fixed;inset:0;z-index:9999;display:flex;background:var(--primary-background-color,#fafafa);color:var(--primary-text-color)}
+.root.fs .left{flex:1;min-width:0;padding:12px 16px;overflow:auto;box-sizing:border-box;height:100%}
+.root.fs .right{width:min(440px,38vw);flex:none;overflow:auto;padding:12px 16px;box-sizing:border-box;border-left:1px solid var(--divider-color);background:var(--card-background-color,#fff);height:100%}
+.root.fs .list{max-height:34vh}
+.pv{border:1px solid var(--divider-color);border-radius:var(--ha-card-border-radius,12px);overflow:hidden}
+.hint{font-size:12px;color:var(--secondary-text-color);margin:6px 2px 12px;line-height:1.5}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--divider-color);margin-bottom:12px}
+.tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:8px 12px;color:var(--secondary-text-color);cursor:pointer;font:inherit;font-weight:500}
+.tabs button.on{color:var(--primary-color);border-bottom-color:var(--primary-color)}
+.list{display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--divider-color);border-radius:8px;padding:4px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.row:hover{background:var(--secondary-background-color)}
+.row.on{background:rgba(var(--rgb-primary-color,3,169,244),.14)}
+.row .grow{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .muted{color:var(--secondary-text-color);font-size:11px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ib{background:none;border:none;color:var(--secondary-text-color);cursor:pointer;padding:2px;border-radius:50%;display:inline-flex}
+.ib:hover{color:var(--primary-color);background:var(--secondary-background-color)}
+.ib ha-icon{--mdc-icon-size:18px}
+.btn{border:1px solid var(--primary-color);background:none;color:var(--primary-color);border-radius:16px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.btn ha-icon{--mdc-icon-size:16px}
+h4{margin:16px 0 8px;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:space-between}
+.empty{color:var(--secondary-text-color);font-size:13px;padding:8px}
+`;
+
+class IrrigationHydraulicCardEditor extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._tab = "zones";
+    this._sel = null;
+    this._forms = [];
+    this._key = "";
+  }
+
+  set hass(h) {
+    this._hass = h;
+    if (setLang(h) && this._built) { this._built = false; this._key = ""; this._ensure(); this._updatePreview(); this._sync(); return; }
+    if (this._preview) this._preview.hass = h;
+    this._forms.forEach((f) => (f.el.hass = h));
+  }
+
+  setConfig(config) {
+    const s = JSON.stringify(config);
+    if (s === this._last) return;
+    this._config = clone(config);
+    if (!Array.isArray(this._config.zones)) this._config.zones = [];
+    this._last = s;
+    this._ensure();
+    this._updatePreview();
+    this._sync();
+  }
+
+  connectedCallback() { this._loadHelpers(); this._listen(true); }
+  disconnectedCallback() { if (this._fs) this._toggleFs(false); this._listen(false); }
+
+  async _loadHelpers() {
+    if (customElements.get("ha-form") && customElements.get("ha-entity-picker")) return;
+    try {
+      const h = await window.loadCardHelpers?.();
+      const c = await h?.createCardElement({ type: "entities", entities: [] });
+      await c?.constructor?.getConfigElement?.();
+    } catch (e) { /* ignoré */ }
+    this._key = "";
+    if (this._config) this._sync();
+  }
+
+  _ensure() {
+    if (this._built) return;
+    this.shadowRoot.innerHTML = `<style>${EDITOR_CSS}</style>
+      <div class="root"><div class="left">
+      <div class="bar"><button class="btn fsbtn" title="${esc(T("ui.fullscreen_title"))}"><ha-icon icon="mdi:fullscreen"></ha-icon><span>${esc(T("ui.fullscreen"))}</span></button><span class="ver">irrigation-hydraulic-card v${IHC_VERSION}</span></div>
+      <div class="pv"></div>
+      <div class="hint">${esc(T("ui.hint"))}</div>
+      </div><div class="right">
+      <div class="tabs"><button data-tab="general">${esc(T("ui.tab_general"))}</button><button data-tab="zones">${esc(T("ui.tab_zones"))}</button><button data-tab="equipment">${esc(T("ui.tab_equipment"))}</button></div>
+      <div class="panel"></div></div></div>`;
+    const R = this.shadowRoot;
+    this._root = R.querySelector(".root");
+    this._fsBtn = R.querySelector(".fsbtn");
+    this._fsBtn.addEventListener("click", () => this._toggleFs());
+    this._onFsChange = () => { if (this._fsApi && !document.fullscreenElement && this._fs) this._toggleFs(false); };
+    this._onKey = (e) => { if (e.key === "Escape" && this._fs) this._toggleFs(false); };
+    this._listen(true);
+    this._panel = R.querySelector(".panel");
+    R.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b) { this._tab = b.dataset.tab; this._sync(); } });
+    this._preview = document.createElement(CARD_TAG);
+    this._preview._embedded = true;
+    this._preview._editing = true;
+    this._preview.addEventListener("ihc-change", (e) => { e.stopPropagation(); this._config = e.detail.config; this._commit(false); this._sync(); });
+    this._preview.addEventListener("ihc-select", (e) => {
+      e.stopPropagation();
+      const i = this._config.zones.findIndex((z) => String(z.id) === String(e.detail.id));
+      this._sel = i >= 0 ? i : null; this._tab = "zones"; this._sync();
+    });
+    this._preview.addEventListener("hass-more-info", (e) => e.stopPropagation());
+    R.querySelector(".pv").appendChild(this._preview);
+    if (this._hass) this._preview.hass = this._hass;
+    this._built = true;
+  }
+
+  _listen(on) {
+    if (!this._onKey || this._listening === on) return;
+    this._listening = on;
+    const f = on ? "addEventListener" : "removeEventListener";
+    document[f]("fullscreenchange", this._onFsChange);
+    window[f]("keydown", this._onKey);
+  }
+
+  async _toggleFs(force) {
+    const on = force === undefined ? !this._fs : force;
+    if (on === this._fs) return;
+    this._fs = on;
+    this._root.classList.toggle("fs", on);
+    this._fsBtn.innerHTML = `<ha-icon icon="${on ? "mdi:fullscreen-exit" : "mdi:fullscreen"}"></ha-icon><span>${esc(on ? T("ui.fullscreen_exit") : T("ui.fullscreen"))}</span>`;
+    if (on) {
+      this._fsApi = false;
+      try { if (this._root.requestFullscreen) { await this._root.requestFullscreen({ navigationUI: "hide" }); this._fsApi = true; } } catch (e) { /* repli : superposition CSS */ }
+    } else if (this._fsApi) {
+      this._fsApi = false;
+      try { if (document.fullscreenElement) await document.exitFullscreen(); } catch (e) { /* */ }
+    }
+  }
+
+  _updatePreview() {
+    if (!this._preview) return;
+    this._preview._selId = this._sel != null ? this._config.zones[this._sel]?.id : null;
+    try { this._preview.setConfig(clone(this._config)); if (this._hass) this._preview.hass = this._hass; } catch (e) { /* config temporairement invalide */ }
+  }
+
+  _commit(updatePreview = true) {
+    this._last = JSON.stringify(this._config);
+    if (updatePreview) this._updatePreview();
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: clone(this._config) }, bubbles: true, composed: true }));
+  }
+
+  _setSel(i) { this._sel = i; this._updatePreview(); this._sync(); }
+
+  _sync() {
+    if (!this._panel || !this._config) return;
+    this.shadowRoot.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === this._tab));
+    const key = JSON.stringify([this._tab, this._sel, this._config.zones.map((z) => [z.id, z.name, z.kind, z.color])]);
+    if (key !== this._key) { this._key = key; this._buildPanel(); }
+    else this._forms.forEach((f) => { f.el.data = f.data(); });
+  }
+
+  _form(schema, dataFn, onChange) {
+    const el = document.createElement("ha-form");
+    el.hass = this._hass;
+    el.schema = schema;
+    el.data = dataFn();
+    el.computeLabel = (s) => T(`f.${s.name}`);
+    el.addEventListener("value-changed", (e) => { e.stopPropagation(); onChange(e.detail.value || {}); });
+    this._forms.push({ el, data: dataFn });
+    return el;
+  }
+
+  _btn(icon, title, fn, cls = "ib") {
+    const b = document.createElement("button");
+    b.className = cls; b.title = title;
+    b.innerHTML = `<ha-icon icon="${icon}"></ha-icon>${cls === "btn" ? `<span>${esc(title)}</span>` : ""}`;
+    b.addEventListener("click", (e) => { e.stopPropagation(); fn(); });
+    return b;
+  }
+
+  _h4(text, btn) { const h = document.createElement("h4"); const s = document.createElement("span"); s.textContent = text; h.appendChild(s); if (btn) h.appendChild(btn); this._panel.appendChild(h); }
+
+  _buildPanel() {
+    this._forms = [];
+    this._panel.innerHTML = "";
+    if (this._tab === "general") this._buildGeneral();
+    else if (this._tab === "zones") this._buildZones();
+    else this._buildEquipment();
+  }
+
+  _buildGeneral() {
+    const c = this._config;
+    const g = generalSchema(), gn = schemaNames(g);
+    this._panel.appendChild(this._form(g, () => ({ width: 1200, height: 1065, ...pick(this._config, gn) }), (v) => { gn.forEach((n) => setOrDel(this._config, n, v[n])); this._commit(); }));
+    this._h4(T("ui.plan"));
+    this._panel.appendChild(this._form(planSchema(), () => {
+      const b = this._config.background || {}, p = this._config.plan || {};
+      return tidy({ image: b.image, fit: b.fit || "contain", opacity: b.opacity ?? 1, plan_x: p.at?.[0], plan_y: p.at?.[1], plan_w: p.size?.[0], plan_h: p.size?.[1] });
+    }, (v) => {
+      const c2 = this._config;
+      const bg = tidy({ ...(c2.background || {}), image: v.image, fit: v.fit, opacity: v.opacity });
+      if (!bg.image) delete c2.background; else c2.background = bg;
+      if ([v.plan_x, v.plan_y, v.plan_w, v.plan_h].some((x) => x != null && x !== "")) {
+        const W = num(c2.width, 1200), H = num(c2.height, 1065);
+        c2.plan = { at: [num(v.plan_x, 10), num(v.plan_y, 10)], size: [num(v.plan_w, W - 20), num(v.plan_h, Math.round(H * 0.75))] };
+      } else delete c2.plan;
+      this._commit();
+    }));
+    void c;
+  }
+
+  _uniqueId(base) {
+    const ids = new Set(this._config.zones.map((z) => String(z.id)));
+    let n = 1, id = base;
+    while (ids.has(id)) id = `${base}_${++n}`;
+    return id;
+  }
+
+  _buildZones() {
+    const c = this._config;
+    const list = document.createElement("div");
+    list.className = "list";
+    if (!c.zones.length) list.innerHTML = `<div class="empty">${esc(T("ui.no_zones"))}</div>`;
+    c.zones.forEach((z, i) => {
+      const row = document.createElement("div");
+      row.className = `row${this._sel === i ? " on" : ""}`;
+      row.innerHTML = `<span class="dot" style="background:${esc(safeColor(z.color, ZONE_COLORS[i % ZONE_COLORS.length]))}"></span><span class="grow">V${i + 1} ${esc(z.name || z.id)} <span class="muted">${esc(z.id)} · ${esc(T(`kind.${z.kind || "spray"}`))}</span></span>`;
+      row.addEventListener("click", () => this._setSel(i));
+      row.append(
+        this._btn("mdi:arrow-up", T("ui.up"), () => this._move(i, -1)),
+        this._btn("mdi:arrow-down", T("ui.down"), () => this._move(i, 1)),
+        this._btn("mdi:content-copy", T("ui.duplicate"), () => this._dup(i)),
+        this._btn("mdi:delete-outline", T("ui.delete"), () => this._del(i)),
+      );
+      list.appendChild(row);
+    });
+    this._panel.appendChild(list);
+    this._panel.appendChild(this._btn("mdi:plus", T("ui.add_zone"), () => this._add(), "btn"));
+
+    const z = this._sel != null ? c.zones[this._sel] : null;
+    if (!z) return;
+    const idx = this._sel, schema = zoneSchema(), names = schemaNames(schema);
+    this._h4(`V${idx + 1} — ${z.name || z.id}`);
+    this._panel.appendChild(this._form(schema, () => {
+      const cur = this._config.zones[idx] || {};
+      return { kind: "spray", ...pick(cur, names), x: cur.at?.[0], y: cur.at?.[1], w: cur.size?.[0], h: cur.size?.[1] };
+    }, (v) => this._zoneChanged(idx, v, names)));
+  }
+
+  _zoneChanged(idx, v, names) {
+    const z = this._config.zones[idx];
+    const oldId = String(z.id);
+    for (const n of names) {
+      if (["x", "y", "w", "h"].includes(n)) continue;
+      let val = v[n];
+      if (n === "id") { val = String(val || "").trim().replace(/\s+/g, "_") || oldId; if (val !== oldId && this._config.zones.some((o, j) => j !== idx && String(o.id) === val)) val = oldId; }
+      if (n === "badges" && val != null && !Array.isArray(val)) val = [val];
+      setOrDel(z, n, val);
+    }
+    z.at = [num(v.x, z.at?.[0] ?? 0), num(v.y, z.at?.[1] ?? 0)];
+    z.size = [Math.max(60, num(v.w, z.size?.[0] ?? 200)), Math.max(50, num(v.h, z.size?.[1] ?? 120))];
+    this._commit();
+    if (String(z.id) !== oldId) this._sync();
+  }
+
+  _add() {
+    const c = this._config, P = { at: c.plan?.at || [10, 10], size: c.plan?.size || [num(c.width, 1200) - 20, Math.round(num(c.height, 1065) * 0.75)] };
+    const n = c.zones.length + 1, id = this._uniqueId(`zone_${n}`);
+    c.zones.push({ id, name: T("ui.new_zone", { n }), kind: "spray", heads: 3, at: [Math.round(P.at[0] + P.size[0] / 2 - 120), Math.round(P.at[1] + P.size[1] / 2 - 60)], size: [240, 120] });
+    this._commit();
+    this._setSel(c.zones.length - 1);
+  }
+  _dup(i) {
+    const c = this._config, z = clone(c.zones[i]);
+    z.id = this._uniqueId(String(z.id));
+    z.at = [num(z.at?.[0]) + 20, num(z.at?.[1]) + 20];
+    c.zones.splice(i + 1, 0, z);
+    this._commit(); this._setSel(i + 1);
+  }
+  _del(i) { this._config.zones.splice(i, 1); this._commit(); this._setSel(null); }
+  _move(i, d) {
+    const a = this._config.zones, j = i + d;
+    if (j < 0 || j >= a.length) return;
+    [a[i], a[j]] = [a[j], a[i]];
+    this._commit(); this._setSel(j);
+  }
+
+  _section(title, schema, get, set) {
+    this._h4(title);
+    this._panel.appendChild(this._form(schema, get, (v) => { set(v); this._commit(); }));
+  }
+
+  _buildEquipment() {
+    const C = () => this._config;
+    const put = (k, o) => { tidy(o); if (Object.keys(o).length) C()[k] = o; else delete C()[k]; };
+    this._section(T("ui.controller"), controllerSchema(), () => ({ ...(C().controller || {}) }), (v) => put("controller", { ...(C().controller || {}), name: v.name, entity: v.entity, status_entity: v.status_entity }));
+    this._section(T("ui.rain"), rainSchema(), () => { const r = C().rain_sensor || {}; return tidy({ entity: r.entity, rx: r.at?.[0], ry: r.at?.[1], on_state: r.on_state }); }, (v) => {
+      put("rain_sensor", { entity: v.entity, on_state: v.on_state, at: v.rx != null || v.ry != null ? [num(v.rx), num(v.ry)] : undefined });
+    });
+    this._section(T("ui.supply"), supplySchema(), () => {
+      const s = C().supply || {};
+      return tidy({ supply_y: s.y, room_name: s.room_name, meter: s.meter?.entity, pressure: s.pressure?.entity, p_min: s.pressure?.min, p_max: s.pressure?.max, unit: s.pressure?.unit, master: s.master_valve?.entity, flow: s.flow?.entity });
+    }, (v) => {
+      const s = C().supply || {};
+      const ent = (o, e, extra = {}) => (e ? tidy({ ...(o || {}), entity: e, ...extra }) : undefined);
+      put("supply", {
+        ...s, y: v.supply_y, room_name: v.room_name,
+        meter: ent(s.meter, v.meter), pressure: ent(s.pressure, v.pressure, { min: v.p_min, max: v.p_max, unit: v.unit }),
+        master_valve: ent(s.master_valve, v.master), flow: ent(s.flow, v.flow),
+      });
+    });
+    this._section(T("ui.manifold"), manifoldSchema(), () => { const m = C().manifold || {}; return tidy({ manifold_name: m.name, manifold_x: m.x, manifold_step: m.step }); }, (v) => put("manifold", { name: v.manifold_name, x: v.manifold_x, step: v.manifold_step }));
+    this._section(T("ui.badges"), badgesSchema(), () => tidy({ badges: C().badges }), (v) => { const b = v.badges; if (isEmpty(b)) delete C().badges; else C().badges = Array.isArray(b) ? b : [b]; });
+  }
+}
+
 if (!customElements.get(CARD_TAG)) customElements.define(CARD_TAG, IrrigationHydraulicCard);
+if (!customElements.get(EDITOR_TAG)) customElements.define(EDITOR_TAG, IrrigationHydraulicCardEditor);
 window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === CARD_TAG)) {
   window.customCards.push({
     type: CARD_TAG,
     name: "Irrigation Hydraulic Card",
     description: "Plan d'arrosage animé : plan du terrain, zones, électrovannes, contrôleur et capteur de pluie.",
-    preview: false,
+    preview: true,
     documentationURL: "https://github.com/freddye83/irrigation-hydraulic-card",
   });
 }
