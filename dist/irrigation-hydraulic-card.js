@@ -48,7 +48,7 @@ const I18N = {
     "f.bg_image": "Plan image (/local/…)", "f.bg_opacity": "Opacity", "f.bg_fit": "Fit", "f.bg_x": "Plan X", "f.bg_y": "Plan Y", "f.bg_w": "Plan width", "f.bg_h": "Plan height",
     "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Rounded", "opt.shape.ellipse": "Ellipse", "opt.shape.polygon": "Polygon",
     "opt.fit.contain": "Whole image", "opt.fit.cover": "Fill (crop)", "opt.fit.stretch": "Stretch",
-    "ui.background": "Plot plan (background)",
+    "ui.background": "Plot plan (background)", "ui.fit_drawing": "Scale the drawing to the width", "ui.fit_hint": "After changing the width: scales the whole drawing (plan, items, pipes) to fill that width, keeping its proportions. The height follows.",
     "ui.background_hint": "Put the image in /config/www/ (for example /config/www/plans/plot.png) and enter /local/plans/plot.png. Empty X/Y/width/height = whole card.",
     "f.type": "Item type", "f.id": "ID (unique)", "f.name": "Displayed name", "f.x": "X", "f.y": "Y", "f.w": "Width", "f.h": "Height",
     "f.entity": "State entity (watering / open / rain…)", "f.on_state": "\"On\" states (comma separated)", "f.on_above": "On when value >",
@@ -109,7 +109,7 @@ const I18N = {
     "f.bg_image": "Image du plan (/local/…)", "f.bg_opacity": "Opacité", "f.bg_fit": "Ajustement", "f.bg_x": "Plan X", "f.bg_y": "Plan Y", "f.bg_w": "Largeur du plan", "f.bg_h": "Hauteur du plan",
     "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Arrondi", "opt.shape.ellipse": "Ellipse", "opt.shape.polygon": "Polygone",
     "opt.fit.contain": "Image entière", "opt.fit.cover": "Remplir (rogner)", "opt.fit.stretch": "Étirer",
-    "ui.background": "Plan du terrain (fond)",
+    "ui.background": "Plan du terrain (fond)", "ui.fit_drawing": "Mettre le dessin à l'échelle de la largeur", "ui.fit_hint": "Après un changement de largeur : met tout le dessin (plan, équipements, tuyaux) à l'échelle de cette largeur, en gardant ses proportions. La hauteur suit.",
     "ui.background_hint": "Copie l'image dans /config/www/ (par exemple /config/www/plans/terrain.png) puis saisis /local/plans/terrain.png. X/Y/largeur/hauteur vides = toute la carte.",
     "f.type": "Type d'équipement", "f.id": "Identifiant (unique)", "f.name": "Nom affiché", "f.x": "X", "f.y": "Y", "f.w": "Largeur", "f.h": "Hauteur",
     "f.entity": "Entité d'état (arrosage / ouvert / pluie…)", "f.on_state": "États « marche » (séparés par ,)", "f.on_above": "Marche si valeur >",
@@ -292,6 +292,39 @@ function parentOrigin(find, it, depth = 0) {
   return [g.x + o[0], g.y + o[1]];
 }
 const finder = (items) => (id) => items.find((o) => String(o.id) === id);
+
+// Boîte englobante absolue de tout le dessin (plan, équipements, points des tuyaux).
+function drawingBox(cfg) {
+  const find = finder(cfg.items || []);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const add = (x, y, w = 0, h = 0) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); };
+  (cfg.items || []).forEach((it) => { const g = localGeo(it), o = parentOrigin(find, it); add(g.x + o[0], g.y + o[1], g.w, g.h); });
+  (cfg.pipes || []).forEach((p) => (Array.isArray(p?.points) ? p.points : []).forEach((a) => Array.isArray(a) && add(Number(a[0]) || 0, Number(a[1]) || 0)));
+  const b = cfg.background;
+  if (b && typeof b === "object" && b.image && Array.isArray(b.at) && Array.isArray(b.size)) add(Number(b.at[0]) || 0, Number(b.at[1]) || 0, Number(b.size[0]) || 0, Number(b.size[1]) || 0);
+  return x0 === Infinity ? null : { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+
+// Met tout le dessin à l'échelle k puis le translate de (tx, ty) : coordonnées absolues = a * k + t,
+// coordonnées relatives à un parent = a * k, tailles = taille * k.
+function scaleDrawing(cfg, k, tx, ty) {
+  const R = (v) => Math.round(v * 10) / 10;
+  const P = (a) => [R(Number(a[0]) * k + tx), R(Number(a[1]) * k + ty)];
+  (cfg.items || []).forEach((it) => {
+    if (isPoly(it)) { it.points = polyPts(it).map(P); return; }
+    const rel = canHaveParent(it) && it.parent != null && it.parent !== "";
+    const at = Array.isArray(it.at) ? it.at : [0, 0];
+    it.at = rel ? [R(Number(at[0]) * k), R(Number(at[1]) * k)] : P(at);
+    const sz = Array.isArray(it.size) ? it.size : TYPES[it.type]?.size;
+    if (sz) it.size = [R(Number(sz[0]) * k), R(Number(sz[1]) * k)];
+    if (Array.isArray(it.badges_offset)) it.badges_offset = it.badges_offset.map((v) => R(Number(v) * k));
+    if (it.spacing != null) it.spacing = R(Number(it.spacing) * k);
+    if (it.font_size != null) it.font_size = R(Number(it.font_size) * k);
+  });
+  (cfg.pipes || []).forEach((p) => { if (Array.isArray(p?.points)) p.points = p.points.filter((a) => Array.isArray(a)).map(P); });
+  const b = cfg.background;
+  if (b && typeof b === "object" && Array.isArray(b.at) && Array.isArray(b.size)) { b.at = P(b.at); b.size = [R(b.size[0] * k), R(b.size[1] * k)]; }
+}
 // Sommets d'un polygone tirés d'une boîte (rectangle, ou ellipse à 12 côtés).
 function boxPoly(g, ellipse) {
   if (!ellipse) return [[g.x, g.y], [g.x + g.w, g.y], [g.x + g.w, g.y + g.h], [g.x, g.y + g.h]];
@@ -2197,6 +2230,15 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       this._commit();
     }));
 
+    const fitRow = document.createElement("div");
+    fitRow.className = "add";
+    fitRow.appendChild(this._btn("mdi:arrow-expand-all", T("ui.fit_drawing"), () => this._fitDrawing(), "btn"));
+    this._panel.appendChild(fitRow);
+    const fh = document.createElement("div");
+    fh.className = "hint";
+    fh.textContent = T("ui.fit_hint");
+    this._panel.appendChild(fh);
+
     const hb = document.createElement("h4");
     hb.innerHTML = `<span>${esc(T("ui.background"))}</span>`;
     this._panel.appendChild(hb);
@@ -2257,6 +2299,20 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       }, "bp"));
       this._panel.appendChild(box);
     });
+  }
+
+  // Met tout le dessin à l'échelle de la largeur de la carte (marge de 10 px), proportions gardées.
+  _fitDrawing() {
+    const c = this._config;
+    const W = Number(c.width) || 1000, H = Number(c.height) || 600, m = 10;
+    const b = drawingBox(c);
+    if (!b || b.w <= 0 || b.h <= 0) return;
+    // échelle fixée par la largeur ; la hauteur de la carte suit
+    const k = (W - 2 * m) / b.w;
+    scaleDrawing(c, k, m - b.x * k, m - b.y * k);
+    c.height = Math.ceil(b.h * k + 2 * m);
+    this._commit();
+    this._sync();
   }
 
   _uniqueId(base) {

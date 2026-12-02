@@ -61,7 +61,7 @@ Copie `dist/irrigation-hydraulic-card.js` dans `/config/www/` et ajoute la resso
   - glisse le petit point au milieu d'un côté pour ajouter un sommet ;
   - double-clic sur un sommet pour le supprimer (3 sommets minimum).
   - Mets *Forme* sur *Polygone* pour transformer un rectangle ou une ellipse en polygone.
-- **Général** : titre, taille, grille, tuyaux, animations, plan du terrain (image, opacité, ajustement, position), by-pass, couleurs des fluides.
+- **Général** : titre, taille (le bouton *Mettre le dessin à l'échelle de la largeur* adapte tout le dessin à une nouvelle largeur), grille, tuyaux, animations, plan du terrain (image, opacité, ajustement, position), by-pass, couleurs des fluides.
 - **Équipements** : liste (ordre = ordre de dessin), ajout, duplication, suppression, et formulaire complet de l'équipement sélectionné avec ses badges.
 - **Tuyaux** : liste et formulaire (extrémités, côtés, points, fluide, entités de flux, vannes traversées, vitesse, couleur).
 

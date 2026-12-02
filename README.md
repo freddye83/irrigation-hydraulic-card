@@ -60,7 +60,7 @@ Copy `dist/irrigation-hydraulic-card.js` to `/config/www/` and add the resource 
   - drag the small dot in the middle of a side to add a corner;
   - double-click a corner to remove it (3 corners minimum).
   - Set *Shape* to *Polygon* to turn a rectangle or an ellipse into a polygon.
-- **General**: title, canvas size, grid, pipe thickness, animations, plot plan (image, opacity, fit, position), bypasses, fluid colours.
+- **General**: title, canvas size (the *Scale the drawing to the width* button rescales everything to a new width), grid, pipe thickness, animations, plot plan (image, opacity, fit, position), bypasses, fluid colours.
 - **Items**: list (order = drawing order), add / duplicate / delete, and the full form of the selected item with its value badges.
 - **Pipes**: list and form (ends, sides, waypoints, fluid, flow entities, valves crossed, speed, colour).
 
