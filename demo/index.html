@@ -249,32 +249,55 @@ const config = {
    "type": "drip",
    "id": "gag_potager",
    "parent": "z4",
-   "at": [
-    25,
-    38
+   "entity": "switch.arrosage_z4",
+   "points": [
+    [
+     30,
+     43
+    ],
+    [
+     138,
+     25
+    ],
+    [
+     145,
+     68
+    ],
+    [
+     32,
+     88
+    ],
+    [
+     40,
+     123
+    ],
+    [
+     148,
+     108
+    ]
    ],
-   "size": [
-    115,
-    70
-   ],
-   "lines": 3,
-   "entity": "switch.arrosage_z4"
+   "drippers": 18
   },
   {
    "type": "drip",
    "id": "gag_haie",
    "parent": "z5",
-   "at": [
-    80,
-    90
+   "entity": "switch.arrosage_z5",
+   "points": [
+    [
+     390,
+     27
+    ],
+    [
+     305,
+     60
+    ],
+    [
+     15,
+     114
+    ]
    ],
-   "size": [
-    270,
-    22
-   ],
-   "lines": 2,
-   "spacing": 25,
-   "entity": "switch.arrosage_z5"
+   "drippers": 24
   },
   {
    "type": "micro",
@@ -722,71 +745,66 @@ const config = {
   },
   {
    "start": "nourrice",
-   "start_edge": "bottom",
-   "start_point": 10,
    "end": "ev_z4",
    "end_edge": "top",
    "valves": [
     "maitresse",
     "ev_z4"
-   ]
+   ],
+   "start_outlet": 1
   },
   {
    "start": "nourrice",
-   "start_edge": "bottom",
-   "start_point": 30,
    "end": "ev_z5",
    "end_edge": "top",
    "valves": [
     "maitresse",
     "ev_z5"
-   ]
+   ],
+   "start_outlet": 2
   },
   {
    "start": "nourrice",
-   "start_edge": "bottom",
-   "start_point": 50,
    "end": "ev_z3",
    "end_edge": "top",
    "valves": [
     "maitresse",
     "ev_z3"
-   ]
+   ],
+   "start_outlet": 3
   },
   {
    "start": "nourrice",
-   "start_edge": "bottom",
-   "start_point": 70,
    "end": "ev_z2",
    "end_edge": "top",
    "valves": [
     "maitresse",
     "ev_z2"
-   ]
+   ],
+   "start_outlet": 4
   },
   {
    "start": "nourrice",
-   "start_edge": "bottom",
-   "start_point": 90,
    "end": "ev_z1",
    "end_edge": "top",
    "valves": [
     "maitresse",
     "ev_z1"
-   ]
+   ],
+   "start_outlet": 5
   },
   {
    "start": "ev_z4",
    "start_edge": "bottom",
    "end": "gag_potager",
-   "end_edge": "top",
+   "end_edge": "center",
    "points": [
     [
      616,
      296
     ],
     [
-     122,
+     70,
      296
     ]
    ],
@@ -798,11 +816,11 @@ const config = {
    "start": "ev_z5",
    "start_edge": "bottom",
    "end": "gag_haie",
-   "end_edge": "right",
+   "end_edge": "center",
    "points": [
     [
      728,
-     419
+     345
     ]
    ],
    "valves": [

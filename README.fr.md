@@ -18,7 +18,7 @@ Même moteur que sa carte sœur [pool-hydraulic-card](https://github.com/freddye
 - **Arroseurs avec leur portée** :
   - tuyères et micro-asperseurs avec angle et direction ;
   - turbines dont le jet balaie l'angle ;
-  - goutte-à-goutte à plusieurs lignes.
+  - goutte-à-goutte à plusieurs lignes, ou en ligne libre tracée point par point avec un nombre de goutteurs fixé.
 - **Tuyaux** entre équipements avec points de passage libres.
   - Fluides : eau du réseau, de pluie, de puits, engrais, vidange, câble de commande, alimentation.
   - Un tuyau coule quand ses entités sont en marche (toutes, ou au moins une), quand les électrovannes traversées sont ouvertes, ou en permanence.
@@ -75,10 +75,10 @@ Les options sont détaillées dans le [README anglais](README.md#configuration).
   - `controller` : `stations` ;
   - `solenoid` (électrovanne) ;
   - `sprinkler` / `rotor` / `micro` : `arc`, `rotation` ;
-  - `drip` : `lines`, `spacing` ;
+  - `drip` : `lines`, `spacing`, ou ligne libre : `points` et `drippers` (nombre de goutteurs) ;
   - `manifold` : `outlets`, `flip` ;
   - `tap`, `well`, `pump`, `tank`, `filter`, `pressure_reducer`, `flowmeter`, `gauge`, `rain_sensor`, `moisture`, `junction`, `device`, `badge`, `label`, `zone`, `valve`, `valve3`, `check_valve`.
-- `pipes` : `start` / `end`, `start_edge` / `end_edge`, `points`, `fluid`, `flow_entity` (+ `flow_any`), `valves`, `always_flow`.
+- `pipes` : `start` / `end`, `start_edge` / `end_edge`, `start_outlet` / `end_outlet` (n° de sortie de la nourrice, 1 = à gauche), `points`, `fluid`, `flow_entity` (+ `flow_any`), `valves`, `always_flow`.
 
 ### Passage depuis la 0.x
 

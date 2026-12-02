@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-02
+
+### Added
+- Manifold outlets: a pipe can be attached to a manifold outlet by its number with `start_outlet` / `end_outlet` (1 = left). The pipe follows the outlet when the manifold moves or changes its number of outlets, with no `start_point` % to adjust. In the editor, connecting or dropping a pipe end on a manifold picks the nearest outlet.
+- Free drip lines: a `drip` item can be a free-form line drawn point by point like a pipe (`points`), with a set number of drippers (`drippers`) spread evenly along it. In the editor, *Free line* switches between the line and the classic rectangle; corners are dragged, a double-click on a segment adds one and on a corner removes it. New drip lines are created as free lines. A free line follows its parent zone like any other item.
+
+*Ajouté : les tuyaux s'accrochent à une sortie de la nourrice par son numéro (`start_outlet` / `end_outlet`, 1 = à gauche), sans pourcentage à régler, et la suivent quand elle bouge ; le goutte-à-goutte peut être une ligne libre tracée point par point (`points`) avec un nombre de goutteurs fixé (`drippers`), répartis le long de la ligne. Case « Ligne libre » dans l'éditeur.*
+
 ## [1.2.1] - 2026-12-02
 
 ### Fixed

@@ -115,7 +115,7 @@ Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `pare
 | `valve`, `valve3`, `check_valve` | Manual valve, 3-way valve, check valve | `orientation` / `rotation`, `default_state` |
 | `sprinkler`, `micro` | Spray head, micro-sprinkler (size = coverage) | `arc` (°), `rotation` (direction of the arc centre, 0 = up) |
 | `rotor` | Rotor, the jet sweeps the arc | `arc`, `rotation`, `speed_entity` |
-| `drip` | Drip line(s) | `lines`, `spacing` |
+| `drip` | Drip line(s): a rectangle of straight lines, or a free line | `lines`, `spacing`; free line: `points` (`[[x, y], …]`, relative to the parent if any) and `drippers` (number of drippers spread along it) |
 | `manifold` | Manifold | `outlets`, `flip` (outlets on top) |
 | `tap`, `well`, `pump`, `tank` | Water supply, well, pump, tank / rain barrel | `level_entity` (tank), `speed_entity` (pump) |
 | `filter`, `pressure_reducer`, `flowmeter`, `gauge` | Line equipment | gauge: `min`, `max`, `warn_above`, `alarm_above`, `unit`, `decimals` |
@@ -130,6 +130,7 @@ Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `pare
 | `start`, `end` | Item ids |
 | `start_edge`, `end_edge` | `top`, `right`, `bottom`, `left`, `center` |
 | `start_point`, `end_point` | Position along the side, in % |
+| `start_outlet`, `end_outlet` | Manifold outlet number (1 = left) the pipe is attached to; replaces the edge and the % |
 | `points` | Waypoints `[[x, y], …]`; without them the route is automatic |
 | `fluid` | `eau`, `pluie`, `puits`, `engrais`, `vidange`, `air`, `signal`, `electrique` |
 | `flow_entity` | Flows when these entities are on (all of them, or one with `flow_any: true`) |
