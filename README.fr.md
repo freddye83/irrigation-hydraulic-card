@@ -2,24 +2,31 @@
 
 [English](README.md) · **Français**
 
-Carte Lovelace pour [Home Assistant](https://www.home-assistant.io/) qui dessine ton **arrosage** sur le **plan 2D de ton terrain** : zones, nourrice d'électrovannes, contrôleur, capteur de pluie et arrivée d'eau. L'eau circule dans les tuyaux des zones qui arrosent et les arroseurs s'animent.
+Carte Lovelace pour [Home Assistant](https://www.home-assistant.io/) qui dessine ton **arrosage** sur le **plan 2D de ton terrain**. Chaque équipement se place librement : programmateurs (autant que tu en as), électrovannes, tuyères, turbines, goutte-à-goutte, nourrice, compteur, capteurs. Les tuyaux et les câbles de commande se tracent point par point. L'eau circule dans les tuyaux des vannes ouvertes et les arroseurs s'animent.
 
-Carte sœur de [pool-hydraulic-card](https://github.com/freddye83/pool-hydraulic-card).
+Même moteur que sa carte sœur [pool-hydraulic-card](https://github.com/freddye83/pool-hydraulic-card) : les configurations se ressemblent.
 
 ![Capture](docs/images/screenshot-light.png)
 
-> **État : 0.2.0, première version.** Zones rectangulaires.
-
 ## Fonctions
 
-- **Plan du terrain en fond** : n'importe quelle image (plan cadastral, vue satellite recadrée, dessin), avec opacité et ajustement `contain` / `cover`.
-- **Zones** posées sur le plan avec leurs arroseurs : tuyères (`spray`), turbines (`rotor`), micro-asperseurs (`micro`), goutte-à-goutte (`drip`, `drip_lines` pour un potager).
-- **Arrivée d'eau** : compteur, filtre, réducteur de pression et manomètre, vanne maîtresse, débitmètre.
-- **Nourrice** : une vanne par zone, rangées de gauche à droite pour limiter les croisements.
-- **Contrôleur** avec son état et **capteur de pluie** (affiché « Suspendu » quand il est actif).
-- **Eau animée** dans les tuyaux de chaque zone en cours ; l'animation s'arrête quand la carte n'est pas visible ou si *réduire les animations* est demandé.
-- **Éditeur visuel** dans l'interface Lovelace : aperçu en direct où tu déplaces et redimensionnes les zones sur le plan, onglets *Général*, *Zones* et *Équipements* avec formulaires et sélecteurs d'entités, mode plein écran.
-- Mode **Placer les zones** sur la carte elle-même : déplace et redimensionne les zones, puis copie le YAML `zones:` généré.
+- **Plan du terrain en fond** : n'importe quelle image (plan cadastral, vue satellite recadrée, dessin), avec opacité, ajustement et position.
+- **Équipements libres** : 26 types placés et dimensionnés au pixel, en nombre illimité, y compris **plusieurs programmateurs**.
+- **Arroseurs avec leur portée** :
+  - tuyères et micro-asperseurs avec angle et direction ;
+  - turbines dont le jet balaie l'angle ;
+  - goutte-à-goutte à plusieurs lignes.
+- **Tuyaux** entre équipements avec points de passage libres.
+  - Fluides : eau du réseau, de pluie, de puits, engrais, vidange, câble de commande, alimentation.
+  - Un tuyau coule quand ses entités sont en marche (toutes, ou au moins une), quand les électrovannes traversées sont ouvertes, ou en permanence.
+- **Programmateurs** avec un voyant par station, câblés à leurs électrovannes.
+- **Éditeur visuel** identique à celui de pool-hydraulic-card :
+  - glisser-déposer sur l'aperçu en direct ;
+  - **Maj + clic** sur deux équipements crée un tuyau ;
+  - double-clic pour ajouter un point ;
+  - onglets *Général*, *Équipements* et *Tuyaux* avec toutes les options ;
+  - mode plein écran.
+- Groupes de by-pass, badges de valeurs avec seuils de couleur, alarmes, cadre « hors ligne », actions au clic.
 - Suit le thème et la langue de Home Assistant (français / anglais).
 
 ## Installation
@@ -33,35 +40,44 @@ Carte sœur de [pool-hydraulic-card](https://github.com/freddye83/pool-hydraulic
 
 Copie `dist/irrigation-hydraulic-card.js` dans `/config/www/` et ajoute la ressource `/local/irrigation-hydraulic-card.js` (module JavaScript).
 
-## Démarrage rapide
+## Démarrage
 
-1. Copie le plan de ton terrain dans `/config/www/plans/` (par exemple `parcelle_1386.png`, voir [examples](examples)).
-2. Ajoute la carte en partant de [`examples/parcelle-1386.yaml`](examples/parcelle-1386.yaml) ou [`examples/minimal.yaml`](examples/minimal.yaml).
-3. Ouvre l'éditeur de la carte et mets chaque zone à sa vraie place sur le plan (ou utilise **Placer les zones** sur la carte et copie le YAML).
+1. Copie le plan du terrain dans `/config/www/plans/`, par exemple `parcelle_1386.png` (voir [examples](examples)).
+2. Ajoute la carte depuis le sélecteur (un petit exemple est créé), ou colle [`examples/parcelle-1386.yaml`](examples/parcelle-1386.yaml).
+3. Dans l'éditeur, renseigne l'image du plan dans *Général*, puis ajoute et place tes équipements et trace les tuyaux.
 
 ## Éditeur visuel
 
-Modifie la carte depuis le tableau de bord : l'aperçu en haut est en direct.
-
-- **Aperçu** : glisse une zone pour la déplacer, tire sa poignée orange pour la redimensionner, clique-la pour ouvrir son formulaire. Les positions se calent sur une grille de 5 px.
-- **Général** : titre, taille du dessin, image du plan, ajustement, opacité et zone du plan.
-- **Zones** : liste avec monter / descendre, dupliquer et supprimer, *Ajouter une zone*, et le formulaire de la zone choisie (type, têtes, position, couleur, entités, actions).
-- **Équipements** : contrôleur, capteur de pluie, arrivée d'eau (compteur, pression, vanne maîtresse, débit), nourrice et valeurs affichées.
-- Bouton **Plein écran** (Échap pour sortir).
-
-Tout ce que l'éditeur écrit reste du YAML simple : tu peux passer à l'éditeur de code à tout moment.
+- **Aperçu** : glisse un équipement pour le déplacer, la poignée en bas à droite le redimensionne, **Alt** déplace sans la grille.
+- **Tuyaux** : sélectionne un équipement puis **Maj + clic** sur un second. Sur un tuyau sélectionné :
+  - glisse les points et les extrémités (dépose une extrémité sur un autre équipement pour la rebrancher) ;
+  - double-clic sur le tuyau pour ajouter un point, sur un point pour le supprimer.
+- **Général** : titre, taille, grille, tuyaux, animations, plan du terrain (image, opacité, ajustement, position), by-pass, couleurs des fluides.
+- **Équipements** : liste (ordre = ordre de dessin), ajout, duplication, suppression, et formulaire complet de l'équipement sélectionné avec ses badges.
+- **Tuyaux** : liste et formulaire (extrémités, côtés, points, fluide, entités de flux, vannes traversées, vitesse, couleur).
 
 ## Configuration
 
-Toutes les options sont décrites dans le [README anglais](README.md#configuration). En résumé : `background` (image du plan), `plan` (zone du plan), `zones` (obligatoire), `supply` (compteur, pression, vanne maîtresse, débit), `manifold`, `controller`, `rain_sensor` et `badges`.
+Les options sont détaillées dans le [README anglais](README.md#configuration). En résumé :
 
-### Avec OpenSprinkler
+- `background` : `image`, `opacity`, `fit` (`contain`, `cover`, `stretch`), `at` / `size`.
+- `items` : chaque équipement a `type`, `id`, `name`, `at`, `size`, `entity` et ses options propres :
+  - `area` (zone arrosée) : `color`, `shape`, `opacity` ;
+  - `controller` : `stations` ;
+  - `solenoid` (électrovanne) ;
+  - `sprinkler` / `rotor` / `micro` : `arc`, `rotation` ;
+  - `drip` : `lines`, `spacing` ;
+  - `manifold` : `outlets`, `flip` ;
+  - `tap`, `well`, `pump`, `tank`, `filter`, `pressure_reducer`, `flowmeter`, `gauge`, `rain_sensor`, `moisture`, `junction`, `device`, `badge`, `label`, `zone`, `valve`, `valve3`, `check_valve`.
+- `pipes` : `start` / `end`, `start_edge` / `end_edge`, `points`, `fluid`, `flow_entity` (+ `flow_any`), `valves`, `always_flow`.
 
-L'intégration OpenSprinkler crée pour chaque station un capteur binaire « en cours » et des services pour la lancer ou l'arrêter. Mets le capteur binaire en `entity` et un `valve_tap_action` qui appelle le service de lancement. Vérifie les noms exacts dans *Outils de développement* : ils dépendent du nom de tes stations.
+### Passage depuis la 0.x
+
+La 1.0 remplace le schéma 0.x (`zones`, `supply`, `manifold`, `controller`). Une config 0.x reste affichée : la carte la convertit à la volée en équipements et tuyaux. Ouvre l'éditeur visuel et enregistre une fois pour stocker le nouveau format, puis ajuste les positions.
 
 ## Démo
 
-Ouvre [`demo/index.html`](demo/index.html) dans un navigateur (depuis un clone local) : un faux `hass` simule les entités de l'exemple de la parcelle 1386.
+Ouvre [`demo/index.html`](demo/index.html) dans un navigateur (depuis un clone local) : un faux `hass` simule les entités de l'exemple parcelle 1386.
 
 ## Licence
 

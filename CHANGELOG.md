@@ -7,6 +7,39 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
+### Changed (breaking)
+- The card is now fully configurable, on the pool-hydraulic-card engine. Every piece of equipment is a free `items` entry with its own position and size, and pipes are `pipes` entries with free waypoints. This replaces the 0.x `zones` / `supply` / `manifold` / `controller` / `rain_sensor` schema. 0.x configurations are converted on the fly; save once from the visual editor to store the new format.
+
+### Added
+- 26 item types:
+  - watered area, frame, controller (as many as needed, with station LEDs);
+  - solenoid valve, manual, 3-way and check valves;
+  - spray head, rotor and micro-sprinkler with arc and direction, drip line(s);
+  - manifold, water supply, well, pump, tank, filter, pressure reducer, meter, gauge;
+  - rain sensor, soil moisture sensor;
+  - junction, generic device, badges, text.
+- Pipes:
+  - irrigation fluids, including a control-wire fluid for controller-to-valve wiring;
+  - `flow_any` (flows when at least one entity is on);
+  - a pipe crossing a solenoid valve with an entity flows when that valve is open.
+- `background` option for the plot plan (image, opacity, fit, position), editable from the *General* tab.
+- Visual editor like pool-hydraulic-card's:
+  - drag & drop, Shift + click to draw a pipe, waypoints;
+  - *General*, *Items* and *Pipes* tabs;
+  - bypass groups, value badges, full screen.
+- New plot 1386 example and demo.
+
+*Modifié (rupture) : la carte est entièrement paramétrable, sur le moteur de pool-hydraulic-card. Chaque équipement est un élément `items` libre et chaque tuyau un élément `pipes` avec ses points de passage. Les configs 0.x sont converties à la volée ; enregistre une fois depuis l'éditeur visuel.*
+
+*Ajouté :*
+- *26 types d'équipements, dont zones arrosées, programmateurs multiples avec voyants de stations, électrovannes, tuyères, turbines et micro-asperseurs avec angle, goutte-à-goutte, nourrice, compteur, capteur de pluie et sonde d'humidité ;*
+- *câbles de commande et `flow_any` ;*
+- *plan du terrain en fond réglable dans l'éditeur ;*
+- *éditeur visuel complet (glisser-déposer, Maj + clic pour un tuyau, points de passage) ;*
+- *nouvel exemple parcelle 1386.*
+
 ## [0.2.0] - 2026-12-02
 
 ### Added
