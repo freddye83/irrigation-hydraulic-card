@@ -15,6 +15,7 @@ It uses the same engine as its sister card [pool-hydraulic-card](https://github.
 
 - **Plot plan as background**: any image (cadastral plan, cropped satellite view, drawing). You can set its opacity, its fit and where it sits on the canvas.
 - **Free equipment**: 26 item types, each placed and sized at the pixel (list below). Any number of each, including **several controllers**.
+- **Polygonal watered areas** that follow the real outline of a lawn or a bed, edited corner by corner.
 - **Sprinklers that show their coverage**: spray heads and micro-sprinklers with an arc and a direction, and rotors whose jet sweeps that arc. Drip lines can have several parallel lines.
 - **Pipes** between items with free waypoints. Fluids are mains, rain or well water, fertiliser, drain, control wire and power. A pipe flows when its entities are on (all of them, or at least one), when the solenoid valves it crosses are open, or always.
 - **Controllers** with one LED per station, wired to their valves.
@@ -22,6 +23,7 @@ It uses the same engine as its sister card [pool-hydraulic-card](https://github.
   - drag & drop on a live preview;
   - **Shift + click** on two items creates a pipe;
   - waypoints are added by double-click;
+  - the corners of a polygonal area are dragged, added and removed the same way;
   - the *General*, *Items* and *Pipes* tabs hold every option, with entity pickers;
   - full-screen mode.
 - Bypass groups, value badges with colour thresholds, alarms and availability frames, tap actions.
@@ -51,6 +53,11 @@ Copy `dist/irrigation-hydraulic-card.js` to `/config/www/` and add the resource 
 - **Pipes**: select an item, then **Shift + click** a second one. On a selected pipe you can:
   - drag its points and ends (drop an end on another item to reconnect it);
   - double-click the pipe to add a point, or double-click a point to remove it.
+- **Polygonal areas**: select the area, then:
+  - drag a corner to move it;
+  - drag the small dot in the middle of a side to add a corner;
+  - double-click a corner to remove it (3 corners minimum).
+  - Set *Shape* to *Polygon* to turn a rectangle or an ellipse into a polygon.
 - **General**: title, canvas size, grid, pipe thickness, animations, plot plan (image, opacity, fit, position), bypasses, fluid colours.
 - **Items**: list (order = drawing order), add / duplicate / delete, and the full form of the selected item with its value badges.
 - **Pipes**: list and form (ends, sides, waypoints, fluid, flow entities, valves crossed, speed, colour).
@@ -98,7 +105,7 @@ Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `enti
 
 | Type | What it is | Specific options |
 |---|---|---|
-| `area` | Watered area, lights up while watering | `color`, `shape` (`rounded`, `rect`, `ellipse`), `opacity` |
+| `area` | Watered area, lights up while watering | `color`, `shape` (`polygon`, `rounded`, `rect`, `ellipse`), `points` (polygon corners `[[x, y], …]` in canvas coordinates, replace `at` / `size`), `opacity` |
 | `zone` | Dashed frame (valve box, room) | `color` |
 | `controller` | Controller / timer | `stations` (zone entities, one LED each) |
 | `solenoid` | Solenoid valve (open when `entity` is on) | `orientation`, `default_state` |

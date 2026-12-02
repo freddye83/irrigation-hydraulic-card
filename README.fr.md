@@ -11,6 +11,7 @@ Même moteur que sa carte sœur [pool-hydraulic-card](https://github.com/freddye
 ## Fonctions
 
 - **Plan du terrain en fond** : n'importe quelle image (plan cadastral, vue satellite recadrée, dessin), avec opacité, ajustement et position.
+- **Zones arrosées polygonales** qui suivent le contour réel d'une pelouse ou d'un massif, modifiables sommet par sommet.
 - **Équipements libres** : 26 types placés et dimensionnés au pixel, en nombre illimité, y compris **plusieurs programmateurs**.
 - **Arroseurs avec leur portée** :
   - tuyères et micro-asperseurs avec angle et direction ;
@@ -24,6 +25,7 @@ Même moteur que sa carte sœur [pool-hydraulic-card](https://github.com/freddye
   - glisser-déposer sur l'aperçu en direct ;
   - **Maj + clic** sur deux équipements crée un tuyau ;
   - double-clic pour ajouter un point ;
+  - les sommets des zones polygonales se glissent, s'ajoutent et se suppriment de la même façon ;
   - onglets *Général*, *Équipements* et *Tuyaux* avec toutes les options ;
   - mode plein écran.
 - Groupes de by-pass, badges de valeurs avec seuils de couleur, alarmes, cadre « hors ligne », actions au clic.
@@ -52,6 +54,11 @@ Copie `dist/irrigation-hydraulic-card.js` dans `/config/www/` et ajoute la resso
 - **Tuyaux** : sélectionne un équipement puis **Maj + clic** sur un second. Sur un tuyau sélectionné :
   - glisse les points et les extrémités (dépose une extrémité sur un autre équipement pour la rebrancher) ;
   - double-clic sur le tuyau pour ajouter un point, sur un point pour le supprimer.
+- **Zones polygonales** : sélectionne la zone, puis :
+  - glisse un sommet pour le déplacer ;
+  - glisse le petit point au milieu d'un côté pour ajouter un sommet ;
+  - double-clic sur un sommet pour le supprimer (3 sommets minimum).
+  - Mets *Forme* sur *Polygone* pour transformer un rectangle ou une ellipse en polygone.
 - **Général** : titre, taille, grille, tuyaux, animations, plan du terrain (image, opacité, ajustement, position), by-pass, couleurs des fluides.
 - **Équipements** : liste (ordre = ordre de dessin), ajout, duplication, suppression, et formulaire complet de l'équipement sélectionné avec ses badges.
 - **Tuyaux** : liste et formulaire (extrémités, côtés, points, fluide, entités de flux, vannes traversées, vitesse, couleur).
@@ -62,7 +69,7 @@ Les options sont détaillées dans le [README anglais](README.md#configuration).
 
 - `background` : `image`, `opacity`, `fit` (`contain`, `cover`, `stretch`), `at` / `size`.
 - `items` : chaque équipement a `type`, `id`, `name`, `at`, `size`, `entity` et ses options propres :
-  - `area` (zone arrosée) : `color`, `shape`, `opacity` ;
+  - `area` (zone arrosée) : `color`, `shape` (`polygon`, `rounded`, `rect`, `ellipse`), `points` (sommets `[[x, y], …]` en coordonnées du plan, remplacent `at` / `size`), `opacity` ;
   - `controller` : `stations` ;
   - `solenoid` (électrovanne) ;
   - `sprinkler` / `rotor` / `micro` : `arc`, `rotation` ;

@@ -1,173 +1,165 @@
-# Parcelle 1386 — plan d'arrosage complet (irrigation-hydraulic-card 1.0)
+# Parcelle 1386 — plan d'arrosage complet (irrigation-hydraulic-card 1.1)
 # Copier l'image du plan dans /config/www/plans/parcelle_1386.png.
-# Les entités switch.arrosage_z1… sont des exemples : remplace-les par les tiennes
-# (ou modifie tout depuis l'éditeur visuel).
+# Les zones arrosées sont des polygones (points en coordonnées du plan) : déforme-les
+# dans l'éditeur visuel en glissant leurs sommets.
+# Les entités switch.arrosage_z1… sont des exemples : remplace-les par les tiennes.
 type: custom:irrigation-hydraulic-card
-title: Jardin — circuit d'arrosage
+title: "Jardin — circuit d'arrosage"
 width: 1200
-height: 1065
+height: 1105
 background:
   image: /local/plans/parcelle_1386.png
-  at: [10, 10]
+  at: [10, 300]
   size: [1180, 795]
   fit: contain
 items:
+- type: zone
+  id: local
+  name: "Regard d'arrosage"
+  at: [10, 10]
+  size: [1180, 282]
 - type: area
   id: z4
   name: Potager
-  at: [80, 155]
-  size: [195, 105]
-  color: '#8d6e63'
-  shape: rect
+  shape: polygon
+  points: [[40, 465], [180, 437], [195, 520], [195, 560], [70, 585]]
+  color: "#8d6e63"
   entity: switch.arrosage_z4
 - type: area
   id: z5
   name: Haie et pots
-  at: [340, 90]
-  size: [300, 68]
-  color: '#43a047'
+  shape: polygon
+  points: [[200, 415], [505, 345], [600, 318], [615, 345], [560, 430], [200, 450]]
+  color: "#43a047"
   entity: switch.arrosage_z5
 - type: area
   id: z3
   name: Massifs
-  at: [200, 470]
-  size: [140, 72]
-  color: '#ab47bc'
+  shape: polygon
+  points: [[95, 615], [200, 590], [225, 740], [150, 760], [115, 680]]
+  color: "#ab47bc"
   entity: switch.arrosage_z3
 - type: area
   id: z1
   name: Pelouse sud
-  at: [220, 555]
-  size: [395, 80]
-  color: '#66bb6a'
+  shape: polygon
+  points: [[150, 770], [228, 745], [345, 775], [460, 770], [460, 730], [600, 725], [705, 780], [790, 780], [800, 825], [640, 895], [420, 990], [260, 1060], [215, 980]]
+  color: "#66bb6a"
   entity: switch.arrosage_z1
   badges:
-  - entity: sensor.humidite_pelouse_sud
-    icon: mdi:water-percent
+  - { entity: sensor.humidite_pelouse_sud, icon: "mdi:water-percent" }
 - type: area
   id: z2
   name: Pelouse est
-  at: [825, 290]
-  size: [195, 160]
-  color: '#66bb6a'
-  shape: ellipse
+  shape: polygon
+  points: [[715, 440], [1035, 588], [1150, 675], [1105, 725], [840, 840], [820, 760], [790, 555], [720, 520]]
+  color: "#66bb6a"
   entity: switch.arrosage_z2
 - type: drip
   id: gag_potager
-  at: [90, 165]
-  size: [175, 85]
+  at: [65, 475]
+  size: [115, 70]
   lines: 3
   entity: switch.arrosage_z4
 - type: drip
   id: gag_haie
-  at: [350, 100]
-  size: [280, 48]
+  at: [280, 408]
+  size: [270, 22]
   lines: 2
   spacing: 25
   entity: switch.arrosage_z5
 - type: micro
   id: micro_1
-  at: [210, 481]
+  at: [125, 630]
   size: [50, 50]
   entity: switch.arrosage_z3
 - type: micro
   id: micro_2
-  at: [290, 481]
+  at: [150, 690]
   size: [50, 50]
   entity: switch.arrosage_z3
 - type: sprinkler
   id: tuyere_1
-  at: [195, 555]
-  size: [150, 150]
+  at: [185, 715]
+  size: [170, 170]
   arc: 180
-  rotation: 0
+  rotation: 180
   entity: switch.arrosage_z1
 - type: sprinkler
   id: tuyere_2
-  at: [295, 555]
-  size: [150, 150]
+  at: [315, 715]
+  size: [170, 170]
   arc: 180
-  rotation: 0
+  rotation: 180
   entity: switch.arrosage_z1
 - type: sprinkler
   id: tuyere_3
-  at: [395, 555]
-  size: [150, 150]
+  at: [445, 715]
+  size: [170, 170]
   arc: 180
-  rotation: 0
+  rotation: 180
   entity: switch.arrosage_z1
 - type: sprinkler
   id: tuyere_4
-  at: [495, 555]
-  size: [150, 150]
+  at: [575, 715]
+  size: [170, 170]
   arc: 180
-  rotation: 0
+  rotation: 180
   entity: switch.arrosage_z1
 - type: rotor
   id: turbine
-  at: [837, 285]
+  at: [905, 615]
   size: [170, 170]
   entity: switch.arrosage_z2
 - type: rain_sensor
   id: pluie
   name: Pluie
-  at: [470, 175]
+  at: [760, 320]
   entity: binary_sensor.opensprinkler_rain_delay_active
 - type: moisture
   id: sonde_pelouse
   name: Humidité
-  at: [628, 572]
+  at: [300, 900]
   entity: sensor.humidite_pelouse_sud
   label_position: none
-- type: zone
-  id: local
-  name: Regard d'arrosage
-  at: [10, 812]
-  size: [1180, 243]
 - type: controller
   id: opensprinkler
   name: OpenSprinkler
-  at: [30, 840]
+  at: [20, 180]
   entity: switch.opensprinkler_enabled
-  stations:
-  - switch.arrosage_z1
-  - switch.arrosage_z2
-  - switch.arrosage_z3
+  stations: ["switch.arrosage_z1", "switch.arrosage_z2", "switch.arrosage_z3"]
 - type: controller
   id: prog_gag
   name: Prog. goutte-à-goutte
-  at: [170, 840]
+  at: [150, 180]
   entity: switch.programmateur_gag
-  stations:
-  - switch.arrosage_z4
-  - switch.arrosage_z5
+  stations: ["switch.arrosage_z4", "switch.arrosage_z5"]
 - type: tap
   id: arrivee
-  name: Arrivée d'eau
-  at: [20, 959]
-  label_position: bottom
+  name: "Arrivée d'eau"
+  at: [20, 29]
 - type: flowmeter
   id: compteur
   name: Compteur
-  at: [100, 965]
+  at: [100, 30]
   badges:
-  - entity: sensor.arrosage_compteur
+  - { entity: sensor.arrosage_compteur }
 - type: pressure_reducer
   id: reducteur
   name: Réducteur
-  at: [190, 953]
+  at: [190, 18]
 - type: filter
   id: filtre
   name: Filtre
-  at: [265, 972]
+  at: [265, 37]
   label_position: right
 - type: junction
   id: t_mano
-  at: [354, 979]
+  at: [354, 44]
 - type: gauge
   id: manometre
   name: Pression
-  at: [333, 895]
+  at: [333, 98]
   entity: sensor.arrosage_pression
   min: 0
   max: 6
@@ -178,264 +170,215 @@ items:
 - type: solenoid
   id: maitresse
   name: Maîtresse
-  at: [390, 965]
+  at: [390, 30]
   entity: switch.arrosage_maitre
 - type: flowmeter
   id: debitmetre
   name: Débit
-  at: [455, 965]
-  badges:
-  - entity: sensor.arrosage_debit
+  at: [455, 30]
   entity: sensor.arrosage_debit
+  badges:
+  - { entity: sensor.arrosage_debit }
 - type: manifold
   id: nourrice
   name: Nourrice
-  at: [560, 959]
+  at: [560, 40]
   size: [560, 36]
   outlets: 5
-  flip: true
-  label_position: bottom
+  label_position: top
 - type: solenoid
   id: ev_z4
   name: Potager
-  at: [596, 880]
+  at: [596, 110]
   entity: switch.arrosage_z4
-- type: solenoid
-  id: ev_z3
-  name: Massifs
-  at: [708, 880]
-  entity: switch.arrosage_z3
-- type: solenoid
-  id: ev_z1
-  name: Pelouse sud
-  at: [820, 880]
-  entity: switch.arrosage_z1
-- type: solenoid
-  id: ev_z2
-  name: Pelouse est
-  at: [932, 880]
-  entity: switch.arrosage_z2
 - type: solenoid
   id: ev_z5
   name: Haie et pots
-  at: [1044, 880]
+  at: [708, 110]
   entity: switch.arrosage_z5
+- type: solenoid
+  id: ev_z3
+  name: Massifs
+  at: [820, 110]
+  entity: switch.arrosage_z3
+- type: solenoid
+  id: ev_z2
+  name: Pelouse est
+  at: [932, 110]
+  entity: switch.arrosage_z2
+- type: solenoid
+  id: ev_z1
+  name: Pelouse sud
+  at: [1044, 110]
+  entity: switch.arrosage_z1
 - type: badge
   id: conso
-  at: [960, 20]
+  at: [960, 310]
   size: [220, 24]
   badges:
-  - entity: sensor.arrosage_conso_jour
-    name: Conso jour
-    icon: mdi:water
+  - { entity: sensor.arrosage_conso_jour, name: Conso jour, icon: "mdi:water" }
 pipes:
 - start: arrivee
   start_edge: right
-  start_point: 50
+  start_point: 45
   end: compteur
-  flow_entity:
-  - switch.arrosage_z1
-  - switch.arrosage_z2
-  - switch.arrosage_z3
-  - switch.arrosage_z4
-  - switch.arrosage_z5
+  flow_entity: ["switch.arrosage_z1", "switch.arrosage_z2", "switch.arrosage_z3", "switch.arrosage_z4", "switch.arrosage_z5"]
   flow_any: true
 - start: compteur
   end: reducteur
   end_point: 76
-  flow_entity:
-  - switch.arrosage_z1
-  - switch.arrosage_z2
-  - switch.arrosage_z3
-  - switch.arrosage_z4
-  - switch.arrosage_z5
+  flow_entity: ["switch.arrosage_z1", "switch.arrosage_z2", "switch.arrosage_z3", "switch.arrosage_z4", "switch.arrosage_z5"]
   flow_any: true
 - start: reducteur
   start_point: 76
   end: filtre
   end_edge: left
   end_point: 18
-  flow_entity:
-  - switch.arrosage_z1
-  - switch.arrosage_z2
-  - switch.arrosage_z3
-  - switch.arrosage_z4
-  - switch.arrosage_z5
+  flow_entity: ["switch.arrosage_z1", "switch.arrosage_z2", "switch.arrosage_z3", "switch.arrosage_z4", "switch.arrosage_z5"]
   flow_any: true
 - start: filtre
   start_edge: right
   start_point: 18
   end: t_mano
   end_edge: center
-  flow_entity:
-  - switch.arrosage_z1
-  - switch.arrosage_z2
-  - switch.arrosage_z3
-  - switch.arrosage_z4
-  - switch.arrosage_z5
+  flow_entity: ["switch.arrosage_z1", "switch.arrosage_z2", "switch.arrosage_z3", "switch.arrosage_z4", "switch.arrosage_z5"]
   flow_any: true
 - start: t_mano
   start_edge: center
   end: manometre
-  end_edge: bottom
+  end_edge: top
   style: none
 - start: t_mano
   start_edge: center
   end: maitresse
   end_point: 73
-  flow_entity:
-  - switch.arrosage_z1
-  - switch.arrosage_z2
-  - switch.arrosage_z3
-  - switch.arrosage_z4
-  - switch.arrosage_z5
+  flow_entity: ["switch.arrosage_z1", "switch.arrosage_z2", "switch.arrosage_z3", "switch.arrosage_z4", "switch.arrosage_z5"]
   flow_any: true
 - start: maitresse
   start_point: 73
   end: debitmetre
-  valves:
-  - maitresse
+  valves: ["maitresse"]
 - start: debitmetre
   end: nourrice
-  end_point: 72
-  valves:
-  - maitresse
+  end_point: 28
+  valves: ["maitresse"]
 - start: nourrice
-  start_edge: top
+  start_edge: bottom
   start_point: 10
   end: ev_z4
-  end_edge: bottom
-  valves:
-  - maitresse
-  - ev_z4
+  end_edge: top
+  valves: ["maitresse", "ev_z4"]
 - start: nourrice
-  start_edge: top
+  start_edge: bottom
   start_point: 30
-  end: ev_z3
-  end_edge: bottom
-  valves:
-  - maitresse
-  - ev_z3
+  end: ev_z5
+  end_edge: top
+  valves: ["maitresse", "ev_z5"]
 - start: nourrice
-  start_edge: top
+  start_edge: bottom
   start_point: 50
-  end: ev_z1
-  end_edge: bottom
-  valves:
-  - maitresse
-  - ev_z1
+  end: ev_z3
+  end_edge: top
+  valves: ["maitresse", "ev_z3"]
 - start: nourrice
-  start_edge: top
+  start_edge: bottom
   start_point: 70
   end: ev_z2
-  end_edge: bottom
-  valves:
-  - maitresse
-  - ev_z2
+  end_edge: top
+  valves: ["maitresse", "ev_z2"]
 - start: nourrice
-  start_edge: top
+  start_edge: bottom
   start_point: 90
-  end: ev_z5
-  end_edge: bottom
-  valves:
-  - maitresse
-  - ev_z5
+  end: ev_z1
+  end_edge: top
+  valves: ["maitresse", "ev_z1"]
 - start: ev_z4
-  start_edge: top
+  start_edge: bottom
   end: gag_potager
-  end_edge: left
-  points: [[616, 750], [50, 750], [50, 207]]
-  valves:
-  - ev_z4
+  end_edge: top
+  points: [[616, 296], [122, 296]]
+  valves: ["ev_z4"]
+- start: ev_z5
+  start_edge: bottom
+  end: gag_haie
+  end_edge: right
+  points: [[728, 419]]
+  valves: ["ev_z5"]
 - start: ev_z3
-  start_edge: top
-  end: micro_1
-  end_edge: center
-  points: [[728, 720], [170, 720], [170, 506]]
-  valves:
-  - ev_z3
-- start: micro_1
-  start_edge: center
+  start_edge: bottom
   end: micro_2
   end_edge: center
-  valves:
-  - ev_z3
+  points: [[840, 250], [640, 250], [640, 790], [175, 790]]
+  valves: ["ev_z3"]
+- start: micro_2
+  start_edge: center
+  end: micro_1
+  end_edge: center
+  valves: ["ev_z3"]
+- start: ev_z2
+  start_edge: bottom
+  end: turbine
+  end_edge: center
+  points: [[952, 560], [990, 560]]
+  valves: ["ev_z2"]
 - start: ev_z1
-  start_edge: top
+  start_edge: bottom
   end: tuyere_4
   end_edge: center
-  points: [[840, 660], [570, 660]]
-  valves:
-  - ev_z1
+  points: [[1064, 800]]
+  valves: ["ev_z1"]
 - start: tuyere_4
   start_edge: center
   end: tuyere_3
   end_edge: center
-  valves:
-  - ev_z1
+  valves: ["ev_z1"]
 - start: tuyere_3
   start_edge: center
   end: tuyere_2
   end_edge: center
-  valves:
-  - ev_z1
+  valves: ["ev_z1"]
 - start: tuyere_2
   start_edge: center
   end: tuyere_1
   end_edge: center
-  valves:
-  - ev_z1
-- start: ev_z2
-  start_edge: top
-  end: turbine
-  end_edge: center
-  points: [[952, 500], [922, 500]]
-  valves:
-  - ev_z2
-- start: ev_z5
-  start_edge: top
-  end: gag_haie
-  end_edge: right
-  points: [[1064, 60], [660, 60], [660, 124]]
-  valves:
-  - ev_z5
+  valves: ["ev_z1"]
 - start: prog_gag
   start_edge: top
   end: ev_z4
   end_edge: left
   end_point: 25
   fluid: signal
-  points: [[230, 828], [582, 828], [582, 890]]
+  points: [[210, 174], [582, 174], [582, 120]]
   flow_entity: switch.arrosage_z4
-- start: opensprinkler
-  start_edge: top
-  end: ev_z3
-  end_edge: left
-  end_point: 25
-  fluid: signal
-  points: [[90, 822], [694, 822], [694, 890]]
-  flow_entity: switch.arrosage_z3
-- start: opensprinkler
-  start_edge: top
-  end: ev_z1
-  end_edge: left
-  end_point: 25
-  fluid: signal
-  points: [[90, 822], [806, 822], [806, 890]]
-  flow_entity: switch.arrosage_z1
-- start: opensprinkler
-  start_edge: top
-  end: ev_z2
-  end_edge: left
-  end_point: 25
-  fluid: signal
-  points: [[90, 822], [918, 822], [918, 890]]
-  flow_entity: switch.arrosage_z2
 - start: prog_gag
   start_edge: top
   end: ev_z5
   end_edge: left
   end_point: 25
   fluid: signal
-  points: [[230, 828], [1030, 828], [1030, 890]]
+  points: [[210, 174], [694, 174], [694, 120]]
   flow_entity: switch.arrosage_z5
+- start: opensprinkler
+  start_edge: top
+  end: ev_z3
+  end_edge: left
+  end_point: 25
+  fluid: signal
+  points: [[80, 170], [806, 170], [806, 120]]
+  flow_entity: switch.arrosage_z3
+- start: opensprinkler
+  start_edge: top
+  end: ev_z2
+  end_edge: left
+  end_point: 25
+  fluid: signal
+  points: [[80, 170], [918, 170], [918, 120]]
+  flow_entity: switch.arrosage_z2
+- start: opensprinkler
+  start_edge: top
+  end: ev_z1
+  end_edge: left
+  end_point: 25
+  fluid: signal
+  points: [[80, 170], [1030, 170], [1030, 120]]
+  flow_entity: switch.arrosage_z1
