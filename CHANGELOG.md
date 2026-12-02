@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-02
+
+### Fixed
+- A pipe crossing a solenoid valve whose entity does not exist or is unavailable no longer shows water flowing.
+
+*Corrigé : un tuyau qui traverse une électrovanne dont l'entité n'existe pas ou est indisponible n'affiche plus d'eau qui coule.*
+
 ## [1.0.0] - 2026-12-02
 
 ### Changed (breaking)
