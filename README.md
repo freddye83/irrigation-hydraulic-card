@@ -11,7 +11,7 @@ Sister card of [pool-hydraulic-card](https://github.com/freddye83/pool-hydraulic
 
 ![Screenshot](docs/images/screenshot-light.png)
 
-> **Status: 0.1.0, early version.** YAML configuration only (no visual editor yet), rectangular zones.
+> **Status: 0.2.0, early version.** Rectangular zones.
 
 ## Features
 
@@ -21,7 +21,8 @@ Sister card of [pool-hydraulic-card](https://github.com/freddye83/pool-hydraulic
 - **Valve manifold**: one valve per zone, ordered from left to right to limit pipe crossings.
 - **Controller** with status and **rain sensor** (zones shown as paused when it is active).
 - **Animated flow** in the pipes of every running zone; pauses when the card is off-screen or when *reduce motion* is requested.
-- **Place zones** mode: drag and resize zones on the plan, then copy the generated `zones:` YAML into your configuration.
+- **Visual editor** in the Lovelace UI: live preview where you drag and resize zones on the plan, *General*, *Zones* and *Equipment* tabs with forms and entity pickers, full-screen mode.
+- **Place zones** mode on the card itself: drag and resize zones, then copy the generated `zones:` YAML.
 - Follows the Home Assistant theme and language (English / French).
 
 ## Installation
@@ -39,7 +40,19 @@ Copy `dist/irrigation-hydraulic-card.js` to `/config/www/` and add the resource 
 
 1. Copy your plot plan to `/config/www/plans/` (for example `parcelle_1386.png`, see [examples](examples)).
 2. Add the card, starting from [`examples/parcelle-1386.yaml`](examples/parcelle-1386.yaml) or [`examples/minimal.yaml`](examples/minimal.yaml).
-3. Click **Place zones**, move every zone where it really is, click **Copy YAML** and paste the `zones:` block into the card configuration.
+3. Open the card editor and move every zone where it really is on the plan (or use **Place zones** on the card and copy the YAML).
+
+## Visual editor
+
+Edit the card from the dashboard: the preview at the top is live.
+
+- **Preview**: drag a zone to move it, drag its orange handle to resize it, click it to open its form. Positions snap to 5 px.
+- **General**: title, canvas size, plan image, fit, opacity and plan area.
+- **Zones**: list with move up / down, duplicate and delete, *Add a zone*, and the form of the selected zone (kind, heads, position, colour, entities, actions).
+- **Equipment**: controller, rain sensor, water supply (meter, pressure, master valve, flow), valve manifold and value badges.
+- **Full screen** button (Esc to exit).
+
+Everything the editor writes is plain YAML, so you can switch to the code editor at any time.
 
 ## Configuration
 
