@@ -248,9 +248,10 @@ const config = {
   {
    "type": "drip",
    "id": "gag_potager",
+   "parent": "z4",
    "at": [
-    65,
-    475
+    25,
+    38
    ],
    "size": [
     115,
@@ -262,9 +263,10 @@ const config = {
   {
    "type": "drip",
    "id": "gag_haie",
+   "parent": "z5",
    "at": [
-    280,
-    408
+    80,
+    90
    ],
    "size": [
     270,
@@ -277,9 +279,10 @@ const config = {
   {
    "type": "micro",
    "id": "micro_1",
+   "parent": "z3",
    "at": [
-    125,
-    630
+    30,
+    40
    ],
    "size": [
     50,
@@ -290,9 +293,10 @@ const config = {
   {
    "type": "micro",
    "id": "micro_2",
+   "parent": "z3",
    "at": [
-    150,
-    690
+    55,
+    100
    ],
    "size": [
     50,
@@ -303,9 +307,10 @@ const config = {
   {
    "type": "sprinkler",
    "id": "tuyere_1",
+   "parent": "z1",
    "at": [
-    185,
-    715
+    35,
+    -10
    ],
    "size": [
     170,
@@ -318,9 +323,10 @@ const config = {
   {
    "type": "sprinkler",
    "id": "tuyere_2",
+   "parent": "z1",
    "at": [
-    315,
-    715
+    165,
+    -10
    ],
    "size": [
     170,
@@ -333,9 +339,10 @@ const config = {
   {
    "type": "sprinkler",
    "id": "tuyere_3",
+   "parent": "z1",
    "at": [
-    445,
-    715
+    295,
+    -10
    ],
    "size": [
     170,
@@ -348,9 +355,10 @@ const config = {
   {
    "type": "sprinkler",
    "id": "tuyere_4",
+   "parent": "z1",
    "at": [
-    575,
-    715
+    425,
+    -10
    ],
    "size": [
     170,
@@ -363,9 +371,10 @@ const config = {
   {
    "type": "rotor",
    "id": "turbine",
+   "parent": "z2",
    "at": [
-    905,
-    615
+    190,
+    175
    ],
    "size": [
     170,
@@ -386,10 +395,11 @@ const config = {
   {
    "type": "moisture",
    "id": "sonde_pelouse",
+   "parent": "z1",
    "name": "Humidité",
    "at": [
-    300,
-    900
+    150,
+    175
    ],
    "entity": "sensor.humidite_pelouse_sud",
    "label_position": "none"
@@ -397,10 +407,11 @@ const config = {
   {
    "type": "controller",
    "id": "opensprinkler",
+   "parent": "local",
    "name": "OpenSprinkler",
    "at": [
-    20,
-    180
+    10,
+    170
    ],
    "entity": "switch.opensprinkler_enabled",
    "stations": [
@@ -412,10 +423,11 @@ const config = {
   {
    "type": "controller",
    "id": "prog_gag",
+   "parent": "local",
    "name": "Prog. goutte-à-goutte",
    "at": [
-    150,
-    180
+    140,
+    170
    ],
    "entity": "switch.programmateur_gag",
    "stations": [
@@ -426,19 +438,21 @@ const config = {
   {
    "type": "tap",
    "id": "arrivee",
+   "parent": "local",
    "name": "Arrivée d'eau",
    "at": [
-    20,
-    29
+    10,
+    19
    ]
   },
   {
    "type": "flowmeter",
    "id": "compteur",
+   "parent": "local",
    "name": "Compteur",
    "at": [
-    100,
-    30
+    90,
+    20
    ],
    "badges": [
     {
@@ -449,37 +463,41 @@ const config = {
   {
    "type": "pressure_reducer",
    "id": "reducteur",
+   "parent": "local",
    "name": "Réducteur",
    "at": [
-    190,
-    18
+    180,
+    8
    ]
   },
   {
    "type": "filter",
    "id": "filtre",
+   "parent": "local",
    "name": "Filtre",
    "at": [
-    265,
-    37
+    255,
+    27
    ],
    "label_position": "right"
   },
   {
    "type": "junction",
    "id": "t_mano",
+   "parent": "local",
    "at": [
-    354,
-    44
+    344,
+    34
    ]
   },
   {
    "type": "gauge",
    "id": "manometre",
+   "parent": "local",
    "name": "Pression",
    "at": [
-    333,
-    98
+    323,
+    88
    ],
    "entity": "sensor.arrosage_pression",
    "min": 0,
@@ -492,20 +510,22 @@ const config = {
   {
    "type": "solenoid",
    "id": "maitresse",
+   "parent": "local",
    "name": "Maîtresse",
    "at": [
-    390,
-    30
+    380,
+    20
    ],
    "entity": "switch.arrosage_maitre"
   },
   {
    "type": "flowmeter",
    "id": "debitmetre",
+   "parent": "local",
    "name": "Débit",
    "at": [
-    455,
-    30
+    445,
+    20
    ],
    "entity": "sensor.arrosage_debit",
    "badges": [
@@ -517,10 +537,11 @@ const config = {
   {
    "type": "manifold",
    "id": "nourrice",
+   "parent": "local",
    "name": "Nourrice",
    "at": [
-    560,
-    40
+    550,
+    30
    ],
    "size": [
     560,
@@ -532,50 +553,55 @@ const config = {
   {
    "type": "solenoid",
    "id": "ev_z4",
+   "parent": "local",
    "name": "Potager",
    "at": [
-    596,
-    110
+    586,
+    100
    ],
    "entity": "switch.arrosage_z4"
   },
   {
    "type": "solenoid",
    "id": "ev_z5",
+   "parent": "local",
    "name": "Haie et pots",
    "at": [
-    708,
-    110
+    698,
+    100
    ],
    "entity": "switch.arrosage_z5"
   },
   {
    "type": "solenoid",
    "id": "ev_z3",
+   "parent": "local",
    "name": "Massifs",
    "at": [
-    820,
-    110
+    810,
+    100
    ],
    "entity": "switch.arrosage_z3"
   },
   {
    "type": "solenoid",
    "id": "ev_z2",
+   "parent": "local",
    "name": "Pelouse est",
    "at": [
-    932,
-    110
+    922,
+    100
    ],
    "entity": "switch.arrosage_z2"
   },
   {
    "type": "solenoid",
    "id": "ev_z1",
+   "parent": "local",
    "name": "Pelouse sud",
    "at": [
-    1044,
-    110
+    1034,
+    100
    ],
    "entity": "switch.arrosage_z1"
   },
