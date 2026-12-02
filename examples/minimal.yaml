@@ -1,0 +1,17 @@
+# Minimal example — replace the entity ids with yours
+type: custom:irrigation-hydraulic-card
+title: Garden
+zones:
+  - id: lawn
+    name: Lawn
+    kind: spray
+    heads: 4
+    at: [60, 60]
+    size: [480, 220]
+    entity: switch.sprinkler_lawn
+  - id: vegetables
+    name: Vegetable garden
+    kind: drip_lines
+    at: [600, 60]
+    size: [380, 220]
+    entity: switch.sprinkler_vegetables

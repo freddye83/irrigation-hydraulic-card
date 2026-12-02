@@ -1,0 +1,74 @@
+# Parcelle 1386 — copier examples/parcelle_1386.png dans /config/www/plans/
+# Les entités switch.arrosage_* sont des exemples : remplace-les par les tiennes.
+type: custom:irrigation-hydraulic-card
+title: Jardin — circuit d'irrigation
+width: 1200
+height: 1065
+background:
+  image: /local/plans/parcelle_1386.png
+  fit: contain
+  opacity: 1
+plan:
+  at: [10, 10]
+  size: [1180, 795]
+supply:
+  y: 995
+  meter:
+    entity: sensor.arrosage_compteur
+  pressure:
+    entity: sensor.arrosage_pression
+    min: 0
+    max: 6
+    unit: bar
+  master_valve:
+    entity: switch.arrosage_maitre
+  flow:
+    entity: sensor.arrosage_debit
+manifold:
+  x: 450
+  step: 140
+controller:
+  name: OpenSprinkler
+  entity: switch.opensprinkler_enabled
+rain_sensor:
+  at: [460, 190]
+  entity: binary_sensor.opensprinkler_rain_delay_active
+badges:
+  - entity: sensor.arrosage_conso_jour
+    name: Conso jour
+zones:
+  - id: z1
+    name: Pelouse sud
+    kind: spray
+    heads: 4
+    at: [220, 555]
+    size: [395, 80]
+    entity: switch.arrosage_z1
+    moisture_entity: sensor.humidite_pelouse_sud
+  - id: z2
+    name: Pelouse est
+    kind: rotor
+    heads: 3
+    at: [825, 290]
+    size: [195, 160]
+    entity: switch.arrosage_z2
+  - id: z3
+    name: Massifs
+    kind: micro
+    heads: 4
+    at: [200, 470]
+    size: [140, 72]
+    entity: switch.arrosage_z3
+  - id: z4
+    name: Potager
+    kind: drip_lines
+    heads: 3
+    at: [80, 155]
+    size: [195, 105]
+    entity: switch.arrosage_z4
+  - id: z5
+    name: Haie et pots
+    kind: drip
+    at: [340, 90]
+    size: [300, 68]
+    entity: switch.arrosage_z5

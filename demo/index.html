@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irrigation Hydraulic Card — démo</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#f4f6f4}ha-card{display:block;background:#fff;border-radius:12px;border:1px solid #ddd}
+:root{--primary-text-color:#17201b;--secondary-text-color:#5b665f;--card-background-color:#fff;--divider-color:#d8dfda;--secondary-background-color:#eef1ef}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}button{font:inherit;padding:6px 12px}</style></head>
+<body>
+<p>Démo hors Home Assistant : un faux <code>hass</code> simule les entités. Clique une vanne pour lancer une zone.</p>
+<div class="bar" id="bar"></div>
+<irrigation-hydraulic-card id="card"></irrigation-hydraulic-card>
+<script src="../dist/irrigation-hydraulic-card.js"></script>
+<script>
+const config = {
+ "type": "custom:irrigation-hydraulic-card",
+ "title": "Jardin — circuit d'irrigation",
+ "width": 1200,
+ "height": 1065,
+ "background": {
+  "image": "../examples/parcelle_1386.png",
+  "fit": "contain",
+  "opacity": 1
+ },
+ "plan": {
+  "at": [
+   10,
+   10
+  ],
+  "size": [
+   1180,
+   795
+  ]
+ },
+ "supply": {
+  "y": 995,
+  "meter": {
+   "entity": "sensor.arrosage_compteur"
+  },
+  "pressure": {
+   "entity": "sensor.arrosage_pression",
+   "min": 0,
+   "max": 6,
+   "unit": "bar"
+  },
+  "master_valve": {
+   "entity": "switch.arrosage_maitre"
+  },
+  "flow": {
+   "entity": "sensor.arrosage_debit"
+  }
+ },
+ "manifold": {
+  "x": 450,
+  "step": 140
+ },
+ "controller": {
+  "name": "OpenSprinkler",
+  "entity": "switch.opensprinkler_enabled"
+ },
+ "rain_sensor": {
+  "at": [
+   460,
+   190
+  ],
+  "entity": "binary_sensor.opensprinkler_rain_delay_active"
+ },
+ "badges": [
+  {
+   "entity": "sensor.arrosage_conso_jour",
+   "name": "Conso jour"
+  }
+ ],
+ "zones": [
+  {
+   "id": "z1",
+   "name": "Pelouse sud",
+   "kind": "spray",
+   "heads": 4,
+   "at": [
+    220,
+    555
+   ],
+   "size": [
+    395,
+    80
+   ],
+   "entity": "switch.arrosage_z1",
+   "moisture_entity": "sensor.humidite_pelouse_sud"
+  },
+  {
+   "id": "z2",
+   "name": "Pelouse est",
+   "kind": "rotor",
+   "heads": 3,
+   "at": [
+    825,
+    290
+   ],
+   "size": [
+    195,
+    160
+   ],
+   "entity": "switch.arrosage_z2"
+  },
+  {
+   "id": "z3",
+   "name": "Massifs",
+   "kind": "micro",
+   "heads": 4,
+   "at": [
+    200,
+    470
+   ],
+   "size": [
+    140,
+    72
+   ],
+   "entity": "switch.arrosage_z3"
+  },
+  {
+   "id": "z4",
+   "name": "Potager",
+   "kind": "drip_lines",
+   "heads": 3,
+   "at": [
+    80,
+    155
+   ],
+   "size": [
+    195,
+    105
+   ],
+   "entity": "switch.arrosage_z4"
+  },
+  {
+   "id": "z5",
+   "name": "Haie et pots",
+   "kind": "drip",
+   "at": [
+    340,
+    90
+   ],
+   "size": [
+    300,
+    68
+   ],
+   "entity": "switch.arrosage_z5"
+  }
+ ]
+};
+const states = {};
+const put = (id, state, attrs = {}) => states[id] = { entity_id: id, state: String(state), attributes: attrs };
+config.zones.forEach((z) => put(z.entity, "off"));
+put("switch.arrosage_maitre", "off"); put("switch.opensprinkler_enabled", "on");
+put("binary_sensor.opensprinkler_rain_delay_active", "off");
+put("sensor.arrosage_pression", "3.6", { unit_of_measurement: "bar" });
+put("sensor.arrosage_debit", "0", { unit_of_measurement: "L/min" });
+put("sensor.arrosage_compteur", "38.2", { unit_of_measurement: "m³" });
+put("sensor.arrosage_conso_jour", "1240", { unit_of_measurement: "L" });
+put("sensor.humidite_pelouse_sud", "32", { unit_of_measurement: "%" });
+const card = document.getElementById("card");
+const lpm = { z1: 14, z2: 22, z3: 6, z4: 4, z5: 3 };
+function push() {
+  const on = config.zones.filter((z) => states[z.entity].state === "on");
+  put("switch.arrosage_maitre", on.length ? "on" : "off");
+  const q = on.reduce((a, z) => a + lpm[z.id], 0);
+  put("sensor.arrosage_debit", q, { unit_of_measurement: "L/min" });
+  put("sensor.arrosage_pression", (3.6 - q * 0.03).toFixed(2), { unit_of_measurement: "bar" });
+  card.hass = { language: "fr", states: { ...states }, callService: (d, s, data) => {
+    const id = data.entity_id; if (!states[id]) return;
+    states[id] = { ...states[id], state: states[id].state === "on" ? "off" : "on" }; push();
+  } };
+}
+card.setConfig(config); push();
+const bar = document.getElementById("bar");
+const b = document.createElement("button"); b.textContent = "Pluie on/off";
+b.onclick = () => { const e = "binary_sensor.opensprinkler_rain_delay_active"; put(e, states[e].state === "on" ? "off" : "on"); push(); };
+bar.append(b);
+card.addEventListener("hass-more-info", (e) => console.log("more-info", e.detail.entityId));
+</script></body></html>
