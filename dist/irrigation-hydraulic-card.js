@@ -4,7 +4,7 @@
  * tuyaux tracés point par point, plusieurs contrôleurs, éditeur visuel complet.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "1.3.0";
+const IHC_VERSION = "1.3.1";
 const CARD_TAG = "irrigation-hydraulic-card";
 const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
@@ -2073,16 +2073,16 @@ const EDITOR_CSS = `
 .tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:8px 12px;color:var(--secondary-text-color);cursor:pointer;font:inherit;font-weight:500}
 .tabs button.on{color:var(--primary-color);border-bottom-color:var(--primary-color)}
 .list{position:relative;display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;border:1px solid var(--divider-color);border-radius:8px;padding:4px;margin-bottom:8px}
-.row{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.row{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:13px;min-height:22px;flex:none}
 .row:hover{background:var(--secondary-background-color)}
 .row.child ha-icon:first-child{--mdc-icon-size:16px}
 .row.on{background:rgba(var(--rgb-primary-color,3,169,244),.14)}
 .row .grow{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .muted{color:var(--secondary-text-color);font-size:11px}
-.row ha-icon{--mdc-icon-size:18px;color:var(--secondary-text-color)}
+.row ha-icon{--mdc-icon-size:18px;color:var(--secondary-text-color);display:inline-flex;width:18px;height:18px;flex:none}
 .ib{background:none;border:none;color:var(--secondary-text-color);cursor:pointer;padding:2px;border-radius:50%;display:inline-flex}
 .ib:hover{color:var(--primary-color);background:var(--secondary-background-color)}
-.ib ha-icon{--mdc-icon-size:18px}
+.ib ha-icon{--mdc-icon-size:18px;display:inline-flex;width:18px;height:18px}
 .add{display:flex;gap:6px;align-items:center;margin-bottom:14px}
 .add select{flex:1;padding:8px;border-radius:6px;border:1px solid var(--divider-color);background:var(--card-background-color);color:var(--primary-text-color);font:inherit}
 .btn{border:1px solid var(--primary-color);background:none;color:var(--primary-color);border-radius:16px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:4px}
@@ -2252,23 +2252,32 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     this.shadowRoot.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === this._tab));
     const c = this._config;
     const selIt = this._sel?.kind === "item" ? c.items[this._sel.idx] : null;
+    // structure : les identifiants sont remplacés par la position de l'équipement, pour qu'un renommage
+    // (saisie de l'identifiant ou du nom) ne reconstruise pas le formulaire et ne fasse pas perdre le focus
+    const pos = new Map(c.items.map((i, k) => [String(i.id), k]));
+    const ref = (v) => (v != null && pos.has(String(v)) ? `#${pos.get(String(v))}` : v);
     const key = JSON.stringify([
-      this._tab, this._sel, c.items.map((i) => [i.id, i.type, i.name, (i.badges || []).length, i.parent]), (c.pipes || []).map((p) => [p.start, p.end, p.fluid]),
+      this._tab, this._sel, c.items.map((i) => [i.type, (i.badges || []).length, ref(i.parent)]), (c.pipes || []).map((p) => [ref(p.start), ref(p.end), p.fluid]),
       selIt?.type, Object.keys(c.fluids || {}), (c.bypasses || []).map((b) => b.id),
     ]);
-    if (key !== this._key) { this._key = key; this._buildPanel(); }
-    else this._forms.forEach((f) => { f.el.data = f.data(); });
+    const labels = JSON.stringify([c.items.map((i) => [i.id, i.name]), (c.pipes || []).map((p) => [p.start, p.end])]);
+    if (key !== this._key) { this._key = key; this._labels = labels; this._buildPanel(); }
+    else {
+      const renamed = labels !== this._labels;
+      if (renamed) { this._labels = labels; this._refreshLabels(); }
+      this._forms.forEach((f) => { if (renamed && f.schema) f.el.schema = f.schema(); f.el.data = f.data(); });
+    }
     if (this._preview && JSON.stringify(this._preview._sel) !== JSON.stringify(this._sel)) this._preview.setSelection(this._sel);
   }
 
-  _form(schema, dataFn, onChange, prefix = "f") {
+  _form(schema, dataFn, onChange, prefix = "f", schemaFn) {
     const el = document.createElement("ha-form");
     el.hass = this._hass;
     el.schema = schema;
     el.data = dataFn();
     el.computeLabel = (s) => tLabel(prefix)(s.name);
     el.addEventListener("value-changed", (e) => { e.stopPropagation(); onChange(e.detail.value || {}); });
-    this._forms.push({ el, data: dataFn });
+    this._forms.push({ el, data: dataFn, schema: schemaFn });
     return el;
   }
 
@@ -2282,6 +2291,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
 
   _buildPanel() {
     this._forms = [];
+    this._itemTitle = null;
     this._panel.innerHTML = "";
     if (this._tab === "general") this._buildGeneral();
     else if (this._tab === "items") this._buildItems();
@@ -2394,44 +2404,44 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     return id;
   }
 
-  _buildItems() {
-    const c = this._config;
-    const list = document.createElement("div");
-    list.className = "list";
-    if (!c.items.length) list.innerHTML = `<div class="empty">${esc(T("ui.no_items"))}</div>`;
-    // arborescence : chaque zone est suivie de ses équipements (indentés)
-    const ids = new Set(c.items.map((o) => String(o.id)));
-    const isChild = (o) => canHaveParent(o) && o.parent != null && o.parent !== "" && ids.has(String(o.parent)) && String(o.parent) !== String(o.id);
-    const order = [];
-    const seen = new Set();
-    const visit = (it, i, depth) => {
-      if (seen.has(i) || depth > 8) return;
-      seen.add(i); order.push([it, i, depth]);
-      c.items.forEach((o, j) => { if (isChild(o) && String(o.parent) === String(it.id)) visit(o, j, depth + 1); });
-    };
-    c.items.forEach((it, i) => { if (!isChild(it)) visit(it, i, 0); });
-    c.items.forEach((it, i) => { if (!seen.has(i)) visit(it, i, 0); });
-    order.forEach(([it, i, depth]) => {
-      const row = document.createElement("div");
-      row.className = `row${this._sel?.kind === "item" && this._sel.idx === i ? " on" : ""}${depth ? " child" : ""}`;
-      if (depth) row.style.paddingLeft = `${6 + depth * 20}px`;
-      row.innerHTML = `<ha-icon icon="${TYPES[it.type]?.icon || "mdi:help"}"></ha-icon><span class="grow">${esc(it.name || it.id)} <span class="muted">${esc(it.id)} · ${esc(T(`type.${it.type}`))}</span></span>`;
-      row.addEventListener("click", () => this._setSel({ kind: "item", idx: i }));
-      row.append(
-        this._btn("mdi:arrow-up", T("ui.move_up_below"), () => this._moveItem(i, -1)),
-        this._btn("mdi:arrow-down", T("ui.move_down_above"), () => this._moveItem(i, 1)),
-        this._btn("mdi:content-copy", T("ui.duplicate"), () => this._dupItem(i)),
-        this._btn("mdi:delete-outline", T("ui.delete"), () => this._delItem(i)),
-      );
-      list.appendChild(row);
-    });
-    this._panel.appendChild(list);
-    // l'équipement sélectionné (sur le plan ou dans la liste) est amené au centre de la liste
-    const onRow = list.querySelector(".row.on");
-    if (onRow) {
+  // Renommage seul : on remplace la liste et le titre sans toucher aux formulaires (le champ garde le focus).
+  _refreshLabels() {
+    if (this._tab !== "items") return;
+    const old = this._panel.querySelector(".list");
+    if (old) {
+      const list = this._itemList(), st = old.scrollTop;
+      old.replaceWith(list);
+      list.scrollTop = st;
+    }
+    const it = this._sel?.kind === "item" ? this._config.items[this._sel.idx] : null;
+    if (it && this._itemTitle) this._itemTitle.textContent = `${T(`type.${it.type}`)} — ${it.name || it.id}`;
+  }
+
+  // Amène la ligne sélectionnée dans la partie visible de la liste (et la liste dans le panneau en plein écran).
+  // Mesure faite après rendu des icônes, sinon la position calculée est fausse quand la liste est longue.
+  _revealSel(list) {
+    const go = () => {
+      const onRow = list.isConnected && list.querySelector(".row.on");
+      if (!onRow) return;
       const top = onRow.offsetTop, bottom = top + onRow.offsetHeight;
       if (top < list.scrollTop || bottom > list.scrollTop + list.clientHeight) list.scrollTop = Math.max(0, top - (list.clientHeight - onRow.offsetHeight) / 2);
-    }
+      const pane = this._fs ? list.closest(".right") : null;
+      if (pane) {
+        const lr = list.getBoundingClientRect(), pr = pane.getBoundingClientRect();
+        if (lr.top < pr.top) pane.scrollTop += lr.top - pr.top - 8;
+        else if (lr.bottom > pr.bottom) pane.scrollTop += Math.min(lr.bottom - pr.bottom + 8, lr.top - pr.top - 8);
+      }
+    };
+    go();
+    requestAnimationFrame(() => requestAnimationFrame(go));
+    setTimeout(go, 250);
+  }
+
+  _buildItems() {
+    const c = this._config;
+    const list = this._itemList();
+    this._panel.appendChild(list);
+    this._revealSel(list);
 
     const add = document.createElement("div");
     add.className = "add";
@@ -2446,6 +2456,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     const idx = this._sel.idx;
     const h = document.createElement("h4");
     h.textContent = `${T(`type.${it.type}`)} — ${it.name || it.id}`;
+    this._itemTitle = h;
     this._panel.appendChild(h);
     const schema = itemSchema(it.type, c);
     const names = schemaNames(schema);
@@ -2459,7 +2470,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       if (Array.isArray(cur.badges_offset)) { d.bdx = cur.badges_offset[0]; d.bdy = cur.badges_offset[1]; }
       if (d.rotation != null && (cur.type === "valve3" || cur.type === "check_valve")) d.rotation = String(d.rotation);
       return d;
-    }, (v) => this._itemChanged(idx, v, names)));
+    }, (v) => this._itemChanged(idx, v, names), "f", () => itemSchema(this._config.items[idx]?.type || it.type, this._config)));
 
     if (["label", "zone", "junction"].includes(it.type)) return;
     const bh = document.createElement("h4");
@@ -2490,6 +2501,40 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       }));
       this._panel.appendChild(box);
     });
+  }
+
+  _itemList() {
+    const c = this._config;
+    const list = document.createElement("div");
+    list.className = "list";
+    if (!c.items.length) list.innerHTML = `<div class="empty">${esc(T("ui.no_items"))}</div>`;
+    // arborescence : chaque zone est suivie de ses équipements (indentés)
+    const ids = new Set(c.items.map((o) => String(o.id)));
+    const isChild = (o) => canHaveParent(o) && o.parent != null && o.parent !== "" && ids.has(String(o.parent)) && String(o.parent) !== String(o.id);
+    const order = [];
+    const seen = new Set();
+    const visit = (it, i, depth) => {
+      if (seen.has(i) || depth > 8) return;
+      seen.add(i); order.push([it, i, depth]);
+      c.items.forEach((o, j) => { if (isChild(o) && String(o.parent) === String(it.id)) visit(o, j, depth + 1); });
+    };
+    c.items.forEach((it, i) => { if (!isChild(it)) visit(it, i, 0); });
+    c.items.forEach((it, i) => { if (!seen.has(i)) visit(it, i, 0); });
+    order.forEach(([it, i, depth]) => {
+      const row = document.createElement("div");
+      row.className = `row${this._sel?.kind === "item" && this._sel.idx === i ? " on" : ""}${depth ? " child" : ""}`;
+      if (depth) row.style.paddingLeft = `${6 + depth * 20}px`;
+      row.innerHTML = `<ha-icon icon="${TYPES[it.type]?.icon || "mdi:help"}"></ha-icon><span class="grow">${esc(it.name || it.id)} <span class="muted">${esc(it.id)} · ${esc(T(`type.${it.type}`))}</span></span>`;
+      row.addEventListener("click", () => this._setSel({ kind: "item", idx: i }));
+      row.append(
+        this._btn("mdi:arrow-up", T("ui.move_up_below"), () => this._moveItem(i, -1)),
+        this._btn("mdi:arrow-down", T("ui.move_down_above"), () => this._moveItem(i, 1)),
+        this._btn("mdi:content-copy", T("ui.duplicate"), () => this._dupItem(i)),
+        this._btn("mdi:delete-outline", T("ui.delete"), () => this._delItem(i)),
+      );
+      list.appendChild(row);
+    });
+    return list;
   }
 
   _itemChanged(idx, v, names) {
