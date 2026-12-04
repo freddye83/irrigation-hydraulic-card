@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-04
+
+### Fixed
+- Editor: selecting a pipe on the plan now also scrolls the pipe list to it (1.3.1 only did it for items).
+
+*Corrigé : un tuyau sélectionné sur le plan est maintenant amené dans la partie visible de la liste des tuyaux (la 1.3.1 ne le faisait que pour les équipements).*
+
 ## [1.3.1] - 2026-12-04
 
 ### Fixed
