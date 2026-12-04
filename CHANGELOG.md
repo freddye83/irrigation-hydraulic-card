@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-04
+
+### Added
+- Editor: drag an item's label on the plan (the name of a watered area, for instance) to move it. The offset is stored in `badges_offset`, as with the *Label offset X / Y* fields.
+- Editor: every colour field (area, frame, text, pipe, accent colour) gets a palette, a "default colour" choice, a custom colour picker (with the browser's eyedropper where available) and free input. The *General* tab gets the same picker for each fluid colour.
+
+### Fixed
+- Dropping a pipe end on a vertical manifold picks the outlet by height.
+
+*Ajouté : le libellé d'un équipement (nom d'une zone arrosée…) se déplace en le faisant glisser sur le plan ; sélecteur de couleurs (palette, couleur par défaut, couleur personnalisée avec pipette, saisie libre) pour tous les champs couleur et pour les couleurs des fluides. Corrigé : tuyau déposé sur une nourrice verticale accroché à la bonne sortie.*
+
 ## [1.5.0] - 2026-12-04
 
 ### Added

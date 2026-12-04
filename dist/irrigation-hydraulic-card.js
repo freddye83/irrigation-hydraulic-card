@@ -4,7 +4,7 @@
  * tuyaux tracés point par point, plusieurs contrôleurs, éditeur visuel complet.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "1.5.0";
+const IHC_VERSION = "1.6.0";
 const CARD_TAG = "irrigation-hydraulic-card";
 const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
@@ -58,8 +58,8 @@ const I18N = {
     "f.level_entity": "Level (%)",
     "f.min": "Minimum", "f.max": "Maximum", "f.warn_above": "Orange threshold (value or entity)", "f.alarm_above": "Red threshold (value or entity)",
     "f.unit": "Unit", "f.decimals": "Decimals", "f.orientation": "Orientation", "f.default_state": "State without entity", "f.rotation": "Rotation (°)",
-    "f.speed_entity": "Speed entity", "f.speed_min": "Minimum speed", "f.speed_max": "Maximum speed", "f.font_size": "Text size", "f.color": "Colour",
-    "f.align": "Alignment", "f.bold": "Bold", "f.direction": "Layout", "f.bdx": "Label offset X", "f.bdy": "Label offset Y", "f.show_name": "Show name",
+    "f.speed_entity": "Speed entity", "f.speed_min": "Minimum speed", "f.speed_max": "Maximum speed", "f.font_size": "Text size", "f.color": "Colour", "ui.custom_color": "Custom colour (picker)", "ui.no_color": "Default colour", "ui.fluid_colors": "Fluid colours",
+    "f.align": "Alignment", "f.bold": "Bold", "f.direction": "Layout", "f.bdx": "Label offset X (or drag the label on the plan)", "f.bdy": "Label offset Y", "f.show_name": "Show name",
     "f.attribute": "Attribute (optional)", "f.thresholds": "Colour thresholds", "f.title": "Title", "f.width": "Plan width (px)", "f.height": "Plan height (px)",
     "f.pipe_width": "Pipe thickness", "f.line_radius": "Bend radius", "f.flow_speed": "Flow speed (px/s)", "f.bypass_storage": "Bypass storage",
     "f.storage_key": "Storage key (default: title)", "f.show_bypass_buttons": "Bypass buttons", "f.grid_size": "Editor grid step",
@@ -119,8 +119,8 @@ const I18N = {
     "f.level_entity": "Niveau (%)",
     "f.min": "Minimum", "f.max": "Maximum", "f.warn_above": "Seuil orange (valeur ou entité)", "f.alarm_above": "Seuil rouge (valeur ou entité)",
     "f.unit": "Unité", "f.decimals": "Décimales", "f.orientation": "Orientation", "f.default_state": "État si pas d'entité", "f.rotation": "Rotation (°)",
-    "f.speed_entity": "Entité de vitesse", "f.speed_min": "Vitesse min", "f.speed_max": "Vitesse max", "f.font_size": "Taille du texte", "f.color": "Couleur",
-    "f.align": "Alignement", "f.bold": "Gras", "f.direction": "Disposition", "f.bdx": "Décalage libellé X", "f.bdy": "Décalage libellé Y", "f.show_name": "Afficher le nom",
+    "f.speed_entity": "Entité de vitesse", "f.speed_min": "Vitesse min", "f.speed_max": "Vitesse max", "f.font_size": "Taille du texte", "f.color": "Couleur", "ui.custom_color": "Couleur personnalisée (sélecteur)", "ui.no_color": "Couleur par défaut", "ui.fluid_colors": "Couleurs des fluides",
+    "f.align": "Alignement", "f.bold": "Gras", "f.direction": "Disposition", "f.bdx": "Décalage libellé X (ou glisser le libellé sur le plan)", "f.bdy": "Décalage libellé Y", "f.show_name": "Afficher le nom",
     "f.attribute": "Attribut (optionnel)", "f.thresholds": "Seuils de couleur", "f.title": "Titre", "f.width": "Largeur du plan (px)", "f.height": "Hauteur du plan (px)",
     "f.pipe_width": "Épaisseur des tuyaux", "f.line_radius": "Rayon des coudes", "f.flow_speed": "Vitesse du flux (px/s)", "f.bypass_storage": "Mémorisation des by-pass",
     "f.storage_key": "Clé de mémorisation (défaut : titre)", "f.show_bypass_buttons": "Boutons de by-pass", "f.grid_size": "Pas de la grille d'édition",
@@ -804,6 +804,8 @@ svg.layer{position:absolute;left:0;top:0;overflow:visible}
 .editing .meta,.editing .bdg{pointer-events:none}
 .editing .item.t-zone .zcap{cursor:move}
 .editing .item.t-area{cursor:move}
+.editing .meta .cap{pointer-events:auto;cursor:move;border-radius:4px}
+.editing .meta .cap:hover{outline:1px dashed var(--primary-color)}
 .editing .item.sel:not(.t-zone){filter:drop-shadow(0 0 4px var(--primary-color))}
 svg.ovl{pointer-events:none}
 svg.ovl .selr{fill:none;stroke:var(--primary-color);stroke-width:1.5;stroke-dasharray:4 3}
@@ -1622,6 +1624,12 @@ class IrrigationHydraulicCard extends HTMLElement {
       } else if (t === "end") {
         this._drag = { mode: "end", idx: this._sel.idx, which: hd.dataset.which, start: p };
       }
+    } else if (e.target.closest(".meta .cap") && e.target.closest("[data-meta]")) {
+      // libellé d'un équipement (nom d'une zone arrosée…) : on le fait glisser, décalage stocké dans badges_offset
+      const idx = Number(e.target.closest("[data-meta]").dataset.meta), it = cfg.items[idx];
+      const off = Array.isArray(it.badges_offset) ? it.badges_offset.map((v) => Number(v) || 0) : [0, 0];
+      if (!(this._sel?.kind === "item" && this._sel.idx === idx)) this._select({ kind: "item", idx });
+      this._drag = { mode: "meta", idx, start: p, orig: off };
     } else {
       const itEl = e.target.closest("[data-item]");
       const pEl = e.target.closest("[data-pipe]");
@@ -1691,6 +1699,10 @@ class IrrigationHydraulicCard extends HTMLElement {
       it.points[d.k] = [this._snap(d.orig[0] + dx, free), this._snap(d.orig[1] + dy, free)];
       const b1 = polyBox(polyPts(it));
       this._keepChildren(it.id, b1.x - b0.x, b1.y - b0.y);
+    } else if (d.mode === "meta") {
+      const it = cfg.items[d.idx];
+      const o = [Math.round(d.orig[0] + dx), Math.round(d.orig[1] + dy)];
+      if (o[0] || o[1]) it.badges_offset = o; else delete it.badges_offset;
     } else if (d.mode === "pt") {
       cfg.pipes[d.idx].points[d.k] = [this._snap(d.orig[0] + dx, free), this._snap(d.orig[1] + dy, free)];
     } else if (d.mode === "end") {
@@ -1720,7 +1732,8 @@ class IrrigationHydraulicCard extends HTMLElement {
         if (hit.it.type === "manifold") {
           // déposé sur une nourrice : accroché à la sortie la plus proche
           const g = this._geo(hit.it), n = clamp(Math.round(Number(hit.it.outlets) || 4), 1, 24);
-          pipe[`${d.which}_outlet`] = clamp(Math.floor(((d.cur[0] - g.x) / g.w) * n), 0, n - 1) + 1;
+          const f = isVert(hit.it) ? (d.cur[1] - g.y) / g.h : (d.cur[0] - g.x) / g.w;
+          pipe[`${d.which}_outlet`] = clamp(Math.floor(f * n), 0, n - 1) + 1;
           delete pipe[`${d.which}_edge`]; delete pipe[`${d.which}_point`];
         } else if (isLine(hit.it)) { pipe[`${d.which}_edge`] = "center"; delete pipe[`${d.which}_point`]; }
       }
@@ -1983,6 +1996,31 @@ const NUM = (step = 1, min, max) => ({ number: { mode: "box", step, ...(min != n
 const ENT = (domain) => ({ entity: domain ? { domain } : {} });
 const TXT = { text: {} };
 const grid = (schema) => ({ type: "grid", name: "", column_min_width: "110px", schema });
+// Champs couleur : sortis du ha-form et affichés avec une palette + sélecteur de couleur personnalisée
+const COLOR_FIELDS = new Set(["color", "accent_color"]);
+const PALETTE = ["#66bb6a", "#43a047", "#9ccc65", "#26a69a", "#4dd0e1", "#29b6f6", "#1e88e5", "#5c6bc0", "#ab47bc", "#ec407a", "#e53935", "#ff7043", "#ffa726", "#ffca28", "#8d6e63", "#9e9e9e", "#607d8b", "#212121"];
+function stripColors(schema) {
+  const out = [], names = [];
+  for (const sc of schema) {
+    if (sc.schema) { const r = stripColors(sc.schema); names.push(...r.names); if (r.schema.length) out.push({ ...sc, schema: r.schema }); }
+    else if (COLOR_FIELDS.has(sc.name)) names.push(sc.name);
+    else out.push(sc);
+  }
+  return { schema: out, names };
+}
+// Couleur CSS quelconque (nom, rgb(), #abc…) -> #rrggbb pour <input type="color">, sinon null
+function toHex(c) {
+  if (c == null || c === "") return null;
+  const v = col(String(c));
+  if (!v) return null;
+  if (/^#[0-9a-f]{6}$/i.test(v)) return v.toLowerCase();
+  if (/^#[0-9a-f]{3}$/i.test(v)) return `#${v.slice(1).split("").map((x) => x + x).join("")}`.toLowerCase();
+  try {
+    const cx = document.createElement("canvas").getContext("2d");
+    cx.fillStyle = "#000"; cx.fillStyle = v;
+    return /^#[0-9a-f]{6}$/i.test(cx.fillStyle) ? cx.fillStyle : null;
+  } catch (e) { return null; }
+}
 
 function fluidSelect(cfg) {
   const f = { ...FLUIDS_DEFAULT, ...(cfg.fluids || {}) };
@@ -2142,6 +2180,13 @@ h4{margin:16px 0 8px;font-size:14px;font-weight:500;display:flex;align-items:cen
 .sub{border:1px solid var(--divider-color);border-radius:8px;padding:8px;margin-bottom:8px}
 .sub .bar{display:flex;justify-content:flex-end}
 .empty{color:var(--secondary-text-color);font-size:13px;padding:8px}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 10px}
+.crow .clab{flex:1 1 100%;font-size:12px;color:var(--secondary-text-color)}
+.crow .sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--card-background-color,#fff);box-shadow:0 0 0 1px var(--divider-color);cursor:pointer;padding:0}
+.crow .sw.on{box-shadow:0 0 0 2px var(--primary-color)}
+.crow .sw.none{background:repeating-linear-gradient(45deg,transparent 0 4px,rgba(127,127,127,.35) 4px 6px)}
+.crow input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--divider-color);border-radius:6px;background:none;cursor:pointer}
+.crow input[type=text]{width:110px;padding:4px 6px;border:1px solid var(--divider-color);border-radius:6px;background:var(--card-background-color);color:var(--primary-text-color);font:inherit;font-size:12px}
 `;
 
 class IrrigationHydraulicCardEditor extends HTMLElement {
@@ -2323,13 +2368,57 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
 
   _form(schema, dataFn, onChange, prefix = "f", schemaFn) {
     const el = document.createElement("ha-form");
+    const sp = stripColors(schema);
     el.hass = this._hass;
-    el.schema = schema;
+    el.schema = sp.schema;
     el.data = dataFn();
     el.computeLabel = (s) => tLabel(prefix)(s.name);
     el.addEventListener("value-changed", (e) => { e.stopPropagation(); onChange(e.detail.value || {}); });
-    this._forms.push({ el, data: dataFn, schema: schemaFn });
-    return el;
+    this._forms.push({ el, data: dataFn, schema: schemaFn ? () => stripColors(schemaFn()).schema : undefined });
+    if (!sp.names.length) return el;
+    const box = document.createElement("div");
+    box.appendChild(el);
+    sp.names.forEach((n) => box.appendChild(this._colorRow(tLabel(prefix)(n), () => dataFn()[n], (val) => onChange({ ...dataFn(), [n]: val }))));
+    return box;
+  }
+
+  // Ligne de choix de couleur : palette, « par défaut », sélecteur personnalisé (pipette du navigateur) et saisie libre
+  _colorRow(label, get, set, placeholder) {
+    const row = document.createElement("div");
+    row.className = "crow";
+    let refresh = () => {};
+    const put = (v) => { set(v); refresh(); };
+    const lab = document.createElement("span");
+    lab.className = "clab"; lab.textContent = label;
+    row.appendChild(lab);
+    const mk = (c) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = `sw${c ? "" : " none"}`; b.title = c || T("ui.no_color");
+      if (c) b.style.background = c;
+      b.dataset.c = c || "";
+      b.addEventListener("click", (e) => { e.stopPropagation(); put(c || undefined); });
+      row.appendChild(b);
+    };
+    mk("");
+    PALETTE.forEach(mk);
+    const pick = document.createElement("input");
+    pick.type = "color"; pick.title = T("ui.custom_color");
+    pick.addEventListener("input", (e) => { e.stopPropagation(); put(pick.value); });
+    pick.addEventListener("change", (e) => e.stopPropagation());
+    const txt = document.createElement("input");
+    txt.type = "text"; txt.placeholder = placeholder || "#rrggbb";
+    txt.addEventListener("change", (e) => { e.stopPropagation(); put(txt.value.trim() || undefined); });
+    txt.addEventListener("input", (e) => e.stopPropagation());
+    row.append(pick, txt);
+    refresh = () => {
+      const v = get(), hx = toHex(v ?? placeholder);
+      if (document.activeElement !== txt && this.shadowRoot?.activeElement !== txt) txt.value = v ?? "";
+      if (hx && pick.value !== hx) pick.value = hx;
+      row.querySelectorAll(".sw").forEach((b) => b.classList.toggle("on", (b.dataset.c || "") === String(v ?? "").toLowerCase()));
+    };
+    refresh();
+    this._forms.push({ el: { set data(_) { refresh(); } }, data: () => null });
+    return row;
   }
 
   _btn(icon, title, fn, cls = "ib") {
@@ -2362,6 +2451,17 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       names.forEach((n) => setOrDel(this._config, n, v[n]));
       this._commit();
     }));
+
+    const hf = document.createElement("h4");
+    hf.innerHTML = `<span>${esc(T("ui.fluid_colors"))}</span>`;
+    this._panel.appendChild(hf);
+    const fk = [...new Set([...Object.keys(FLUIDS_DEFAULT), ...Object.keys(this._config.fluids || {})])];
+    fk.forEach((k) => this._panel.appendChild(this._colorRow(tLabel("fluid")(k), () => this._config.fluids?.[k], (val) => {
+      const f = { ...(this._config.fluids || {}) };
+      if (val == null || val === "" || val === FLUIDS_DEFAULT[k]) delete f[k]; else f[k] = val;
+      setOrDel(this._config, "fluids", f);
+      this._commit(); this._sync();
+    }, FLUIDS_DEFAULT[k])));
 
     const fitRow = document.createElement("div");
     fitRow.className = "add";
