@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-04
+
+### Added
+- `plan` item: the plot plan image as a movable, resizable item, drawn under the pipes (`image`, `opacity`, `fit`). Zones, frames and equipment hooked on it with `parent` follow it when it moves. In the editor, click the plan to select it, then drag it. The *General* tab offers to turn the current `background` into a plan item with the whole drawing hooked on it (nothing moves on screen). `background` keeps working as before.
+- Watered areas and frames can now have a `parent` too (a plan, or another frame / area); polygon corners then become relative to the parent, like free drip lines. The editor only offers parents that do not create a loop.
+- Deleting a parent hooks its children on the grandparent (or makes them absolute), without moving them.
+
+*Ajouté : équipement `plan` (image du plan déplaçable, sous les tuyaux) auquel on accroche zones, cadres et équipements avec `parent` ; dans l'éditeur, clic sur le plan puis glisser. Bouton « Transformer en équipement Plan déplaçable » dans l'onglet Général pour convertir le fond actuel. Les zones arrosées et les cadres peuvent eux aussi avoir un parent (plan ou cadre).*
+
 ## [1.4.0] - 2026-12-04
 
 ### Added
