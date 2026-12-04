@@ -70,7 +70,8 @@ Copie `dist/irrigation-hydraulic-card.js` dans `/config/www/` et ajoute la resso
 Les options sont détaillées dans le [README anglais](README.md#configuration). En résumé :
 
 - `background` : `image`, `opacity`, `fit` (`contain`, `cover`, `stretch`), `at` / `size`.
-- `items` : chaque équipement a `type`, `id`, `name`, `at`, `size`, `entity`, `parent` (zone ou cadre dont il suit les déplacements, `at` devient relatif à son coin haut-gauche) et ses options propres :
+- `items` : chaque équipement a `type`, `id`, `name`, `at`, `size`, `entity`, `parent` (plan, zone ou cadre dont il suit les déplacements ; `at`, ou `points` pour un polygone ou une ligne libre, devient relatif à son coin haut-gauche ; zones et cadres peuvent eux-mêmes être accrochés à un plan ou à un cadre) et ses options propres :
+  - `plan` (plan du terrain déplaçable, dessiné sous les tuyaux) : `image`, `opacity`, `fit` ;
   - `area` (zone arrosée) : `color`, `shape` (`polygon`, `rounded`, `rect`, `ellipse`), `points` (sommets `[[x, y], …]` en coordonnées du plan, remplacent `at` / `size`), `opacity` ;
   - `controller` : `stations` ;
   - `solenoid` (électrovanne) ;

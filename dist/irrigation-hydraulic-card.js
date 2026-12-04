@@ -4,7 +4,7 @@
  * tuyaux tracés point par point, plusieurs contrôleurs, éditeur visuel complet.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "1.4.0";
+const IHC_VERSION = "1.5.0";
 const CARD_TAG = "irrigation-hydraulic-card";
 const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
@@ -40,7 +40,7 @@ const I18N = {
     "type.tap": "Water supply / tap", "type.well": "Well / borehole", "type.pump": "Pump", "type.tank": "Tank / rain barrel",
     "type.filter": "Filter", "type.pressure_reducer": "Pressure reducer", "type.flowmeter": "Water meter / flow meter",
     "type.gauge": "Pressure gauge", "type.rain_sensor": "Rain sensor", "type.moisture": "Soil moisture sensor",
-    "type.junction": "Junction / tee", "type.device": "Generic device (icon)", "type.badge": "Values only (badges)", "type.label": "Text",
+    "type.junction": "Junction / tee", "type.device": "Generic device (icon)", "type.badge": "Values only (badges)", "type.label": "Text", "type.plan": "Plot plan (image)",
     "fluid.eau": "Mains water", "fluid.pluie": "Rain water", "fluid.puits": "Well water", "fluid.engrais": "Fertiliser",
     "fluid.vidange": "Drain", "fluid.air": "Air", "fluid.signal": "Control wire", "fluid.electrique": "Power",
     "f.arc": "Spray arc (°)", "f.lines": "Number of lines", "f.spacing": "Dripper spacing (px)", "f.outlets": "Outlets", "f.flip": "Outlets on top (left when vertical)", "f.free_line": "Free line (drawn point by point)", "f.drippers": "Number of drippers", "f.start_outlet": "Start: manifold outlet no.", "f.end_outlet": "End: manifold outlet no.",
@@ -53,7 +53,7 @@ const I18N = {
     "f.type": "Item type", "f.id": "ID (unique)", "f.name": "Displayed name", "f.x": "X", "f.y": "Y", "f.w": "Width", "f.h": "Height",
     "f.entity": "State entity (watering / open / rain…)", "f.on_state": "\"On\" states (comma separated)", "f.on_above": "On when value >",
     "f.status_entity": "Availability entity (offline = red frame)", "f.alarm_entity": "Alarm entity (blinks)", "f.alarm_state": "Alarm state",
-    "f.label_position": "Label position", "f.fluid": "Fluid", "f.accent_color": "Accent colour", "f.icon": "Icon", "f.image": "Image (URL)",
+    "f.label_position": "Label position", "f.fluid": "Fluid", "f.accent_color": "Accent colour", "f.icon": "Icon", "f.image": "Image (URL)", "f.fit": "Fit", "ui.bg_to_plan": "Turn into a movable plan item", "ui.bg_to_plan_hint": "The plan becomes an item hooking the whole drawing: moving it (in the list, or click it then drag it) moves the zones, frames and equipment hooked on it (Parent field).",
     "f.tap_action": "Tap action",
     "f.level_entity": "Level (%)",
     "f.min": "Minimum", "f.max": "Maximum", "f.warn_above": "Orange threshold (value or entity)", "f.alarm_above": "Red threshold (value or entity)",
@@ -101,7 +101,7 @@ const I18N = {
     "type.tap": "Arrivée d'eau / robinet", "type.well": "Puits / forage", "type.pump": "Pompe / surpresseur", "type.tank": "Cuve / récupérateur",
     "type.filter": "Filtre", "type.pressure_reducer": "Réducteur de pression", "type.flowmeter": "Compteur / débitmètre",
     "type.gauge": "Manomètre", "type.rain_sensor": "Capteur de pluie", "type.moisture": "Sonde d'humidité du sol",
-    "type.junction": "Raccord / Té", "type.device": "Accessoire générique (icône)", "type.badge": "Valeurs seules (badges)", "type.label": "Texte",
+    "type.junction": "Raccord / Té", "type.device": "Accessoire générique (icône)", "type.badge": "Valeurs seules (badges)", "type.label": "Texte", "type.plan": "Plan du terrain (image)",
     "fluid.eau": "Eau du réseau", "fluid.pluie": "Eau de pluie", "fluid.puits": "Eau de puits", "fluid.engrais": "Engrais",
     "fluid.vidange": "Vidange", "fluid.air": "Air", "fluid.signal": "Câble de commande", "fluid.electrique": "Alimentation",
     "f.arc": "Angle d'arrosage (°)", "f.lines": "Nombre de lignes", "f.spacing": "Écart des goutteurs (px)", "f.outlets": "Sorties", "f.flip": "Sorties en haut (à gauche si verticale)", "f.free_line": "Ligne libre (tracée point par point)", "f.drippers": "Nombre de goutteurs", "f.start_outlet": "Départ : n° de sortie de la nourrice", "f.end_outlet": "Arrivée : n° de sortie de la nourrice",
@@ -114,7 +114,7 @@ const I18N = {
     "f.type": "Type d'équipement", "f.id": "Identifiant (unique)", "f.name": "Nom affiché", "f.x": "X", "f.y": "Y", "f.w": "Largeur", "f.h": "Hauteur",
     "f.entity": "Entité d'état (arrosage / ouvert / pluie…)", "f.on_state": "États « marche » (séparés par ,)", "f.on_above": "Marche si valeur >",
     "f.status_entity": "Entité de disponibilité (hors ligne = cadre rouge)", "f.alarm_entity": "Entité d'alarme (clignote)", "f.alarm_state": "État d'alarme",
-    "f.label_position": "Position du libellé", "f.fluid": "Fluide", "f.accent_color": "Couleur d'accent", "f.icon": "Icône", "f.image": "Image (URL)",
+    "f.label_position": "Position du libellé", "f.fluid": "Fluide", "f.accent_color": "Couleur d'accent", "f.icon": "Icône", "f.image": "Image (URL)", "f.fit": "Ajustement", "ui.bg_to_plan": "Transformer en équipement Plan déplaçable", "ui.bg_to_plan_hint": "Le plan devient un équipement auquel tout le dessin est accroché : le déplacer (clic dessus puis glisser) déplace les zones, cadres et équipements qui y sont accrochés (champ Parent).",
     "f.tap_action": "Action au clic",
     "f.level_entity": "Niveau (%)",
     "f.min": "Minimum", "f.max": "Maximum", "f.warn_above": "Seuil orange (valeur ou entité)", "f.alarm_above": "Seuil rouge (valeur ou entité)",
@@ -203,9 +203,10 @@ const TYPES = {
   device: { size: [70, 60], icon: "mdi:puzzle" },
   badge: { size: [120, 24], icon: "mdi:numeric" },
   label: { size: [120, 24], icon: "mdi:format-text" },
+  plan: { size: [800, 500], icon: "mdi:floor-plan" },
 };
 // Types placés sous les autres à l'ajout (fonds de zone).
-const UNDER_TYPES = new Set(["zone", "area"]);
+const UNDER_TYPES = new Set(["plan", "zone", "area"]);
 // Types qui laissent passer ou bloquent l'eau selon leur état (utilisables dans « valves » d'un tuyau).
 const VALVE_TYPES = new Set(["valve", "solenoid"]);
 const HEAD_TYPES = new Set(["sprinkler", "rotor", "micro"]);
@@ -224,9 +225,9 @@ const DEFAULT_LABEL_POS = {
 const DEFAULT_FLUID = {};
 const DEFAULT_ACCENT = { rain_sensor: "@pluie", area: "#66bb6a" };
 const BASE_DUR = { pump: 0.8, flowmeter: 1.0, rotor: 3.5 };
-const NO_META = new Set(["label", "badge", "zone", "junction"]);
+const NO_META = new Set(["label", "badge", "zone", "junction", "plan"]);
 // Pas d'état « marche » visuel propre (pas de grisé quand l'entité est à l'arrêt).
-const NO_DIM = new Set(["valve", "valve3", "check_valve", "solenoid", "junction", "tank", "zone", "label", "badge", "manifold", "area", "moisture"]);
+const NO_DIM = new Set(["plan", "valve", "valve3", "check_valve", "solenoid", "junction", "tank", "zone", "label", "badge", "manifold", "area", "moisture"]);
 
 const OFF_STATES = new Set([
   "off", "closed", "closing", "false", "idle", "standby", "stop", "stopped", "not_home",
@@ -283,8 +284,10 @@ function setBox(it, x, y, w, h) {
 }
 // Arborescence : un équipement avec « parent » (zone arrosée ou cadre) a des coordonnées relatives
 // au coin haut-gauche de son parent, et le suit quand on le déplace.
-const PARENT_TYPES = new Set(["area", "zone"]);
-const canHaveParent = (it) => !!it && !PARENT_TYPES.has(it.type);
+// Le plan (image) porte zones, cadres et équipements ; une zone ou un cadre peut à son tour être accroché au plan
+// (ou à un autre cadre). Les sommets d'un polygone ou d'une ligne libre accrochés sont relatifs au parent.
+const PARENT_TYPES = new Set(["plan", "area", "zone"]);
+const canHaveParent = (it) => !!it && it.type !== "plan";
 function localGeo(it) {
   if (hasPts(it)) return polyBox(polyPts(it));
   const d0 = TYPES[it.type]?.size || [40, 40];
@@ -322,8 +325,7 @@ function scaleDrawing(cfg, k, tx, ty) {
   const P = (a) => [R(Number(a[0]) * k + tx), R(Number(a[1]) * k + ty)];
   (cfg.items || []).forEach((it) => {
     const rel = canHaveParent(it) && it.parent != null && it.parent !== "";
-    if (isPoly(it)) { it.points = polyPts(it).map(P); return; }
-    if (isLine(it)) { it.points = polyPts(it).map((a) => (rel ? [R(a[0] * k), R(a[1] * k)] : P(a))); return; }
+    if (hasPts(it)) { it.points = polyPts(it).map((a) => (rel ? [R(a[0] * k), R(a[1] * k)] : P(a))); return; }
     const at = Array.isArray(it.at) ? it.at : [0, 0];
     it.at = rel ? [R(Number(at[0]) * k), R(Number(at[1]) * k)] : P(at);
     const sz = Array.isArray(it.size) ? it.size : TYPES[it.type]?.size;
@@ -1006,7 +1008,7 @@ class IrrigationHydraulicCard extends HTMLElement {
     if (!dx && !dy) return;
     this._config.items.forEach((o) => {
       if (!canHaveParent(o) || String(o.parent ?? "") !== String(id)) return;
-      if (isLine(o)) o.points = polyPts(o).map(([px, py]) => [r2(px - dx), r2(py - dy)]);
+      if (hasPts(o)) o.points = polyPts(o).map(([px, py]) => [r2(px - dx), r2(py - dy)]);
       else if (Array.isArray(o.at)) o.at = [r2(Number(o.at[0]) - dx), r2(Number(o.at[1]) - dy)];
     });
   }
@@ -1164,6 +1166,7 @@ class IrrigationHydraulicCard extends HTMLElement {
     const base = `left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px;--a:${esc(s.accent)};--fl:${esc(s.fluid)};--dur:${r2(s.dur)}s`;
     const cls = `item t-${it.type} ${s.cls}${sel ? " sel" : ""}`;
     const da = `data-item="${i}"`;
+    if (it.type === "plan") return "";
     if (it.type === "zone") {
       return `<div class="${cls}" ${da} style="${base}${it.color ? `;border-color:${esc(col(it.color))}` : ""}"><div class="zcap" ${da}>${esc(it.name ?? "")}</div></div>`;
     }
@@ -1178,7 +1181,8 @@ class IrrigationHydraulicCard extends HTMLElement {
     if (it.type === "area" && isPoly(it)) {
       const ac = col(it.color) || "#66bb6a";
       const op = num(it.opacity);
-      const pts = polyPts(it).map(([px, py]) => `${r2(px - g.x)},${r2(py - g.y)}`).join(" ");
+      const lg = localGeo(it);
+      const pts = polyPts(it).map(([px, py]) => `${r2(px - lg.x)},${r2(py - lg.y)}`).join(" ");
       return `<div class="${cls} poly" ${da} style="${base};--ac:${esc(ac)}${op != null ? `;--ao:${clamp(op, 0, 1)}` : ""}"><svg class="pg" width="${g.w}" height="${g.h}" viewBox="0 0 ${g.w} ${g.h}"><polygon ${da} points="${pts}"/></svg></div>`;
     }
     if (it.type === "area") {
@@ -1407,6 +1411,16 @@ class IrrigationHydraulicCard extends HTMLElement {
   }
 
   _bgHtml(W, H) {
+    // équipements « plan » : images sous les tuyaux, dans l'ordre de la liste
+    const plans = (this._config.items || []).filter((it) => it.type === "plan" && it.image).map((it) => {
+      const g = this._geo(it), op = num(it.opacity);
+      const fit = it.fit === "cover" ? "xMidYMid slice" : it.fit === "stretch" ? "none" : "xMidYMid meet";
+      return `<image href="${esc(it.image)}" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" preserveAspectRatio="${fit}"${op != null ? ` opacity="${clamp(op, 0, 1)}"` : ""}/>`;
+    }).join("");
+    return this._bgImg(W, H) + plans;
+  }
+
+  _bgImg(W, H) {
     const b = this._config.background;
     const img = typeof b === "string" ? b : b?.image;
     if (!img) return "";
@@ -1544,7 +1558,7 @@ class IrrigationHydraulicCard extends HTMLElement {
       if (!it) return "";
       const g = this._geo(it);
       if (hasPts(it)) {
-        const closed = isPoly(it), o = closed ? [0, 0] : this._origin(it);
+        const closed = isPoly(it), o = this._origin(it);
         const pts = polyPts(it).map((a) => [a[0] + o[0], a[1] + o[1]]);
         let h = `<${closed ? "polygon" : "polyline"} class="selp" points="${pts.map((p) => p.join(",")).join(" ")}"/>`;
         pts.forEach((a, k) => {
@@ -1595,7 +1609,7 @@ class IrrigationHydraulicCard extends HTMLElement {
         const it = cfg.items[this._sel.idx];
         let k = Number(hd.dataset.k);
         it.points = polyPts(it);
-        const o = isLine(it) ? this._origin(it) : [0, 0];
+        const o = this._origin(it);
         if (t === "vmid") { k += 1; it.points.splice(k, 0, [this._snap(p[0] - o[0]), this._snap(p[1] - o[1])]); }
         this._drag = { mode: "vx", idx: this._sel.idx, k, start: p, orig: [...it.points[k]], moved: t === "vmid" };
         if (t === "vmid") this._render();
@@ -1624,7 +1638,16 @@ class IrrigationHydraulicCard extends HTMLElement {
       } else if (pEl) {
         this._select({ kind: "pipe", idx: Number(pEl.dataset.pipe) });
       } else {
-        this._select(null);
+        // plan du terrain (dessiné en fond) : 1er clic = sélection, puis glisser = déplacement avec tout ce qui y est accroché
+        let pi = -1;
+        cfg.items.forEach((o, k) => { if (o.type === "plan") { const g = this._geo(o); if (p[0] >= g.x && p[0] <= g.x + g.w && p[1] >= g.y && p[1] <= g.y + g.h) pi = k; } });
+        if (pi < 0) this._select(null);
+        else if (!(this._sel?.kind === "item" && this._sel.idx === pi)) this._select({ kind: "item", idx: pi });
+        else {
+          const mit = cfg.items[pi], g = this._geo(mit), fam = this._family(mit.id);
+          const inner = (cfg.pipes || []).map((pp, k) => [pp, k]).filter(([pp]) => pp && Array.isArray(pp.points) && fam.has(String(pp.start)) && fam.has(String(pp.end))).map(([pp, k]) => [k, pp.points.map((a) => [Number(a[0]), Number(a[1])])]);
+          this._drag = { mode: "move", idx: pi, start: p, orig: [g.x, g.y], w: g.w, h: g.h, pts: null, origin: this._origin(mit), inner };
+        }
       }
     }
     if (this._drag) { try { this._stage.setPointerCapture(e.pointerId); } catch (er) { /* */ } e.preventDefault(); }
@@ -1763,7 +1786,7 @@ class IrrigationHydraulicCard extends HTMLElement {
   _polyDbl(e) {
     const it = this._config.items[this._sel.idx];
     const pts = polyPts(it);
-    const closed = isPoly(it), o = closed ? [0, 0] : this._origin(it);
+    const closed = isPoly(it), o = this._origin(it);
     const tg = this._target(e);
     const hd = tg.closest('[data-handle="vx"]');
     if (hd) {
@@ -1966,14 +1989,22 @@ function fluidSelect(cfg) {
   return sel(Object.keys(f).map((k) => ({ value: k, label: tLabel("fluid")(k) })));
 }
 
-function itemSchema(type, cfg) {
+function itemSchema(type, cfg, selfId) {
   const s = [
     { name: "type", selector: sel(Object.keys(TYPES).map((v) => ({ value: v, label: T(`type.${v}`) }))) },
     grid([{ name: "id", required: true, selector: TXT }, { name: "name", selector: TXT }]),
     grid([{ name: "x", selector: NUM() }, { name: "y", selector: NUM() }, { name: "w", selector: NUM(1, 4) }, { name: "h", selector: NUM(1, 4) }]),
   ];
-  if (!PARENT_TYPES.has(type)) {
-    const parents = (cfg?.items || []).filter((o) => PARENT_TYPES.has(o.type)).map((o) => ({ value: String(o.id), label: `${o.name || o.id} (${o.id})` }));
+  if (type === "plan") {
+    s.push({ name: "image", selector: TXT }, grid([{ name: "opacity", selector: NUM(0.05, 0, 1) }, { name: "fit", selector: opts("fit", ["contain", "cover", "stretch"]) }]));
+    return s;
+  }
+  {
+    // parents possibles : plans, zones et cadres, sauf l'équipement lui-même et ses descendants (pas de boucle)
+    const items = cfg?.items || [], self = selfId != null ? String(selfId) : null;
+    const desc = new Set(self != null ? [self] : []);
+    for (let grew = true; grew;) { grew = false; for (const o of items) if (o.parent != null && desc.has(String(o.parent)) && !desc.has(String(o.id))) { desc.add(String(o.id)); grew = true; } }
+    const parents = items.filter((o) => PARENT_TYPES.has(o.type) && !desc.has(String(o.id))).map((o) => ({ value: String(o.id), label: `${o.name || o.id} (${o.id})` }));
     s.push({ name: "parent", selector: sel([{ value: "", label: T("ui.no_parent") }, ...parents]) });
   }
   if (type === "zone") { s.push({ name: "color", selector: TXT }); return s; }
@@ -2364,6 +2395,17 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       setOrDel(this._config, "background", b);
       this._commit();
     }));
+    const bg = this._config.background;
+    if (typeof bg === "string" ? bg : bg?.image) {
+      const row = document.createElement("div");
+      row.className = "add";
+      row.appendChild(this._btn("mdi:floor-plan", T("ui.bg_to_plan"), () => this._bgToPlan(), "btn"));
+      this._panel.appendChild(row);
+      const ph = document.createElement("div");
+      ph.className = "hint";
+      ph.textContent = T("ui.bg_to_plan_hint");
+      this._panel.appendChild(ph);
+    }
 
     const h = document.createElement("h4");
     h.innerHTML = `<span>By-pass</span>`;
@@ -2401,6 +2443,32 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       }, "bp"));
       this._panel.appendChild(box);
     });
+  }
+
+  // Le fond (`background`) devient un équipement « plan » placé tout en dessous, et tout ce qui n'a pas de parent
+  // y est accroché (coordonnées converties, rien ne bouge à l'écran).
+  _bgToPlan() {
+    const c = this._config, b = c.background;
+    const o = typeof b === "string" ? { image: b } : b || {};
+    if (!o.image) return;
+    const W = Number(c.width) || 1000, H = Number(c.height) || 600;
+    const at = Array.isArray(o.at) ? [Number(o.at[0]) || 0, Number(o.at[1]) || 0] : [0, 0];
+    const size = Array.isArray(o.size) ? [Number(o.size[0]) || W, Number(o.size[1]) || H] : [W, H];
+    const id = this._uniqueId("plan");
+    const plan = { type: "plan", id, name: T("type.plan"), image: o.image, at, size };
+    if (o.opacity != null) plan.opacity = o.opacity;
+    if (o.fit) plan.fit = o.fit;
+    c.items.forEach((it) => {
+      if (it.type === "plan" || (it.parent != null && it.parent !== "")) return;
+      if (hasPts(it)) it.points = polyPts(it).map(([px, py]) => [r2(px - at[0]), r2(py - at[1])]);
+      else { const g = localGeo(it); it.at = [r2(g.x - at[0]), r2(g.y - at[1])]; }
+      it.parent = id;
+    });
+    c.items.unshift(plan);
+    delete c.background;
+    this._commit();
+    this._tab = "items";
+    this._setSel({ kind: "item", idx: 0 });
   }
 
   // Met tout le dessin à l'échelle de la largeur de la carte (marge de 10 px), proportions gardées.
@@ -2478,7 +2546,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     h.textContent = `${T(`type.${it.type}`)} — ${it.name || it.id}`;
     this._itemTitle = h;
     this._panel.appendChild(h);
-    const schema = itemSchema(it.type, c);
+    const schema = itemSchema(it.type, c, it.id);
     const names = schemaNames(schema);
     this._panel.appendChild(this._form(schema, () => {
       const cur = this._config.items[idx];
@@ -2490,7 +2558,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       if (Array.isArray(cur.badges_offset)) { d.bdx = cur.badges_offset[0]; d.bdy = cur.badges_offset[1]; }
       if (d.rotation != null && (cur.type === "valve3" || cur.type === "check_valve")) d.rotation = String(d.rotation);
       return d;
-    }, (v) => this._itemChanged(idx, v, names), "f", () => itemSchema(this._config.items[idx]?.type || it.type, this._config)));
+    }, (v) => this._itemChanged(idx, v, names), "f", () => itemSchema(this._config.items[idx]?.type || it.type, this._config, this._config.items[idx]?.id)));
 
     if (["label", "zone", "junction"].includes(it.type)) return;
     const bh = document.createElement("h4");
@@ -2570,6 +2638,13 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       if (n === "id") { val = String(val || "").trim().replace(/\s+/g, "_"); if (!val) val = oldId; if (val !== oldId && this._config.items.some((o, j) => j !== idx && String(o.id) === val)) val = oldId; }
       setOrDel(it, n, val);
     }
+    // parent valide : plan, zone ou cadre existant, ni lui-même ni un de ses descendants (sinon on garde l'ancien)
+    if (it.parent != null && it.parent !== "") {
+      const pp = find(String(it.parent));
+      let bad = !canHaveParent(it) || !pp || !PARENT_TYPES.has(pp.type);
+      for (let q = pp, k = 0; !bad && q && k < 10; q = q.parent != null && q.parent !== "" ? find(String(q.parent)) : null, k++) if (q === it) bad = true;
+      if (bad) { if (oldParent) it.parent = oldParent; else delete it.parent; }
+    }
     // goutte-à-goutte : passage rectangle <-> ligne libre
     if (it.type === "drip" && v.free_line && !isLine(it)) {
       const n = Math.max(2, Math.round(oldG.w / (Number(it.spacing) || 30)) * (Number(it.lines) || 1));
@@ -2589,8 +2664,8 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       delete it.points;
     }
     if (hasPts(it)) {
-      // ligne libre rattachée : changement de parent sans déplacement sur le plan
-      if (isLine(it)) {
+      // ligne libre ou polygone rattaché : changement de parent sans déplacement sur le plan
+      {
         const find = finder(this._config.items);
         if (it.parent === "" || !canHaveParent(it)) delete it.parent;
         if (String(it.parent ?? "") !== oldParent) {
@@ -2674,8 +2749,10 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     }
     if (it.name === undefined) delete it.name;
     // les fonds (cadres, zones arrosées) passent sous les autres équipements, après les fonds déjà présents
+    if (type === "plan") { it.size = [W, H]; it.at = [0, 0]; }
     const under = UNDER_TYPES.has(type);
-    const pos = under ? c.items.findIndex((x) => !UNDER_TYPES.has(x.type)) : -1;
+    // un plan passe tout en dessous ; zones et cadres après les plans et fonds déjà présents
+    const pos = type === "plan" ? 0 : under ? c.items.findIndex((x) => !UNDER_TYPES.has(x.type)) : -1;
     const at = under && pos >= 0 ? pos : c.items.length;
     c.items.splice(at, 0, it);
     this._commit();
@@ -2701,9 +2778,11 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
     c.items.forEach((o) => {
       if (o.parent == null || String(o.parent) !== id) return;
       const org = parentOrigin(find, o), g = localGeo(o);
-      if (isLine(o)) o.points = polyPts(o).map(([px, py]) => [r2(px + org[0]), r2(py + org[1])]);
-      else o.at = [r2(g.x + org[0]), r2(g.y + org[1])];
-      delete o.parent;
+      // rattaché au grand-parent s'il y en a un, sinon en absolu (place inchangée)
+      const gp = c.items[i].parent, no = gp != null && gp !== "" ? parentOrigin(find, c.items[i]) : [0, 0];
+      if (hasPts(o)) o.points = polyPts(o).map(([px, py]) => [r2(px + org[0] - no[0]), r2(py + org[1] - no[1])]);
+      else o.at = [r2(g.x + org[0] - no[0]), r2(g.y + org[1] - no[1])];
+      if (gp != null && gp !== "") o.parent = gp; else delete o.parent;
     });
     c.items.splice(i, 1);
     c.pipes = (c.pipes || []).filter((p) => String(p.start) !== id && String(p.end) !== id);

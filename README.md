@@ -104,12 +104,13 @@ pipes:
 
 ### Items
 
-Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `parent` (id of an `area` or `zone`: `at` becomes relative to its top-left corner and the item follows it), `entity`, `on_state`, `on_above`, `status_entity`, `alarm_entity`, `alarm_state`, `label_position` (`bottom`, `top`, `left`, `right`, `inside`, `none`), `fluid`, `accent_color`, `badges`, `badges_offset`, `tap_action`.
+Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `parent` (id of a `plan`, `area` or `zone`: `at` — or `points` for a polygon area or a free drip line — becomes relative to its top-left corner and the item follows it; zones and frames can themselves hang on a plan or a frame), `entity`, `on_state`, `on_above`, `status_entity`, `alarm_entity`, `alarm_state`, `label_position` (`bottom`, `top`, `left`, `right`, `inside`, `none`), `fluid`, `accent_color`, `badges`, `badges_offset`, `tap_action`.
 
 `orientation: vertical` lays an item on its side (a quarter turn clockwise; omit it or use `horizontal` for the default). It works for every piece of equipment except the round ones (heads, gauge, tee) and `valve3` / `check_valve`, which use `rotation`. Without `size`, the default width and height are swapped; in the visual editor, changing the orientation turns the frame around its centre.
 
 | Type | What it is | Specific options |
 |---|---|---|
+| `plan` | Plot plan image as a movable item, drawn under the pipes; hook zones, frames and equipment on it with `parent` so they follow it | `image`, `opacity`, `fit` (`contain`, `cover`, `stretch`) |
 | `area` | Watered area, lights up while watering | `color`, `shape` (`polygon`, `rounded`, `rect`, `ellipse`), `points` (polygon corners `[[x, y], …]` in canvas coordinates, replace `at` / `size`), `opacity` |
 | `zone` | Dashed frame (valve box, room) | `color` |
 | `controller` | Controller / timer | `stations` (zone entities, one LED each) |
