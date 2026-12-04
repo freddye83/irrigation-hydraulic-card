@@ -4,7 +4,7 @@
  * tuyaux tracés point par point, plusieurs contrôleurs, éditeur visuel complet.
  * https://github.com/freddye83/irrigation-hydraulic-card — Licence MIT
  */
-const IHC_VERSION = "1.3.2";
+const IHC_VERSION = "1.4.0";
 const CARD_TAG = "irrigation-hydraulic-card";
 const EDITOR_TAG = "irrigation-hydraulic-card-editor";
 
@@ -43,7 +43,7 @@ const I18N = {
     "type.junction": "Junction / tee", "type.device": "Generic device (icon)", "type.badge": "Values only (badges)", "type.label": "Text",
     "fluid.eau": "Mains water", "fluid.pluie": "Rain water", "fluid.puits": "Well water", "fluid.engrais": "Fertiliser",
     "fluid.vidange": "Drain", "fluid.air": "Air", "fluid.signal": "Control wire", "fluid.electrique": "Power",
-    "f.arc": "Spray arc (°)", "f.lines": "Number of lines", "f.spacing": "Dripper spacing (px)", "f.outlets": "Outlets", "f.flip": "Outlets on top", "f.free_line": "Free line (drawn point by point)", "f.drippers": "Number of drippers", "f.start_outlet": "Start: manifold outlet no.", "f.end_outlet": "End: manifold outlet no.",
+    "f.arc": "Spray arc (°)", "f.lines": "Number of lines", "f.spacing": "Dripper spacing (px)", "f.outlets": "Outlets", "f.flip": "Outlets on top (left when vertical)", "f.free_line": "Free line (drawn point by point)", "f.drippers": "Number of drippers", "f.start_outlet": "Start: manifold outlet no.", "f.end_outlet": "End: manifold outlet no.",
     "f.shape": "Shape", "f.parent": "Parent zone (moves with it, X / Y relative to it)", "f.opacity": "Opacity", "f.stations": "Stations (zone entities, LEDs)",
     "f.bg_image": "Plan image (/local/…)", "f.bg_opacity": "Opacity", "f.bg_fit": "Fit", "f.bg_x": "Plan X", "f.bg_y": "Plan Y", "f.bg_w": "Plan width", "f.bg_h": "Plan height",
     "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Rounded", "opt.shape.ellipse": "Ellipse", "opt.shape.polygon": "Polygon",
@@ -104,7 +104,7 @@ const I18N = {
     "type.junction": "Raccord / Té", "type.device": "Accessoire générique (icône)", "type.badge": "Valeurs seules (badges)", "type.label": "Texte",
     "fluid.eau": "Eau du réseau", "fluid.pluie": "Eau de pluie", "fluid.puits": "Eau de puits", "fluid.engrais": "Engrais",
     "fluid.vidange": "Vidange", "fluid.air": "Air", "fluid.signal": "Câble de commande", "fluid.electrique": "Alimentation",
-    "f.arc": "Angle d'arrosage (°)", "f.lines": "Nombre de lignes", "f.spacing": "Écart des goutteurs (px)", "f.outlets": "Sorties", "f.flip": "Sorties en haut", "f.free_line": "Ligne libre (tracée point par point)", "f.drippers": "Nombre de goutteurs", "f.start_outlet": "Départ : n° de sortie de la nourrice", "f.end_outlet": "Arrivée : n° de sortie de la nourrice",
+    "f.arc": "Angle d'arrosage (°)", "f.lines": "Nombre de lignes", "f.spacing": "Écart des goutteurs (px)", "f.outlets": "Sorties", "f.flip": "Sorties en haut (à gauche si verticale)", "f.free_line": "Ligne libre (tracée point par point)", "f.drippers": "Nombre de goutteurs", "f.start_outlet": "Départ : n° de sortie de la nourrice", "f.end_outlet": "Arrivée : n° de sortie de la nourrice",
     "f.shape": "Forme", "f.parent": "Zone parente (suit ses déplacements, X / Y relatifs à elle)", "f.opacity": "Opacité", "f.stations": "Stations (entités des zones, voyants)",
     "f.bg_image": "Image du plan (/local/…)", "f.bg_opacity": "Opacité", "f.bg_fit": "Ajustement", "f.bg_x": "Plan X", "f.bg_y": "Plan Y", "f.bg_w": "Largeur du plan", "f.bg_h": "Hauteur du plan",
     "opt.shape.rect": "Rectangle", "opt.shape.rounded": "Arrondi", "opt.shape.ellipse": "Ellipse", "opt.shape.polygon": "Polygone",
@@ -209,6 +209,12 @@ const UNDER_TYPES = new Set(["zone", "area"]);
 // Types qui laissent passer ou bloquent l'eau selon leur état (utilisables dans « valves » d'un tuyau).
 const VALVE_TYPES = new Set(["valve", "solenoid"]);
 const HEAD_TYPES = new Set(["sprinkler", "rotor", "micro"]);
+// Équipements qu'on peut poser à l'horizontale ou à la verticale (`orientation: vertical`).
+// Les vannes tournent leur dessin elles-mêmes, le goutte-à-goutte suit sa forme ; les autres sont dessinés
+// à l'horizontale puis tournés d'un quart de tour (sens horaire) dans leur cadre.
+const ORIENT_TYPES = new Set(["valve", "solenoid", "manifold", "filter", "pump", "tank", "tap", "well", "pressure_reducer", "flowmeter", "controller", "rain_sensor", "moisture", "drip", "device"]);
+const SELF_ORIENT = new Set(["valve", "solenoid", "drip", "device"]);
+const isVert = (it) => !!it && it.orientation === "vertical" && ORIENT_TYPES.has(it.type);
 
 const DEFAULT_LABEL_POS = {
   area: "inside", gauge: "left", tank: "bottom", manifold: "top", rain_sensor: "right", moisture: "right",
@@ -281,7 +287,8 @@ const PARENT_TYPES = new Set(["area", "zone"]);
 const canHaveParent = (it) => !!it && !PARENT_TYPES.has(it.type);
 function localGeo(it) {
   if (hasPts(it)) return polyBox(polyPts(it));
-  const d = TYPES[it.type]?.size || [40, 40];
+  const d0 = TYPES[it.type]?.size || [40, 40];
+  const d = isVert(it) && !VALVE_TYPES.has(it.type) ? [d0[1], d0[0]] : d0;
   const at = Array.isArray(it.at) ? it.at : [0, 0];
   const sz = Array.isArray(it.size) ? it.size : d;
   return { x: Number(at[0]) || 0, y: Number(at[1]) || 0, w: Number(sz[0]) || d[0], h: Number(sz[1]) || d[1] };
@@ -651,6 +658,7 @@ svg.layer{position:absolute;left:0;top:0;overflow:visible}
 /* équipements */
 .item{position:absolute;box-sizing:border-box;pointer-events:auto;cursor:pointer;--a:var(--primary-color);--fl:#29b6f6}
 .item svg{width:100%;height:100%;display:block;overflow:visible}
+.item .rotv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);pointer-events:none}
 .item .b{fill:var(--ihc-body);stroke:var(--ihc-stroke);stroke-width:2;stroke-opacity:.7}
 .item .base{fill:var(--ihc-stroke);opacity:.22}
 .item .t{fill:none;stroke:var(--ihc-stroke);stroke-width:1.5;opacity:.45}
@@ -1088,6 +1096,8 @@ class IrrigationHydraulicCard extends HTMLElement {
     if (it.type === "manifold" && Number(outlet) >= 1) {
       const n = clamp(Math.round(Number(it.outlets) || 4), 1, 24), k = clamp(Math.round(Number(outlet)), 1, n) - 1;
       const top = !!it.flip;
+      // verticale : sorties à droite (à gauche si « flip »), n° 1 en haut
+      if (isVert(it)) return [[top ? g.x : g.x + g.w, g.y + (g.h * (k + 0.5)) / n], top ? "left" : "right"];
       return [[g.x + (g.w * (k + 0.5)) / n, top ? g.y : g.y + g.h], top ? "top" : "bottom"];
     }
     if (isLine(it)) {
@@ -1213,8 +1223,11 @@ class IrrigationHydraulicCard extends HTMLElement {
         if (al != null && v > al && !s.cls.includes("alarm")) s.cls += " alarm";
       }
     }
+    const rotv = isVert(it) && !SELF_ORIENT.has(it.type);
+    if (rotv) { ctx.w = g.h; ctx.h = g.w; ctx.flip = !ctx.flip; }
     const fn = PICTO[it.type];
-    const svg = fn ? fn(ctx) : "";
+    let svg = fn ? fn(ctx) : "";
+    if (rotv && svg) svg = `<div class="rotv" style="width:${r2(g.h)}px;height:${r2(g.w)}px">${svg}</div>`;
     const grp = (VALVE_TYPES.has(it.type) || it.type === "valve3") && !it.entity ? this._bpByValve?.get(String(it.id)) : null;
     const tip = grp ? ` title="${esc(grp.bp.name || grp.bp.id)} : ${this._bpActive(grp.bp) ? T("ui.on") : T("ui.off")} — ${T("ui.click_toggle")}"` : "";
     return `<div class="item t-${it.type} ${s.cls}${grp ? " bpv" : ""}${sel ? " sel" : ""}" ${da} style="${base}"${tip}>${svg}</div>`;
@@ -1728,9 +1741,15 @@ class IrrigationHydraulicCard extends HTMLElement {
     const fluid = thin ? "signal" : A.fluid || B.fluid || (A.type === "tank" ? "pluie" : A.type === "well" ? "puits" : "eau");
     const pipe = { start: A.id, start_edge: se, end: B.id, end_edge: ee, fluid };
     // nourrice : le tuyau part de (ou arrive à) la sortie la plus proche de l'autre équipement
-    const outletNear = (M, gm, x) => { const n = clamp(Math.round(Number(M.outlets) || 4), 1, 24); return clamp(Math.floor(((x - gm.x) / gm.w) * n), 0, n - 1) + 1; };
-    if (A.type === "manifold") { pipe.start_outlet = outletNear(A, ga, gb.x + gb.w / 2); delete pipe.start_edge; if (!HEAD_TYPES.has(B.type) && !isLine(B) && B.type !== "junction") pipe.end_edge = A.flip ? "bottom" : "top"; }
-    if (B.type === "manifold") { pipe.end_outlet = outletNear(B, gb, ga.x + ga.w / 2); delete pipe.end_edge; if (!isLine(A) && A.type !== "junction") pipe.start_edge = B.flip ? "bottom" : "top"; }
+    const outletNear = (M, gm, go) => {
+      const n = clamp(Math.round(Number(M.outlets) || 4), 1, 24);
+      const f = isVert(M) ? (go.y + go.h / 2 - gm.y) / gm.h : (go.x + go.w / 2 - gm.x) / gm.w;
+      return clamp(Math.floor(f * n), 0, n - 1) + 1;
+    };
+    // côté de l'autre équipement qui fait face aux sorties de la nourrice
+    const facing = (M) => (isVert(M) ? (M.flip ? "right" : "left") : M.flip ? "bottom" : "top");
+    if (A.type === "manifold") { pipe.start_outlet = outletNear(A, ga, gb); delete pipe.start_edge; if (!HEAD_TYPES.has(B.type) && !isLine(B) && B.type !== "junction") pipe.end_edge = facing(A); }
+    if (B.type === "manifold") { pipe.end_outlet = outletNear(B, gb, ga); delete pipe.end_edge; if (!isLine(A) && A.type !== "junction") pipe.start_edge = facing(B); }
     // eau qui sort d'une électrovanne : le tuyau ne coule que si elle est ouverte
     if (!thin && VALVE_TYPES.has(A.type)) pipe.valves = [String(A.id)];
     if (fluid === "eau") delete pipe.fluid;
@@ -1980,6 +1999,7 @@ function itemSchema(type, cfg) {
   if (type === "tank") s.push({ name: "level_entity", selector: ENT() });
   if (type === "gauge") s.push(grid([{ name: "min", selector: TXT }, { name: "max", selector: TXT }, { name: "warn_above", selector: TXT }, { name: "alarm_above", selector: TXT }, { name: "unit", selector: TXT }, { name: "decimals", selector: NUM(1, 0, 4) }]));
   if (VALVE_TYPES.has(type)) s.push(grid([{ name: "orientation", selector: opts("orient", ["horizontal", "vertical"]) }, { name: "default_state", selector: opts("vstate", ["open", "closed"]) }]));
+  else if (ORIENT_TYPES.has(type)) s.push({ name: "orientation", selector: opts("orient", ["horizontal", "vertical"]) });
   if (type === "valve3") s.push(grid([{ name: "rotation", selector: sel(["0", "90", "180", "270"].map((v) => ({ value: v, label: `${v}°` }))) }, { name: "default_state", selector: opts("v3", ["a", "b"]) }]));
   if (type === "check_valve") s.push({ name: "rotation", selector: sel(["0", "90", "180", "270"].map((v) => ({ value: v, label: `${v}°` }))) });
   if (["pump", "flowmeter", "rotor"].includes(type)) s.push(grid([{ name: "speed_entity", selector: ENT() }, { name: "speed_min", selector: NUM() }, { name: "speed_max", selector: NUM() }]));
@@ -2539,7 +2559,7 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
 
   _itemChanged(idx, v, names) {
     const it = this._config.items[idx];
-    const oldId = String(it.id), oldType = it.type;
+    const oldId = String(it.id), oldType = it.type, oldVert = isVert(it), hadSize = Array.isArray(it.size);
     const oldG = IrrigationHydraulicCard.prototype._geo.call(null, it), wasPoly = hasPts(it), oldShape = it.shape, wasLine = isLine(it);
     const find = finder(this._config.items);
     const oldParent = String(it.parent ?? ""), oldOrigin = parentOrigin(find, it);
@@ -2598,11 +2618,21 @@ class IrrigationHydraulicCardEditor extends HTMLElement {
       it.at = [r2(oldG.x + oldOrigin[0] - no[0]), r2(oldG.y + oldOrigin[1] - no[1])];
       this._commit(); this._sync(); return;
     }
-    const def = TYPES[it.type]?.size || [40, 40];
+    const dg = localGeo({ type: it.type, orientation: it.orientation }), def = [dg.w, dg.h];
     if (v.w != null || v.h != null) {
       const sz = [Number(v.w) || def[0], Number(v.h) || def[1]];
       if (oldType !== it.type) it.size = [...def];
       else if (Array.isArray(it.size) || sz[0] !== def[0] || sz[1] !== def[1]) it.size = sz;
+    }
+    // passage horizontal <-> vertical : le cadre pivote autour de son centre (largeur et hauteur échangées)
+    if (oldType === it.type && isVert(it) !== oldVert) {
+      const cx = oldG.x + oldG.w / 2, cy = oldG.y + oldG.h / 2;
+      const at = Array.isArray(it.at) ? it.at : [oldG.x, oldG.y];
+      it.at = [r2(Number(at[0]) + cx - oldG.h / 2 - oldG.x), r2(Number(at[1]) + cy - oldG.w / 2 - oldG.y)];
+      const def = localGeo({ type: it.type, orientation: it.orientation });
+      if (hadSize || oldG.h !== def.w || oldG.w !== def.h) it.size = [oldG.h, oldG.w]; else delete it.size;
+      if (it.orientation !== "vertical") delete it.orientation;
+      this._commit(); this._sync(); return;
     }
     if (v.bdx || v.bdy) it.badges_offset = [Number(v.bdx) || 0, Number(v.bdy) || 0]; else delete it.badges_offset;
     if (String(it.id) !== oldId) this._renameRefs(oldId, String(it.id));

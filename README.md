@@ -106,6 +106,8 @@ pipes:
 
 Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `parent` (id of an `area` or `zone`: `at` becomes relative to its top-left corner and the item follows it), `entity`, `on_state`, `on_above`, `status_entity`, `alarm_entity`, `alarm_state`, `label_position` (`bottom`, `top`, `left`, `right`, `inside`, `none`), `fluid`, `accent_color`, `badges`, `badges_offset`, `tap_action`.
 
+`orientation: vertical` lays an item on its side (a quarter turn clockwise; omit it or use `horizontal` for the default). It works for every piece of equipment except the round ones (heads, gauge, tee) and `valve3` / `check_valve`, which use `rotation`. Without `size`, the default width and height are swapped; in the visual editor, changing the orientation turns the frame around its centre.
+
 | Type | What it is | Specific options |
 |---|---|---|
 | `area` | Watered area, lights up while watering | `color`, `shape` (`polygon`, `rounded`, `rect`, `ellipse`), `points` (polygon corners `[[x, y], …]` in canvas coordinates, replace `at` / `size`), `opacity` |
@@ -116,7 +118,7 @@ Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `pare
 | `sprinkler`, `micro` | Spray head, micro-sprinkler (size = coverage) | `arc` (°), `rotation` (direction of the arc centre, 0 = up) |
 | `rotor` | Rotor, the jet sweeps the arc | `arc`, `rotation`, `speed_entity` |
 | `drip` | Drip line(s): a rectangle of straight lines, or a free line | `lines`, `spacing`; free line: `points` (`[[x, y], …]`, relative to the parent if any) and `drippers` (number of drippers spread along it) |
-| `manifold` | Manifold | `outlets`, `flip` (outlets on top) |
+| `manifold` | Manifold | `outlets`, `flip` (outlets on top; vertical: outlets on the right, on the left with `flip`) |
 | `tap`, `well`, `pump`, `tank` | Water supply, well, pump, tank / rain barrel | `level_entity` (tank), `speed_entity` (pump) |
 | `filter`, `pressure_reducer`, `flowmeter`, `gauge` | Line equipment | gauge: `min`, `max`, `warn_above`, `alarm_above`, `unit`, `decimals` |
 | `rain_sensor` | Rain sensor (animated when on) | |
@@ -130,7 +132,7 @@ Common options: `type`, `id` (**required**, unique), `name`, `at`, `size`, `pare
 | `start`, `end` | Item ids |
 | `start_edge`, `end_edge` | `top`, `right`, `bottom`, `left`, `center` |
 | `start_point`, `end_point` | Position along the side, in % |
-| `start_outlet`, `end_outlet` | Manifold outlet number (1 = left) the pipe is attached to; replaces the edge and the % |
+| `start_outlet`, `end_outlet` | Manifold outlet number (1 = left, or top when vertical) the pipe is attached to; replaces the edge and the % |
 | `points` | Waypoints `[[x, y], …]`; without them the route is automatic |
 | `fluid` | `eau`, `pluie`, `puits`, `engrais`, `vidange`, `air`, `signal`, `electrique` |
 | `flow_entity` | Flows when these entities are on (all of them, or one with `flow_any: true`) |

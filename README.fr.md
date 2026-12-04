@@ -76,9 +76,10 @@ Les options sont détaillées dans le [README anglais](README.md#configuration).
   - `solenoid` (électrovanne) ;
   - `sprinkler` / `rotor` / `micro` : `arc`, `rotation` ;
   - `drip` : `lines`, `spacing`, ou ligne libre : `points` et `drippers` (nombre de goutteurs) ;
-  - `manifold` : `outlets`, `flip` ;
+  - `manifold` : `outlets`, `flip` (verticale : sorties à droite, à gauche avec `flip`) ;
   - `tap`, `well`, `pump`, `tank`, `filter`, `pressure_reducer`, `flowmeter`, `gauge`, `rain_sensor`, `moisture`, `junction`, `device`, `badge`, `label`, `zone`, `valve`, `valve3`, `check_valve`.
-- `pipes` : `start` / `end`, `start_edge` / `end_edge`, `start_outlet` / `end_outlet` (n° de sortie de la nourrice, 1 = à gauche), `points`, `fluid`, `flow_entity` (+ `flow_any`), `valves`, `always_flow`.
+- `orientation: vertical` pose un équipement à la verticale (quart de tour horaire) : nourrice, filtre, pompe, cuve, robinet, puits, réducteur, débitmètre, contrôleur, capteurs, vannes, goutte-à-goutte, équipement générique. Sans `size`, largeur et hauteur par défaut sont échangées.
+- `pipes` : `start` / `end`, `start_edge` / `end_edge`, `start_outlet` / `end_outlet` (n° de sortie de la nourrice, 1 = à gauche, ou en haut si verticale), `points`, `fluid`, `flow_entity` (+ `flow_any`), `valves`, `always_flow`.
 
 ### Passage depuis la 0.x
 
