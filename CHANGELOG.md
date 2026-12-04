@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-04
+
+### Fixed
+- Editor: typing in the *Unique ID* (or name) field no longer loses focus after each letter. A rename now only refreshes the item list and the title, the form stays in place.
+- Editor: selecting an item on the plan scrolls the item list to it, even far down a long list (the position was measured before the icons were drawn). In full screen, the side panel also scrolls back to the list if needed.
+
+*Corrigé : la saisie de l'identifiant unique (ou du nom) ne fait plus perdre le focus à chaque lettre ; un équipement sélectionné sur le plan est amené dans la partie visible de la liste, même en bas d'une longue liste (et en plein écran, le panneau latéral revient sur la liste).*
+
 ## [1.3.0] - 2026-12-02
 
 ### Added
