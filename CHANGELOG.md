@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-04
+
+### Added
+- `orientation: vertical` for every piece of equipment (manifold, filter, pump, tank, tap, well, pressure reducer, flowmeter, controller, rain and moisture sensors, valves, drip line, generic device): the drawing is turned a quarter turn clockwise in its frame. Without `size`, the default width and height are swapped. In the editor, *Orientation* turns the frame around its centre.
+- Vertical manifold: outlets on the right (on the left with `flip`), outlet 1 at the top. Pipes attached by `start_outlet` / `end_outlet` follow, and connecting a pipe in the editor picks the nearest outlet by height.
+
+*Ajouté : `orientation: vertical` pour tous les équipements (nourrice, filtre, pompe, cuve, robinet, puits, réducteur, débitmètre, contrôleur, capteurs, vannes, goutte-à-goutte, équipement générique), dessin tourné d'un quart de tour ; nourrice verticale avec sorties à droite (à gauche avec `flip`), n° 1 en haut, et tuyaux raccordés en conséquence.*
+
 ## [1.3.2] - 2026-12-04
 
 ### Fixed
